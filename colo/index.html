@@ -209,6 +209,7 @@ body { background: var(--canvas); }
   .map-box { max-height: 60vh; }
 }
 a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -292,8 +293,9 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
       <div class="note" id="mapNote"></div>
     </div>
     <div class="panel span2">
-      <h2>Base TCV by deal <span class="hint">all deals, $mm</span></h2>
+      <h2>Base TCV by deal <span class="hint">all deals, $mm · color = tenant type</span></h2>
       <div class="chart-box tall" id="barBox"><canvas id="barChart"></canvas></div>
+      <div class="note" id="barLegend"></div>
     </div>
   </div>
   <p class="foot">Data compiled from public filings and press releases. © @HLJ Capital Advisors LLC</p>
@@ -809,34 +811,34 @@ const SITE_GEO = {
   "CORZ 112": { ll: [34.7133, -84.9513], place: "Dalton GA (lead site; multi-site program)", multi: true, conf: "high", addr: "2205 Industrial South Rd, Dalton GA (Epoch AI)" },
   "CORZ 120": { ll: [34.7133, -84.9513], place: "Dalton GA (likely; single site, unnamed)", multi: true, conf: "high", addr: "2205 Industrial South Rd, Dalton GA (Epoch AI)" },
   "CORZ Denton": { ll: [33.2166, -97.2126], place: "Denton TX", conf: "high", addr: "8171 Jim Christal Rd, Denton TX (Epoch AI)" },
-  "CORZ AMD": { ll: [31.5335, -103.8008], place: "Pecos TX (lead; also Dalton GA, Hunt Co. TX, Muskogee OK, Auburn AL)", multi: true, conf: "medium", addr: "1851 FM 2119, Pecos TX (TCEQ stormwater record)" },
+  "CORZ AMD": { ll: [31.5335, -103.8008], place: "Pecos TX (lead; also Dalton GA, Hunt Co. TX, Muskogee OK, Auburn AL)", multi: true, conf: "high", addr: "1851 FM 2119, Reeves County TX (TCEQ stormwater permit coordinates)" },
   "WULF CB1&2": { ll: [43.3582, -78.6008], place: "Lake Mariner, Somerset NY", conf: "high", addr: "7725 Lake Rd, Barker NY (Epoch AI)" },
   "WULF CB-3&4": { ll: [43.3582, -78.6008], place: "Lake Mariner, Somerset NY", conf: "high", addr: "7725 Lake Rd, Barker NY (Epoch AI)" },
   "WULF CB-5": { ll: [43.3582, -78.6008], place: "Lake Mariner, Somerset NY", conf: "high", addr: "7725 Lake Rd, Barker NY (Epoch AI)" },
-  "WULF Hawesville": { ll: [37.9370, -86.7870], place: "Hawesville KY", conf: "medium", addr: "Former Century Aluminum smelter, KY-271 N, Hawesville KY" },
-  "WYFI NC-1": { ll: [36.3970, -79.9780], place: "Madison NC", conf: "low", addr: "805 Island Dr, Madison NC (former Unifi plant); not satellite-verified" },
-  "IOND Cedarvale": { ll: [31.4600, -103.4000], place: "Barstow TX", conf: "low", addr: "3013 FM 516, Barstow TX; coordinates approximate" },
-  "CIFR Barber Lake Phase 1": { ll: [32.4000, -100.9200], place: "Colorado City TX", conf: "low", addr: "951 County Road 204, Colorado City TX (TDLR); ~5 km W of town" },
-  "CIFR Barber Lake Phase 2": { ll: [32.4000, -100.9200], place: "Colorado City TX", conf: "low", addr: "951 County Road 204, Colorado City TX (TDLR); ~5 km W of town" },
-  "CIFR Barber Lake 2037": { ll: [32.4000, -100.9200], place: "Colorado City TX", conf: "low", addr: "951 County Road 204, Colorado City TX (TDLR); ~5 km W of town" },
+  "WULF Hawesville": { ll: [37.9420, -86.7760], place: "Hawesville KY", conf: "medium", addr: "Former Century Aluminum smelter, SR 271 N, Hawesville KY (between EPA RMP points for Southwire and A-CMI)" },
+  "WYFI NC-1": { ll: [36.3965, -79.9800], place: "Madison NC", conf: "medium", addr: "805 Island Dr, Madison NC \u2014 Unifi parcel 3710790600J (94.8 ac) on Dan River bend" },
+  "IOND Cedarvale": { ll: [31.5080, -103.4400], place: "Barstow TX", conf: "medium", addr: "3013 FM 516 NW of Barstow TX, between Main Line and Cedarvale canals" },
+  "CIFR Barber Lake Phase 1": { ll: [32.3968, -100.9120], place: "Colorado City TX", conf: "medium", addr: "951 County Road 204, Colorado City TX (TDLR geocode; 587-ac Phase I)" },
+  "CIFR Barber Lake Phase 2": { ll: [32.3968, -100.9120], place: "Colorado City TX", conf: "medium", addr: "951 County Road 204, Colorado City TX (TDLR geocode; 587-ac Phase I)" },
+  "CIFR Barber Lake 2037": { ll: [32.3968, -100.9120], place: "Colorado City TX", conf: "medium", addr: "951 County Road 204, Colorado City TX (TDLR geocode; 587-ac Phase I)" },
   "CIFR Black Pearl": { ll: [31.6850, -103.0630], place: "Wink TX", conf: "medium", addr: "11786 County Road 209, Wink TX" },
-  "CIFR Stingray": { ll: [32.3700, -102.9800], place: "Andrews TX", conf: "low", addr: "250-ac site W of Andrews TX; Baxtel marker" },
+  "CIFR Stingray": { ll: [32.3650, -102.9800], place: "Andrews TX", conf: "low", addr: "SW County Road 9001, ~4 mi S of SH 176, SW Andrews County TX; no parcel record" },
   "APLD PF1": { ll: [46.0128, -98.5724], place: "Ellendale ND", conf: "high", addr: "9685 87th Ave SE, Ellendale ND (Epoch AI)" },
-  "APLD PF2": { ll: [46.9630, -96.8450], place: "Harwood ND", conf: "medium", addr: "Cass County Hwy 81 N of 64th Ave N, Harwood ND" },
+  "APLD PF2": { ll: [46.9615, -96.8380], place: "Harwood ND", conf: "medium", addr: "6805 Cass County Hwy 81, ~0.5 mi N of 64th Ave N, SE of Harwood ND" },
   "APLD DF1": { ll: [31.3846, -92.6946], place: "Boyce LA", conf: "medium", addr: "James Rd & LA-121, Boyce LA (near Cleco Brame)" },
-  "APLD PF3": { ll: [47.1050, -101.4250], place: "Oliver County ND", conf: "low", addr: "21st St SW, Center ND (S of Hanover, ND-25/ND-31)" },
-  "APLD DF2": { ll: [33.2100, -87.2600], place: "Brookwood AL", conf: "low", addr: "Brookwood Pkwy & George Newell Rd, Brookwood AL" },
+  "APLD PF3": { ll: [47.1115, -101.4050], place: "Oliver County ND", conf: "medium", addr: "~1 mi E of Hannover (ND-25/ND-31), Oliver County ND; private access road, 345 kV line 0.5 mi" },
+  "APLD DF2": { ll: [33.2120, -87.2710], place: "Brookwood AL", conf: "medium", addr: "Brookwood Pkwy (AL-216) N of Brookwood Middle School; ADEM CGP APLD BHM-01 LLC, 137 ac within 1,293-ac tract" },
   "DGXX Columbiana": { ll: [33.1810, -86.6230], place: "Columbiana AL", conf: "medium", addr: "130 Industrial Pkwy, Columbiana AL (former Grede foundry)" },
   "BTDR Tydal": { ll: [63.0314, 11.6842], place: "Tydal, Norway", conf: "medium", addr: "Stugudalsvegen 190, Tydal, Norway (adjacent Nea hydro)" },
-  "HUT River Bend": { ll: [30.7300, -91.3100], place: "West Feliciana Parish LA", conf: "low", addr: "611-ac tract off LA-964 at US-61, West Feliciana Parish LA" },
-  "HUT Beacon Point 1": { ll: [27.8230, -97.6400], place: "Nueces County TX", conf: "low", addr: "4650 FM 1694, Robstown TX (W of Calallen); not satellite-verified" },
-  "HUT Beacon Point 2": { ll: [27.8230, -97.6400], place: "Nueces County TX", conf: "low", addr: "4650 FM 1694, Robstown TX (W of Calallen); not satellite-verified" },
-  "CLSK Sandersville": { ll: [33.0033, -82.8374], place: "Sandersville GA", conf: "medium", addr: "2015 George J. Lyons Pkwy, Sandersville GA" },
+  "HUT River Bend": { ll: [30.7300, -91.3100], place: "West Feliciana Parish LA", conf: "low", addr: "611-ac tract off LA-964 at US-61, adjacent River Bend Station, West Feliciana Parish LA; no parcel map" },
+  "HUT Beacon Point 1": { ll: [27.8360, -97.6300], place: "Nueces County TX", conf: "medium", addr: "4650 FM 1694 (Callicoatte Rd), W of Calallen, across from Lon C. Hill power station (TDLR TABS)" },
+  "HUT Beacon Point 2": { ll: [27.8360, -97.6300], place: "Nueces County TX", conf: "medium", addr: "4650 FM 1694 (Callicoatte Rd), W of Calallen, across from Lon C. Hill power station (TDLR TABS)" },
+  "CLSK Sandersville": { ll: [33.0033, -82.8374], place: "Sandersville GA", conf: "medium", addr: "2015 George J. Lyons Pkwy, Sandersville Research & Industrial Park GA" },
   "RIOT Rockdale 1": { ll: [30.5720, -97.0700], place: "Rockdale TX", conf: "medium", addr: "2721 Charles Martin Hall Rd, Rockdale TX (ex-Alcoa)" },
   "RIOT Rockdale 2": { ll: [30.5720, -97.0700], place: "Rockdale TX", conf: "medium", addr: "2721 Charles Martin Hall Rd, Rockdale TX (ex-Alcoa)" },
   "RIOT Rockdale 3": { ll: [30.5720, -97.0700], place: "Rockdale TX", conf: "medium", addr: "2721 Charles Martin Hall Rd, Rockdale TX (ex-Alcoa)" },
   "RIOT Corsicana": { ll: [31.9636, -96.5210], place: "Corsicana TX", conf: "medium", addr: "6980 FM 709 S, Corsicana TX (~7 mi S of town)" },
-  "FRMI Matador 1": { ll: [35.2838, -101.5690], place: "Carson County TX", conf: "medium", addr: "US-60 & FM 2373, Carson County TX (TTU land, Pantex adjacent)" },
+  "FRMI Matador 1": { ll: [35.2960, -101.5650], place: "Carson County TX", conf: "medium", addr: "TTU lease bounded by US-60, FM 683, FM 2373 and Pantex; data halls at US-60 & FM 2373 (NRC filings)" },
   "GLXY Helios 1": { ll: [33.7742, -100.8689], place: "Dickens County TX", conf: "high", addr: "984 County Road 112, Afton TX (Epoch AI)" },
   "GLXY Helios 2": { ll: [33.7742, -100.8689], place: "Dickens County TX", conf: "high", addr: "984 County Road 112, Afton TX (Epoch AI)" },
   "GLXY Helios 3": { ll: [33.7742, -100.8689], place: "Dickens County TX", conf: "high", addr: "984 County Road 112, Afton TX (Epoch AI)" },
@@ -845,20 +847,20 @@ const SITE_GEO = {
   "Stargate Milam County": { ll: [31.0200, -96.9750], place: "Milam County TX", conf: "medium", addr: "2895 County Road 134, Burlington TX (US-77 & CR 134; TCEQ stormwater)" },
   "Stargate Lordstown": { ll: [41.1515, -80.8700], place: "Lordstown OH", conf: "medium", addr: "2300 Hallock Young Rd, Lordstown OH (ex-GM/Foxconn)" },
   "Stargate New Mexico (Project Jupiter)": { ll: [31.8640, -106.6890], place: "Doña Ana County NM", conf: "medium", addr: "NM-136 (Pete V. Domenici Hwy), Santa Teresa NM" },
-  "Stargate Michigan (Saline Twp)": { ll: [42.1480, -83.8350], place: "Saline Township MI", conf: "low", addr: "US-12 & Braun Rd, Saline Township MI; reasoned from intersection" },
+  "Stargate Michigan (Saline Twp)": { ll: [42.1500, -83.8340], place: "Saline Township MI", conf: "medium", addr: "575-ac tract N of US-12 (W Michigan Ave), E of Braun Rd, Saline Township MI" },
   "Stargate Wisconsin (Vantage Lighthouse)": { ll: [43.4020, -87.8840], place: "Port Washington WI", conf: "medium", addr: "Highland Dr / E Lake Dr, Port Washington WI (bounded by I-43 and Lake Dr)" },
   "xAI Colossus 1": { ll: [35.0470, -90.1530], place: "South Memphis TN", conf: "medium", addr: "3231 Paul R. Lowry Rd, Memphis TN (former Electrolux plant)" },
   "xAI Colossus 2": { ll: [34.9980, -90.0350], place: "Whitehaven, Memphis TN / Southaven MS", conf: "high", addr: "5400 Tulane Rd, Memphis TN; Southaven gas plant at 2875 Stanton Rd S" },
   "xAI Macrohardrr (Colossus 3)": { ll: [34.9930, -90.0340], place: "Southaven MS", conf: "high", addr: "2400 Stateline Rd W, Southaven MS (ex-GXO warehouse)" },
-  "Fluidstack Abernathy": { ll: [33.8400, -101.8400], place: "Abernathy TX", conf: "low", addr: "Within Aligned 'Project Caprock' parcel, Abernathy TX; parcel not published" },
-  "Meridian Arc (Sullivan County)": { ll: [39.0660, -87.4850], place: "New Lebanon IN", conf: "medium", addr: "Heartland Industrial Park, CR 200 S (Old SR 54) near Merom plant, Sullivan County IN" },
-  "Zenith Arc (Okmulgee County)": { ll: [35.6200, -95.9600], place: "Okmulgee County OK", conf: "low", addr: "Okmulgee County OK; 200-ac site location not published (town centroid)" },
-  "Fluidstack Cameron County": { ll: [26.2220, -97.6150], place: "Rio Hondo TX", conf: "low", addr: "Between FM 509 and FM 106, E of Valley Intl Airport, Cameron County TX" },
-  "Nexus Hubbard": { ll: [31.8240, -96.7760], place: "Hubbard TX", conf: "medium", addr: "~2,000 ac near Hubbard TX (Pin Oak Creek)" },
+  "Fluidstack Abernathy": { ll: [33.8674, -101.8504], place: "Abernathy TX", conf: "medium", addr: "Aligned Caprock campus, 1421 FM 54 / CR 315, N of Abernathy TX (TDLR TABS); TeraWulf sub-parcel within campus" },
+  "Meridian Arc (Sullivan County)": { ll: [39.0580, -87.4880], place: "New Lebanon IN", conf: "medium", addr: "Heartland Industrial Park, 3701 W Old SR 54, T7N R10W Secs 10-15, Sullivan County IN (IDEM NOI)" },
+  "Zenith Arc (Okmulgee County)": { ll: [35.6148, -95.9864], place: "Okmulgee County OK", conf: "low", addr: "~200 ac W side of Madison Ave, W of Okmulgee OK (floodplain permit 26008, '600 N. Madison')" },
+  "Fluidstack Cameron County": { ll: [26.2150, -97.6130], place: "Rio Hondo TX", conf: "low", addr: "Between FM 509 and FM 106, E of Valley Intl Airport, Cameron County TX; no parcel published" },
+  "Nexus Hubbard": { ll: [31.8339, -96.7731], place: "Hubbard TX", conf: "high", addr: "880 State Highway 171, Hubbard TX (TCEQ air permit 183046 map marker)" },
   "Meta Hyperion (Blue Owl JV)": { ll: [32.5050, -91.6500], place: "Richland Parish LA", conf: "medium", addr: "Franklin Farm megasite, LA-183 N of Holly Ridge, Richland Parish LA" },
-  "Meta El Paso (BlackRock JV)": { ll: [31.9650, -106.4050], place: "El Paso TX", conf: "low", addr: "6901 Stan Roberts Sr. Ave, El Paso TX (permit address); reasoned from address" },
+  "Meta El Paso (BlackRock JV)": { ll: [31.9900, -106.4010], place: "El Paso TX", conf: "low", addr: "6901/7001 Stan Roberts Sr. Ave, NE El Paso TX; block between Stan Roberts, US-54 and NM line (TDLR 'Project Seafox')" },
   "Meta Prometheus": { ll: [40.0850, -82.7280], place: "New Albany OH", conf: "medium", addr: "1500 Beech Rd, New Albany OH (across from Google)" },
-  "Meta Lebanon IN": { ll: [40.0350, -86.5350], place: "Lebanon IN", conf: "medium", addr: "LEAP District W of I-65 on SR-32, Boone County IN" },
+  "Meta Lebanon IN": { ll: [40.0520, -86.5160], place: "Lebanon IN", conf: "medium", addr: "LEAP Site 18, W of I-65, bisected by SR 32 near CR 350 W, Boone County IN" },
   "Microsoft Fairwater WI": { ll: [42.6880, -87.9120], place: "Mount Pleasant WI", conf: "medium", addr: "4800 90th St, Mount Pleasant WI (ex-Foxconn TID 5)" },
   "Microsoft Fairwater Atlanta": { ll: [33.4570, -84.5240], place: "Fayetteville GA", conf: "medium", addr: "1435 Hwy 54 W, Fayetteville GA (QTS campus)" },
   "Amazon Project Rainier": { ll: [41.6840, -86.4600], place: "New Carlisle IN", conf: "medium", addr: "55001 Larrison Blvd, New Carlisle IN (Indiana Enterprise Center)" }
@@ -1269,12 +1271,12 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
       type: "bar",
       data: {
         labels: top.map(barLabel),
-        datasets: [{ data: top.map(d => d.baseTcvMm), backgroundColor: rgba(ACCENT, 0.72), borderColor: ACCENT, borderWidth: 1, borderRadius: 4 }]
+        datasets: [{ data: top.map(d => d.baseTcvMm), backgroundColor: top.map(d => rgba(tenantTypeMeta(d).color, 0.75)), borderColor: top.map(d => tenantTypeMeta(d).color), borderWidth: 1, borderRadius: 4 }]
       },
       options: {
         animation: false, indexAxis: "y", responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false }, tooltip: { callbacks: {
-          label(ctx) { const d = top[ctx.dataIndex]; return tipLines(d, ["Base TCV: " + fmt(ctx.raw) + " $mm"]); }
+          label(ctx) { const d = top[ctx.dataIndex]; return tipLines(d, ["Type: " + tenantTypeMeta(d).label, "Base TCV: " + fmt(ctx.raw) + " $mm"]); }
         }}},
         scales: {
           x: { title: { display: true, text: "Base TCV ($mm)" }, grid: { color: GRID } },
@@ -1384,6 +1386,10 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   }
   if (mapEnabled) { try { initMap(); } catch (e) { console.error(e); } }
 
+  function renderBarLegend() {
+    const el = document.getElementById("barLegend"); if (!el) return;
+    el.innerHTML = TENANT_TYPES.map(t => '<span style="margin-right:12px"><span class="dot" style="background:' + t.color + '"></span>' + t.label + "</span>").join("");
+  }
   function renderKpis(rows) {
     const cards = [
       { lbl: "# Deals", val: rows.length, raw: true },
@@ -1478,7 +1484,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     try { renderMap(rows); } catch (e) { console.error(e); }
     if (!chartsEnabled) return;
     try {
-      buildNoi(rows); buildNpv(rows); buildRent(rows); buildCumulative(rows); buildBar(rows);
+      buildNoi(rows); buildNpv(rows); buildRent(rows); buildCumulative(rows); buildBar(rows); renderBarLegend();
     } catch (err) {
       console.error(err);
       showChartError("Chart rendering failed: " + (err && err.message ? err.message : String(err)));
