@@ -289,6 +289,21 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
       <div class="chart-box"><canvas id="techChart"></canvas></div>
       <div class="note" id="techNote"></div>
     </div>
+    <div class="span2" style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:2px">
+      <label class="f" style="flex:0 0 230px">Bar charts: sort by
+        <select id="barSort">
+          <option value="value" selected>Value (high to low)</option>
+          <option value="new">Announced (newest first)</option>
+          <option value="old">Announced (oldest first)</option>
+        </select>
+      </label>
+      <label class="f" style="flex:0 0 190px">Bar charts: group
+        <select id="barGroup">
+          <option value="" selected>No grouping</option>
+          <option value="year">Group by announced year</option>
+        </select>
+      </label>
+    </div>
     <div class="panel span2">
       <h2>All-in $/MWh: behind the meter vs grid reference <span class="hint">estimate · adjust the assumptions</span></h2>
       <div class="assume">
@@ -322,7 +337,7 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
   </div>
   <p class="foot">Data compiled from public filings, press releases and trade press; every deal name links to its source. <b>Implied $/kW-month</b> is backed out of disclosed figures and its basis differs by row (contract revenue, service fees, EBITDA at a stated build multiple, or free cash flow) — read the basis column before comparing. <b>$/kW</b> mixes full project capex with equipment-only prices; the basis column says which. Fuel is generally passed through and is not in these figures. <b>Firmness</b>: Binding = signed contract or order; Conditional = signed but pre-FID, pre-permit or preliminary; Framework = up-to, MSA or reservation; MOU/LOI = non-binding; Reported = press or permit only. <b>Diamonds</b> on the scatter charts are portfolio benchmarks: company-wide aggregates (for example a whole contracted backlog or a fleet-average cost) rather than single deals; circles are single deals. Portfolio and overlapping rows are flagged in Notes and left out of MW totals. Dates marked ~ are approximate to the month; deals without a date are omitted from time-series charts. Site coordinates are city-level. <b>Grid reference</b> rows are front-of-meter deals that serve named data center load (nuclear PPAs, utility-built plants); they are hidden by default, never counted in the KPIs, and exclude virtual renewable PPAs. Their $/MWh figures are analyst estimates or floors, as labelled. <b>All-in $/MWh</b> converts a BTM capacity price at the load factor you set and adds assumed fuel (heat rate × gas price); it is an estimate, not a disclosed price. Commissioning-power deals are rarely announced, so that category is mostly vendor case studies without pricing. © @HLJ Capital Advisors LLC</p>
 </div></div>
-<div class="bottom" id="bottom" data-state="partial"><div class="wrap">
+<div class="bottom" id="bottom" data-state="expanded"><div class="wrap">
   <div class="bottom-bar"><h2>Deals <span id="tableCount" style="color:var(--muted);font-weight:500"></span></h2><span class="seg" role="group" aria-label="Deals table size"><button type="button" data-state="collapsed">Hide</button><button type="button" data-state="partial">3 rows</button><button type="button" data-state="expanded">Expand</button></span></div>
   <div class="table-wrap">
     <table id="dealTable"><thead></thead><tbody></tbody></table>
@@ -335,8 +350,8 @@ const PAGE_ID = "btm-power";
 // ---------- Bottom pane state (hidden / 3 rows / expanded) ----------
 (function () {
   const pane = document.getElementById("bottom"); if (!pane) return;
-  const KEY = PAGE_ID + ":tableState";
-  let state = "partial";
+  const KEY = PAGE_ID + ":tableState2";
+  let state = "expanded";
   try { const v = localStorage.getItem(KEY); if (v === "collapsed" || v === "partial" || v === "expanded") state = v; } catch (e) {}
   function apply(s) {
     state = s; pane.setAttribute("data-state", s);
@@ -587,25 +602,44 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     });
     $("techNote").textContent = core.length + " deals with a stated MW";
   }
+  // Bar charts by deal: "(YYYY-MM)" label, sort and group by announced year.
+  function barYm(d) { return d.ann ? d.ann.slice(0, 7) : ""; }
+  function barLbl(d, max) { if (d._hdr) return "── " + d._hdr + " ──"; const ym = barYm(d); return (d.n.length > max ? d.n.slice(0, max - 2) + "…" : d.n) + (ym ? " (" + ym + ")" : ""); }
+  function barItems(list, valFn) {
+    const mode = $("barSort").value, grouped = $("barGroup").value === "year";
+    const cmp = mode === "new" ? (a, b) => (barYm(b) || "0").localeCompare(barYm(a) || "0") || valFn(b) - valFn(a)
+      : mode === "old" ? (a, b) => (barYm(a) || "9999").localeCompare(barYm(b) || "9999") || valFn(b) - valFn(a)
+      : (a, b) => valFn(b) - valFn(a);
+    list = list.slice().sort(cmp);
+    if (!grouped) return list;
+    const yr = d => barYm(d).slice(0, 4) || "Undated";
+    const years = Array.from(new Set(list.map(yr)));
+    years.sort((a, b) => a === "Undated" ? 1 : b === "Undated" ? -1 : (mode === "old" ? a.localeCompare(b) : b.localeCompare(a)));
+    const out = [];
+    years.forEach(y => { out.push({ _hdr: y }); list.forEach(d => { if (yr(d) === y) out.push(d); }); });
+    return out;
+  }
+  const hdrTicks = use => ({ autoSkip: false, color: c => (use[c.index] && use[c.index]._hdr) ? "#e8eef8" : MUTED, font: c => ({ size: 10.5, weight: (use[c.index] && use[c.index]._hdr) ? "700" : "400" }) });
   function renderBars(rows) {
-    const use = rows.filter(d => num(d.mw) != null && !isPort(d)).sort((a, b) => num(b.mw) - num(a.mw));
+    const use = barItems(rows.filter(d => num(d.mw) != null && !isPort(d)), d => num(d.mw));
+    const firmish = d => d.firm === "Binding" || d.firm === "Conditional";
     const box = $("barBox"); if (box) box.style.height = Math.max(320, use.length * 19 + 70) + "px";
     if (chartsEnabled) replaceChart("barChart", {
       type: "bar",
-      data: { labels: use.map(d => d.n.length > 58 ? d.n.slice(0, 56) + "…" : d.n), datasets: [{
-        data: use.map(d => num(d.mw)), d: use,
-        backgroundColor: use.map(d => rgba(groupMeta(d).color, d.firm === "Binding" || d.firm === "Conditional" ? 0.75 : 0.18)),
-        borderColor: use.map(d => groupMeta(d).color), borderWidth: 1,
-        borderDash: [3, 2]
+      data: { labels: use.map(d => barLbl(d, 58)), datasets: [{
+        data: use.map(d => d._hdr ? null : num(d.mw)),
+        backgroundColor: use.map(d => d._hdr ? "rgba(0,0,0,0)" : rgba(groupMeta(d).color, firmish(d) ? 0.75 : 0.18)),
+        borderColor: use.map(d => d._hdr ? "rgba(0,0,0,0)" : groupMeta(d).color), borderWidth: 1
       }] },
       options: {
         indexAxis: "y", responsive: true, maintainAspectRatio: false, animation: false,
-        plugins: { legend: { display: false }, tooltip: { callbacks: { title: items => use[items[0].dataIndex].n, label: it => tipLines(use[it.dataIndex]) } } },
+        plugins: { legend: { display: false }, tooltip: { filter: it => !use[it.dataIndex]._hdr, callbacks: { title: items => use[items[0].dataIndex].n, label: it => tipLines(use[it.dataIndex]) } } },
         scales: { x: { type: "logarithmic", grid: { color: GRID }, title: { display: true, text: "MW (log scale)" }, ticks: { callback: v => Number(v).toLocaleString("en-US") } },
-                  y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: 10.5 } } } }
+                  y: { grid: { display: false }, ticks: hdrTicks(use) } }
       }
     });
-    $("barLegend").innerHTML = groups().filter(g => use.some(d => groupOf(d) === g.id)).map(g => '<span style="margin-right:14px"><span class="dot" style="background:' + g.color + '"></span>' + g.label + "</span>").join("") + '<span>Faint bars are frameworks, MOUs, reported or cancelled.</span>';
+    const deals = use.filter(d => !d._hdr);
+    $("barLegend").innerHTML = groups().filter(g => deals.some(d => groupOf(d) === g.id)).map(g => '<span style="margin-right:14px"><span class="dot" style="background:' + g.color + '"></span>' + g.label + "</span>").join("") + '<span>Faint bars are frameworks, MOUs, reported or cancelled.</span>';
   }
 
   // ---------- All-in $/MWh: BTM vs grid reference ----------
@@ -622,22 +656,23 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     return { cap: cap, fuel: fuel, total: cap + fuel };
   }
   function renderCompare() {
-    const use = filtered("__all").map(d => ({ d: d, v: allIn(d) })).filter(x => x.v).sort((a, b) => b.v.total - a.v.total);
+    const withV = filtered("__all").filter(d => allIn(d));
+    const use = barItems(withV, d => allIn(d).total).map(d => d._hdr ? { d: d, v: { cap: null, fuel: null, total: null } } : { d: d, v: allIn(d) });
     const box = $("cmpBox"); if (box) box.style.height = Math.max(260, use.length * 30 + 90) + "px";
-    const colOf = x => x.d.cat === "Grid" ? "#B9A2F0" : "#5B8CFF";
+    const colOf = x => x.d._hdr ? "#000000" : (x.d.cat === "Grid" ? "#B9A2F0" : "#5B8CFF");
     if (chartsEnabled) replaceChart("cmpChart", {
       type: "bar",
-      data: { labels: use.map(x => (x.d.n.length > 52 ? x.d.n.slice(0, 50) + "…" : x.d.n)), datasets: [
+      data: { labels: use.map(x => barLbl(x.d, 52)), datasets: [
         { label: "Capacity charge / contract price", data: use.map(x => x.v.cap), backgroundColor: use.map(x => rgba(colOf(x), 0.75)), borderColor: use.map(colOf), borderWidth: 1 },
         { label: "Fuel (assumed, BTM only)", data: use.map(x => x.v.fuel), backgroundColor: rgba("#F2C14E", 0.55), borderColor: "#F2C14E", borderWidth: 1 }
       ] },
       options: {
         indexAxis: "y", responsive: true, maintainAspectRatio: false, animation: false,
         plugins: { legend: { position: "bottom", labels: { boxWidth: 12, padding: 12 } },
-          tooltip: { callbacks: { title: it => use[it[0].dataIndex].d.n,
+          tooltip: { filter: it => !use[it.dataIndex].d._hdr, callbacks: { title: it => use[it[0].dataIndex].d.n,
             label: it => it.dataset.label + ": $" + fmt(it.parsed.x, 0) + "/MWh",
             afterBody: it => { const x = use[it[0].dataIndex]; return ["Total: $" + fmt(x.v.total, 0) + "/MWh", "Basis: " + (x.d.cat === "Grid" ? x.d.mwhLbl : x.d.kwmoLbl)]; } } } },
-        scales: { x: { stacked: true, grid: { color: GRID }, title: { display: true, text: "$ per MWh" }, ticks: { callback: v => "$" + v } }, y: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, font: { size: 10.5 } } } }
+        scales: { x: { stacked: true, grid: { color: GRID }, title: { display: true, text: "$ per MWh" }, ticks: { callback: v => "$" + v } }, y: { stacked: true, grid: { display: false }, ticks: hdrTicks(use.map(x => x.d)) } }
       }
     });
     const a = assume();
@@ -779,6 +814,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     renderCum(rows); renderTech(rows); renderBars(rows); renderCompare(); renderMap(rows); renderTable(rows);
   }
   if (mapEnabled) initMap();
+  ["barSort", "barGroup"].forEach(id => $(id).addEventListener("change", () => { renderBars(filtered()); renderCompare(); }));
   Object.keys(els).forEach(k => els[k].addEventListener(els[k].tagName === "INPUT" ? "input" : "change", render));
   const dated = ALL.map(d => d.ann).filter(Boolean).sort();
   $("meta").textContent = ALL.filter(d => d.cat !== "Grid").length + " BTM deals + " + ALL.filter(d => d.cat === "Grid").length + " grid reference · announcements " + dated[0].slice(0, 7) + " to " + dated[dated.length - 1].slice(0, 7) + " · compiled " + DATA.asOf;

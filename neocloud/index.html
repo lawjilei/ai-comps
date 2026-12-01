@@ -291,6 +291,21 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
       </div>
       <div class="note" id="mapNote"></div>
     </div>
+    <div class="span2" style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:2px">
+      <label class="f" style="flex:0 0 230px">Bar charts: sort by
+        <select id="barSort">
+          <option value="value" selected>Value (high to low)</option>
+          <option value="new">Announced (newest first)</option>
+          <option value="old">Announced (oldest first)</option>
+        </select>
+      </label>
+      <label class="f" style="flex:0 0 190px">Bar charts: group
+        <select id="barGroup">
+          <option value="" selected>No grouping</option>
+          <option value="year">Group by announced year</option>
+        </select>
+      </label>
+    </div>
     <div class="panel">
       <h2>TCV by deal <span class="hint">all deals, $mm · color = <span class="cby">customer type</span></span></h2>
       <div class="chart-box tall" id="barBox"><canvas id="barChart"></canvas></div>
@@ -981,68 +996,62 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     });
   }
 
-  function buildBar(rows) {
-    const top = rows.filter(d => num(d.tcvMm) != null).sort((a,b) => b.tcvMm - a.tcvMm);
-    const box = document.getElementById("barBox");
+  // ---------- Bar charts by deal: "(YYYY-MM)" label, sort and group by announced year ----------
+  function barYm(d) { const a = d.announced; return (typeof a === "string" && /^\d{4}-\d{2}/.test(a)) ? a.slice(0, 7) : ""; }
+  function barLbl(d) { if (d._hdr) return "── " + d._hdr + " ──"; const ym = barYm(d); return barLabel(d) + (ym ? " (" + ym + ")" : ""); }
+  function barItems(rows, valFn) {
+    const sortSel = document.getElementById("barSort"), grpSel = document.getElementById("barGroup");
+    const mode = sortSel ? sortSel.value : "value", grouped = !!grpSel && grpSel.value === "year";
+    const cmp = mode === "new" ? (a, b) => (barYm(b) || "0").localeCompare(barYm(a) || "0") || valFn(b) - valFn(a)
+      : mode === "old" ? (a, b) => (barYm(a) || "9999").localeCompare(barYm(b) || "9999") || valFn(b) - valFn(a)
+      : (a, b) => valFn(b) - valFn(a);
+    const list = rows.filter(d => valFn(d) != null).sort(cmp);
+    if (!grouped) return list;
+    const yr = d => barYm(d).slice(0, 4) || "Undated";
+    const years = Array.from(new Set(list.map(yr)));
+    years.sort((a, b) => a === "Undated" ? 1 : b === "Undated" ? -1 : (mode === "old" ? a.localeCompare(b) : b.localeCompare(a)));
+    const out = [];
+    years.forEach(y => { out.push({ _hdr: y }); list.forEach(d => { if (yr(d) === y) out.push(d); }); });
+    return out;
+  }
+  function buildDealBar(chartId, boxId, rows, valFn, xTitle, colorFn, tipFn) {
+    const top = barItems(rows, valFn);
+    const box = document.getElementById(boxId);
     if (box) box.style.height = Math.max(400, 70 + top.length * 22) + "px";
-    replaceChart("barChart", {
+    const isH = i => !!(top[i] && top[i]._hdr);
+    replaceChart(chartId, {
       type: "bar",
-      data: {
-        labels: top.map(barLabel),
-        datasets: [{
-          data: top.map(d => d.tcvMm),
-          backgroundColor: top.map(d => rgba(groupMeta(d).color, 0.75)),
-          borderColor: top.map(d => groupMeta(d).color),
-          borderWidth: 1, borderRadius: 4,
-        }]
-      },
+      data: { labels: top.map(barLbl), datasets: [{
+        data: top.map(d => d._hdr ? null : valFn(d)),
+        backgroundColor: top.map(d => d._hdr ? "rgba(0,0,0,0)" : rgba(colorFn(d), 0.75)),
+        borderColor: top.map(d => d._hdr ? "rgba(0,0,0,0)" : colorFn(d)),
+        borderWidth: 1, borderRadius: 4
+      }] },
       options: {
         animation: false, indexAxis: "y", responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false }, tooltip: { callbacks: {
+        plugins: { legend: { display: false }, tooltip: { filter: it => !isH(it.dataIndex), callbacks: {
           title(items) { return items.length ? top[items[0].dataIndex].deal : ""; },
-          label(ctx) {
-            const d = top[ctx.dataIndex];
-            return ["TCV: " + fmt(ctx.raw, 0) + " $mm", "Type: " + typeMeta(d).label, "Platform: " + (d.platform || "—")];
-          }
+          label(ctx) { return tipFn(top[ctx.dataIndex], ctx.raw); }
         }}},
         scales: {
-          x: { title: { display: true, text: "TCV ($mm)" }, grid: { color: GRID } },
-          y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: 11 } } }
+          x: { title: { display: true, text: xTitle }, grid: { color: GRID } },
+          y: { grid: { display: false }, ticks: { autoSkip: false, color: c => isH(c.index) ? "#e8eef8" : "#9aa8bf", font: c => ({ size: 11, weight: isH(c.index) ? "700" : "400" }) } }
         }
       }
     });
   }
+  let barRows = [];
+  ["barSort", "barGroup"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("change", () => { buildBar(barRows); buildBar2(barRows); }); });
+
+  function buildBar(rows) {
+    barRows = rows;
+    buildDealBar("barChart", "barBox", rows, d => num(d.tcvMm), "TCV ($mm)", d => groupMeta(d).color,
+      (d, v) => ["TCV: " + fmt(v, 0) + " $mm", "Type: " + typeMeta(d).label, "Platform: " + (d.platform || "—"), "Announced: " + (barYm(d) || "—")]);
+  }
 
   function buildBar2(rows) {
-    const top = rows.filter(d => num(d.gpuHrAdj) != null).sort((a, b) => b.gpuHrAdj - a.gpuHrAdj);
-    const box = document.getElementById("barBox2");
-    if (box) box.style.height = Math.max(400, 70 + top.length * 22) + "px";
-    replaceChart("barChart2", {
-      type: "bar",
-      data: {
-        labels: top.map(barLabel),
-        datasets: [{
-          data: top.map(d => d.gpuHrAdj),
-          backgroundColor: top.map(d => rgba(groupMeta(d).color, 0.75)),
-          borderColor: top.map(d => groupMeta(d).color),
-          borderWidth: 1, borderRadius: 4,
-        }]
-      },
-      options: {
-        animation: false, indexAxis: "y", responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false }, tooltip: { callbacks: {
-          title(items) { return items.length ? top[items[0].dataIndex].deal : ""; },
-          label(ctx) {
-            const d = top[ctx.dataIndex];
-            return ["$/GPU-hr (Adj): $" + fmt(ctx.raw), "$/GPU-hr (headline): $" + fmt(d.gpuHr), "Type: " + typeMeta(d).label, "Platform: " + (d.platform || "—")];
-          }
-        }}},
-        scales: {
-          x: { title: { display: true, text: "$/GPU-hr (Adj)" }, grid: { color: GRID } },
-          y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: 11 } } }
-        }
-      }
-    });
+    buildDealBar("barChart2", "barBox2", rows, d => num(d.gpuHrAdj), "$/GPU-hr (Adj)", d => groupMeta(d).color,
+      (d, v) => ["$/GPU-hr (Adj): $" + fmt(v), "$/GPU-hr (headline): $" + fmt(d.gpuHr), "Type: " + typeMeta(d).label, "Platform: " + (d.platform || "—"), "Announced: " + (barYm(d) || "—")]);
   }
 
   // ---------- Deal map ----------
