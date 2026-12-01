@@ -209,6 +209,103 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
   .top, .bottom { border-width: 1px; border-color: var(--divider); box-shadow: none; }
 }
 </style>
+<style>
+/* ---------- Skins: shared across the colo, neocloud and BTM power pages ---------- */
+html[data-skin="dark2"] {
+  --bg:#0f1012; --panel:#17191d; --panel2:#1f2227; --border:#33373f; --text:#f0f1f3; --muted:#a3a8b3; --accent:#f2b84b; --accent2:#f2b84b;
+  --card:#1b1d22; --input:#111316; --chrome:#262a31; --chrome2:#21242a; --canvas:#0a0b0d; --divider:#3a3f48; --grid:#2a2d33;
+  --edge:#f2b84b; --btn:#f2b84b; --btn-ink:#231a05; --btn-icon:#7dd3fc;
+  --map-bg:#111316; --map-state:#1b1d22; --map-stroke:#33373f; --map-hover:#262a31; --map-border:#4a4f59; --tip-bg:rgba(17,19,22,.96); --legend-bg:rgba(17,19,22,.78);
+}
+html[data-skin="light1"] {
+  color-scheme: light;
+  --bg:#f4f6fa; --panel:#ffffff; --panel2:#eef1f6; --border:#d3d9e4; --text:#162033; --muted:#5b6679; --accent:#2f5fd0; --accent2:#0e8f82;
+  --card:#ffffff; --input:#ffffff; --shadow:0 6px 18px rgba(20,30,50,.10); --chrome:#dde4f0; --chrome2:#e5eaf3; --canvas:#f4f6fa; --divider:#c3cbd9; --grid:#e3e7ee;
+  --edge:#0e8f82; --btn:#0e8f82; --btn-ink:#ffffff; --btn-icon:#c2410c; --frame-shadow:rgba(20,30,50,.22); --zebra:rgba(20,30,50,.035);
+  --map-bg:#eef1f6; --map-state:#ffffff; --map-stroke:#c3cbd9; --map-hover:#e5eaf3; --map-border:#9aa5b8; --tip-bg:rgba(255,255,255,.97); --legend-bg:rgba(255,255,255,.88); --hot:#162033;
+}
+/* Hard-coded colours rerouted through skin variables (defaults = Dark Theme 1) */
+.top { border-bottom-color: var(--edge, #3dd6c6); box-shadow: 0 10px 26px var(--frame-shadow, rgba(0,0,0,.6)); }
+.bottom { border-top-color: var(--edge, #3dd6c6); box-shadow: 0 -10px 26px var(--frame-shadow, rgba(0,0,0,.6)); }
+tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
+.map-box { background: var(--map-bg, #0e1522); }
+.map-box .state { fill: var(--map-state, #151d2c); stroke: var(--map-stroke, #2a3548); }
+.map-box .state:hover { fill: var(--map-hover, #1a2436); }
+.map-box .border { stroke: var(--map-border, #3a475e); }
+.map-box .site.hot { stroke: var(--hot, #fff); }
+.map-tip { background: var(--tip-bg, rgba(14,21,34,.96)); }
+.map-legend { background: var(--legend-bg, rgba(14,21,34,.75)); }
+.bottom-bar .seg { border-color: color-mix(in srgb, var(--btn, #3dd6c6) 60%, transparent); }
+.bottom-bar .seg button { color: var(--btn, #3dd6c6); background: color-mix(in srgb, var(--btn, #3dd6c6) 13%, transparent); }
+.bottom-bar .seg button + button { border-left-color: color-mix(in srgb, var(--btn, #3dd6c6) 45%, transparent); }
+.bottom-bar .seg button:hover, .bottom-bar .seg button:focus-visible { color: var(--btn, #3dd6c6); background: color-mix(in srgb, var(--btn, #3dd6c6) 26%, transparent); }
+.bottom-bar .seg button.on { color: var(--btn-ink, #06231f); background: var(--btn, #3dd6c6); }
+.bottom-bar .seg button svg { stroke: var(--btn-icon, #f2c14e); }
+.bottom-bar .seg button.on svg { stroke: var(--btn-ink, #0b0f17); }
+@media (max-width: 980px), (hover: none) and (pointer: coarse) { .top, .bottom { box-shadow: none; border-color: var(--divider); } }
+/* Skin picker */
+.skin { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.skin select, .skin input { width: 170px; padding: 5px 8px; font-size: .82rem; text-transform: none; letter-spacing: 0; }
+.skin button { all: unset; cursor: pointer; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 7px; color: var(--text); background: var(--input); font-size: .85rem; }
+.skin button:hover, .skin button:focus-visible { border-color: var(--accent); }
+.skin [hidden] { display: none !important; }
+</style>
+<script>
+/* Skins. Selection and custom names are kept in this browser (localStorage) under keys shared by all three pages. */
+(function () {
+  var SKINS = [{ id: "dark1", name: "Dark Theme 1" }, { id: "dark2", name: "Dark Theme 2" }, { id: "light1", name: "Light Theme 1" }];
+  var K = "aiComps:skin", KN = "aiComps:skinNames";
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function loadNames() { try { var o = JSON.parse(get(KN) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; } }
+  var names = loadNames();
+  var cur = get(K); if (!SKINS.some(function (s) { return s.id === cur; })) cur = "dark1";
+  function nameOf(s) { var n = names[s.id]; return (typeof n === "string" && n.trim()) ? n.trim() : s.name; }
+  function apply(id, fire) {
+    cur = id; document.documentElement.setAttribute("data-skin", id);
+    if (fire) window.dispatchEvent(new Event("skinchange"));
+  }
+  window.skinVar = function (n, fb) { var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || fb; };
+  apply(cur, false);
+  var sel, editBtn, inp, okBtn, noBtn;
+  function fill() {
+    if (!sel) return; sel.innerHTML = "";
+    SKINS.forEach(function (s) { var o = document.createElement("option"); o.value = s.id; o.textContent = nameOf(s); sel.appendChild(o); });
+    sel.value = cur;
+  }
+  function editing(on) {
+    sel.hidden = on; editBtn.hidden = on; inp.hidden = !on; okBtn.hidden = !on; noBtn.hidden = !on;
+    if (on) { var s = SKINS.filter(function (x) { return x.id === cur; })[0]; inp.value = nameOf(s); inp.focus(); inp.select(); } else { sel.focus(); }
+  }
+  function save() {
+    var v = inp.value.trim().slice(0, 30);
+    if (v) names[cur] = v; else delete names[cur];
+    set(KN, JSON.stringify(names)); fill(); editing(false);
+  }
+  function build() {
+    var box = document.getElementById("skinBox"); if (!box) return;
+    box.innerHTML = '<span id="skinLbl">Skin</span><select id="skinSel" aria-labelledby="skinLbl"></select>'
+      + '<button type="button" id="skinEdit" title="Rename this skin" aria-label="Rename this skin">&#9998;</button>'
+      + '<input id="skinName" type="text" maxlength="30" aria-label="Skin name" hidden>'
+      + '<button type="button" id="skinOk" title="Save name" aria-label="Save name" hidden>&#10003;</button>'
+      + '<button type="button" id="skinNo" title="Cancel" aria-label="Cancel" hidden>&#10005;</button>';
+    sel = document.getElementById("skinSel"); editBtn = document.getElementById("skinEdit"); inp = document.getElementById("skinName");
+    okBtn = document.getElementById("skinOk"); noBtn = document.getElementById("skinNo");
+    fill();
+    sel.addEventListener("change", function () { set(K, sel.value); apply(sel.value, true); });
+    editBtn.addEventListener("click", function () { editing(true); });
+    okBtn.addEventListener("click", save);
+    noBtn.addEventListener("click", function () { editing(false); });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") save(); else if (e.key === "Escape") editing(false); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  /* Keep other open tabs of these pages in step. */
+  window.addEventListener("storage", function (e) {
+    if (e.key === KN) { names = loadNames(); fill(); }
+    if (e.key === K && e.newValue && SKINS.some(function (s) { return s.id === e.newValue; })) { apply(e.newValue, true); if (sel) sel.value = cur; }
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -217,6 +314,7 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
   <div class="nav" id="nav"><button type="button" aria-haspopup="true" aria-expanded="false"><span>Neocloud Comps KPI Visualizer</span><span class="caret">&#9660;</span></button><div class="nav-menu" role="menu"></div></div>
   <div class="sub">GPU cloud contract comps</div>
   <div class="sub" id="meta"></div>
+  <div class="skin" id="skinBox"></div>
 </header>
 <div class="wrap">
   <div class="filters">
@@ -651,7 +749,12 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
 (function () {
   const ACCENT = "#5b8cff";
   const ACCENT2 = "#3dd6c6";
-  const GRID = "#1e283a";
+  let GRID = skinVar("--grid", "#1e283a");
+  window.addEventListener("skinchange", function () {
+    GRID = skinVar("--grid", "#1e283a");
+    if (typeof Chart !== "undefined") { Chart.defaults.color = skinVar("--muted", "#9aa8bf"); Chart.defaults.borderColor = skinVar("--border", "#2a3548"); }
+    render();
+  });
 
   function rgba(hex, a) {
     const h = hex.replace("#","");
@@ -676,8 +779,8 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     });
   }
   if (chartsEnabled) {
-    Chart.defaults.color = "#9aa8bf";
-    Chart.defaults.borderColor = "#2a3548";
+    Chart.defaults.color = skinVar("--muted", "#9aa8bf");
+    Chart.defaults.borderColor = skinVar("--border", "#2a3548");
     Chart.defaults.font.family = "Inter, Segoe UI, system-ui, sans-serif";
   } else {
     showChartError("Chart.js failed to load. Charts disabled; KPIs, filters, and table still work.");
@@ -1054,7 +1157,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
         }}},
         scales: {
           x: { title: { display: true, text: xTitle }, grid: { color: GRID } },
-          y: { grid: { display: false }, ticks: { autoSkip: false, color: c => isH(c.index) ? "#e8eef8" : "#9aa8bf", font: c => ({ size: 11, weight: isH(c.index) ? "700" : "400" }) } }
+          y: { grid: { display: false }, ticks: { autoSkip: false, color: c => isH(c.index) ? skinVar("--text", "#e8eef8") : skinVar("--muted", "#9aa8bf"), font: c => ({ size: 11, weight: isH(c.index) ? "700" : "400" }) } }
         }
       }
     });
