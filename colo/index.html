@@ -211,6 +211,16 @@ body { background: var(--canvas); }
 a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
 </style>
+<style>
+/* Deals-table size buttons: theme green with contrasting icons */
+.bottom-bar .seg { border-color: rgba(61,214,198,.6); }
+.bottom-bar .seg button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: .78rem; font-weight: 650; color: #3dd6c6; background: rgba(61,214,198,.13); }
+.bottom-bar .seg button + button { border-left: 1px solid rgba(61,214,198,.45); }
+.bottom-bar .seg button:hover, .bottom-bar .seg button:focus-visible { color: #8ff3e7; background: rgba(61,214,198,.26); }
+.bottom-bar .seg button.on { color: #06231f; background: #3dd6c6; }
+.bottom-bar .seg button svg { width: 13px; height: 13px; flex: none; fill: none; stroke: #f2c14e; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bottom-bar .seg button.on svg { stroke: #0b0f17; }
+</style>
 </head>
 <body>
 
@@ -321,7 +331,7 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
   <p class="foot">Data compiled from public filings and press releases. © @HLJ Capital Advisors LLC</p>
 </div></div>
 <div class="bottom" id="bottom" data-state="partial"><div class="wrap">
-  <div class="bottom-bar"><h2>Deals <span id="tableCount" style="color:var(--muted);font-weight:500"></span></h2><span class="seg" role="group" aria-label="Deals table size"><button type="button" data-state="collapsed">Hide</button><button type="button" data-state="partial">3 rows</button><button type="button" data-state="expanded">Expand</button></span></div>
+  <div class="bottom-bar"><h2>Deals <span id="tableCount" style="color:var(--muted);font-weight:500"></span></h2><span class="seg" role="group" aria-label="Deals table size"><button type="button" data-state="collapsed"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4l5 5 5-5"/><path d="M3 13h10"/></svg>Hide</button><button type="button" data-state="partial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h10"/></svg>3 Rows</button><button type="button" data-state="expanded"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 12l5-5 5 5"/><path d="M3 3h10"/></svg>Expand</button></span></div>
   <div class="table-wrap">
     <table id="dealTable"><thead></thead><tbody></tbody></table>
   </div>
