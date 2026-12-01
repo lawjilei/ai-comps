@@ -189,7 +189,7 @@ body { background: var(--canvas); }
   .map-box { max-height: 60vh; }
 }
 a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
-</style><style>.assume{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 10px}.assume label.f{flex:0 0 150px}</style>
+</style><style>.assume{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 10px}.assume label.f{flex:0 0 150px}td.wrapc{max-width:260px;overflow:hidden;text-overflow:ellipsis}td.wrapc.wide{max-width:520px}.bottom[data-state="expanded"] td.wrapc{white-space:normal;min-width:240px}.bottom[data-state="expanded"] td.wrapc.wide{min-width:420px}#dealTable th{white-space:nowrap}</style>
 </head>
 <body>
 
@@ -725,7 +725,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     { k: "val", l: "Disclosed $mm", n: 0, pre: "$" }, { k: "valBasis", l: "$ basis" },
     { k: "struct", l: "Structure" }, { k: "note", l: "Notes" }
   ];
-  let sortKey = "mw", sortDir = -1;
+  let sortKey = "ann", sortDir = -1;
   function cellVal(d, c) { return c.get ? c.get(d) : d[c.k]; }
   function renderTable(rows) {
     const thead = document.querySelector("#dealTable thead"), tbody = document.querySelector("#dealTable tbody");
@@ -743,16 +743,28 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
       if (c.k === "n") return '<td class="deal" title="' + escapeHtml(d.n) + '"><span class="dot" style="background:' + groupMeta(d).color + '"></span><a class="deal-link" href="' + escapeHtml(d.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(d.n) + "</a></td>";
       if (c.k === "firm") return "<td>" + firmPill(d.firm) + "</td>";
       if (c.k === "ann") return "<td>" + (v ? (d.approx ? "~" : "") + escapeHtml(v) : "—") + "</td>";
-      if (c.k === "note" || c.k === "struct") return '<td style="white-space:normal;min-width:' + (c.k === "note" ? 420 : 240) + 'px">' + (v ? escapeHtml(v) : "—") + "</td>";
+      if (c.k === "note" || c.k === "struct" || c.k === "kwmoLbl" || c.k === "capexLbl" || c.k === "mwhLbl") return '<td class="wrapc' + (c.k === "note" ? " wide" : "") + '" title="' + (v ? escapeHtml(v) : "") + '">' + (v ? escapeHtml(v) : "—") + "</td>";
       if (c.n != null) return '<td class="num">' + (num(v) == null ? "—" : (c.pre || "") + fmt(v, c.n)) + "</td>";
       return "<td>" + (v == null || v === "" ? "—" : escapeHtml(v)) + "</td>";
     }).join("") + "</tr>").join("") : '<tr><td class="empty" colspan="' + COLS.length + '">No deals match the filters.</td></tr>';
     $("tableCount").textContent = "(" + rows.length + " of " + ALL.length + ")";
+    fitPartial();
     thead.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
       const k = th.getAttribute("data-k"); if (k === sortKey) sortDir = -sortDir; else { sortKey = k; const c = COLS.find(x => x.k === k); sortDir = c.n != null ? -1 : 1; }
       renderTable(filtered());
     }));
   }
+
+  // Size the "3 rows" state to exactly the header plus three rows.
+  function fitPartial() {
+    const pane = $("bottom"), wrap = pane && pane.querySelector(".table-wrap"); if (!wrap) return;
+    if (pane.getAttribute("data-state") !== "partial") { wrap.style.height = ""; return; }
+    const head = document.querySelector("#dealTable thead"), rows = document.querySelectorAll("#dealTable tbody tr");
+    let h = head.getBoundingClientRect().height;
+    for (let i = 0; i < Math.min(3, rows.length); i++) h += rows[i].getBoundingClientRect().height;
+    wrap.style.height = Math.ceil(h + (wrap.offsetHeight - wrap.clientHeight) + 1) + "px";
+  }
+  window.addEventListener("resize", fitPartial);
 
   // ---------- Render ----------
   function render() {
