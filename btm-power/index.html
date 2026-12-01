@@ -305,6 +305,74 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
   });
 })();
 </script>
+<style>
+/* ---------- Research UX layer: expand, cross-select, inspector, heatmap, density, data-quality icons ---------- */
+.hdr-tools { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.hdr-tools .skin { margin-left: 0; }
+.dens { display: inline-flex; align-items: center; gap: 6px; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.dens .seg2 { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.dens button { all: unset; cursor: pointer; padding: 5px 9px; font-size: .74rem; text-transform: none; letter-spacing: 0; color: var(--muted); background: var(--input); }
+.dens button + button { border-left: 1px solid var(--border); }
+.dens button:hover, .dens button:focus-visible { color: var(--text); }
+.dens button.on { color: var(--btn-ink, #06231f); background: var(--btn, #3dd6c6); font-weight: 650; }
+body[data-density="compact"] .chart-box:not(.tall) { height: 290px; }
+body[data-density="compact"] .panel { padding: 8px 10px 10px; }
+body[data-density="compact"] .charts { gap: 8px; margin-bottom: 8px; }
+body[data-density="compact"] th, body[data-density="compact"] td { padding: 3px 6px; }
+body[data-density="compact"] table { font-size: .67rem; }
+body[data-density="compact"] .kpi { padding: 7px 10px; }
+body[data-density="compact"] .kpi .val { font-size: 1.02rem; margin-top: 2px; }
+body[data-density="compact"] .top .filters { gap: 6px; margin: 6px 0 8px; }
+body[data-density="compact"] .filters input, body[data-density="compact"] .filters select { padding: 5px 8px; font-size: .82rem; }
+body[data-density="expanded"] .chart-box:not(.tall) { height: 540px; }
+body[data-density="expanded"] .panel { padding: 16px 18px 20px; }
+body[data-density="expanded"] .charts { gap: 16px; margin-bottom: 16px; }
+body[data-density="expanded"] th, body[data-density="expanded"] td { padding: 9px 10px; }
+body[data-density="expanded"] table { font-size: .8rem; }
+body[data-density="expanded"] .kpi .val { font-size: 1.45rem; }
+/* expand a chart panel to the whole window */
+.panel h2 { display: flex; align-items: baseline; gap: 8px; }
+.panel h2 .hint { flex: 1 1 auto; }
+.pmax { all: unset; cursor: pointer; flex: none; align-self: center; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); background: var(--input); }
+.pmax:hover, .pmax:focus-visible { color: var(--text); border-color: var(--accent); }
+.pmax svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.panel.panel-max { position: fixed; inset: 0; z-index: 200; border-radius: 0; overflow: auto; padding: 16px 22px 20px; }
+.panel.panel-max .chart-box:not(.tall) { height: calc(100vh - 120px) !important; }
+.panel.panel-max .map-box { max-height: none; aspect-ratio: auto; height: calc(100vh - 130px); }
+/* selected deal */
+#dealTable tbody tr { cursor: pointer; }
+#dealTable tbody tr.ux-sel, #dealTable tbody tr.ux-sel:nth-child(even) { background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+/* data-quality icons */
+.qi { display: inline-flex; vertical-align: -2px; margin-left: 4px; cursor: help; }
+.qi svg { width: 12px; height: 12px; display: block; }
+.qleg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-left: auto; font-size: .7rem; color: var(--muted); }
+.qleg span { display: inline-flex; align-items: center; gap: 3px; }
+.qleg .qi { margin-left: 0; }
+.heatbtn { all: unset; cursor: pointer; padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: .74rem; color: var(--muted); background: var(--input); }
+.heatbtn.on { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+/* transaction inspector */
+#uxInsp { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 94vw); z-index: 300; background: var(--panel); border-left: 2px solid var(--edge, #3dd6c6); box-shadow: -14px 0 34px rgba(0,0,0,.45); transform: translateX(105%); transition: transform .18s ease; display: flex; flex-direction: column; }
+#uxInsp.open { transform: none; }
+#uxInsp .ih { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px 10px; border-bottom: 1px solid var(--border); background: var(--panel2); }
+#uxInsp .ih h3 { margin: 0; font-size: 1.02rem; line-height: 1.25; flex: 1; }
+#uxInsp .ih button { all: unset; cursor: pointer; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 7px; color: var(--text); }
+#uxInsp .ih button:hover, #uxInsp .ih button:focus-visible { border-color: var(--accent); }
+#uxInsp .ib { overflow: auto; padding: 12px 16px 24px; font-size: .8rem; }
+#uxInsp .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+#uxInsp .chips span { padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: .7rem; color: var(--muted); }
+#uxInsp h4 { margin: 14px 0 6px; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+#uxInsp dl { margin: 0; display: grid; grid-template-columns: minmax(120px, 42%) 1fr; gap: 4px 10px; }
+#uxInsp dt { color: var(--muted); }
+#uxInsp dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#uxInsp dd small { display: block; color: var(--muted); font-size: .7rem; }
+#uxInsp .mini { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--map-bg, #0e1522); }
+#uxInsp .mini svg { display: block; width: 100%; height: 190px; }
+#uxInsp .mini .st { fill: var(--map-state, #151d2c); stroke: var(--map-stroke, #2a3548); stroke-width: .6; }
+#uxInsp .mini .cap { display: flex; justify-content: space-between; gap: 8px; padding: 6px 9px; font-size: .72rem; color: var(--muted); border-top: 1px solid var(--border); }
+#uxInsp a { color: var(--accent); }
+#uxInsp p.note { margin: 0 0 6px; color: var(--text); line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { #uxInsp { transition: none; } }
+</style>
 </head>
 <body>
 
@@ -744,6 +812,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     if (chartsEnabled) replaceChart("barChart", {
       type: "bar",
       data: { labels: use.map(d => barLbl(d, 58)), datasets: [{
+        deals: use,
         data: use.map(d => d._hdr ? null : num(d.mw)),
         backgroundColor: use.map(d => d._hdr ? "rgba(0,0,0,0)" : rgba(groupMeta(d).color, firmish(d) ? 0.75 : 0.18)),
         borderColor: use.map(d => d._hdr ? "rgba(0,0,0,0)" : groupMeta(d).color), borderWidth: 1
@@ -780,8 +849,8 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     if (chartsEnabled) replaceChart("cmpChart", {
       type: "bar",
       data: { labels: use.map(x => barLbl(x.d, 52)), datasets: [
-        { label: "Capacity charge / contract price", data: use.map(x => x.v.cap), backgroundColor: use.map(x => rgba(colOf(x), 0.75)), borderColor: use.map(colOf), borderWidth: 1 },
-        { label: "Fuel (assumed, BTM only)", data: use.map(x => x.v.fuel), backgroundColor: rgba("#F2C14E", 0.55), borderColor: "#F2C14E", borderWidth: 1 }
+        { label: "Capacity charge / contract price", deals: use.map(x => x.d), data: use.map(x => x.v.cap), backgroundColor: use.map(x => rgba(colOf(x), 0.75)), borderColor: use.map(colOf), borderWidth: 1 },
+        { label: "Fuel (assumed, BTM only)", deals: use.map(x => x.d), data: use.map(x => x.v.fuel), backgroundColor: rgba("#F2C14E", 0.55), borderColor: "#F2C14E", borderWidth: 1 }
       ] },
       options: {
         indexAxis: "y", responsive: true, maintainAspectRatio: false, animation: false,
@@ -935,6 +1004,37 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     if (chartsEnabled) { Chart.defaults.color = MUTED; Chart.defaults.borderColor = GRID; }
     render();
   });
+  // ---------- Adapter for the shared UX layer ----------
+  const F = (v, dp, pre, suf) => (v == null || v === "" || isNaN(+v)) ? null : (pre || "") + (+v).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp }) + (suf || "");
+  const VAL_EST = /midpoint|estimated cost/i, VAL_CALC = /implied/i;
+  const qVal = d => VAL_CALC.test(d.capexLbl || "") && isPort(d) ? "C" : (VAL_EST.test((d.kwmoLbl || "") + " " + (d.capexLbl || "") + " " + (d.valBasis || "")) || d.valBasis === "Equipment revenue") ? "E" : (d.firm === "Reported" ? "O" : "D");
+  const qMw = d => d.firm === "Reported" ? "O" : (/estimated|remainder/i.test(d.note || "") && d.approx && /AEP Ohio/.test(d.n) ? "E" : "D");
+  const qGrid = d => /estimate/i.test(d.mwhLbl || "") ? "E" : "C";
+  window.UX_PAGE = {
+    deals: () => ALL,
+    chips: d => [catLabel(d.cat), d.firm, d.tech, d.ctype, d.st || d.country],
+    geoNote: () => "city-level",
+    val: (d, k) => k === "allIn" ? (allIn(d) ? allIn(d).total : null) : d[k],
+    cols: {
+      kwmo: { heat: "price", q: () => "C", why: d => d.kwmoLbl }, allIn: { heat: "price", q: d => d.cat === "Grid" ? qGrid(d) : "C" },
+      mwhP: { heat: "price", q: qGrid, why: d => d.mwhLbl }, capexKw: { heat: "capint", q: () => "C", why: d => d.capexLbl },
+      val: { q: qVal, why: d => d.valBasis }, mw: { q: qMw }, ann: { q: d => d.approx ? "E" : "D", why: d => d.approx ? "date approximate to the month" : "" }
+    },
+    sections: d => { const ai = allIn(d), a = assume(); return [
+      { t: "Economics", rows: [
+        ["Implied $/kW-month", F(d.kwmo, 1, "$"), "C", d.kwmoLbl], ["All-in $/MWh (est.)", ai ? F(ai.total, 0, "$") : null, d.cat === "Grid" ? qGrid(d) : "C", ai && d.cat !== "Grid" ? "Capacity $" + F(ai.cap, 0) + " + fuel $" + F(ai.fuel, 0) : null],
+        ["Grid $/MWh", F(d.mwhP, 0, "$"), d.mwhP != null ? qGrid(d) : null, d.mwhLbl], ["Capex / equipment $/kW", F(d.capexKw, 0, "$"), "C", d.capexLbl], ["Disclosed amount", F(d.val, 0, "$", "mm"), d.val != null ? qVal(d) : null, d.valBasis] ] },
+      { t: "Contract", rows: [
+        ["MW", F(d.mw, 0), d.mw != null ? qMw(d) : null], ["Initial term", F(d.term, 1, "", " yrs")], ["Extension option", F(d.ext, 0, "", " yrs")], ["Structure", d.struct], ["Firmness", d.firm],
+        ["Announced", d.ann ? (d.approx ? "~" : "") + d.ann : null, d.ann ? (d.approx ? "E" : "D") : null], ["First power", d.cod] ] },
+      { t: "Counterparty", rows: [["Provider", d.prov], ["Customer", d.cust], ["Customer type", d.ctype], ["Technology", d.tech]] },
+      { t: "Site", rows: [["Site", d.site], ["State", d.st], ["Country", d.country]] },
+      { t: "Assumptions behind all-in $/MWh", rows: (ai && d.cat !== "Grid") ? [["Load factor", F(a.lf * 100, 0, "", "%"), "E"], ["Gas price", F(a.gas, 2, "$", "/MMBtu"), "E"], ["Heat rate", F(d.tg === "Fuel cell" ? a.hrFc : a.hr, 1, "", " MMBtu/MWh"), "E"]] : [] }
+    ]; },
+    notes: d => [d.note],
+    sources: d => [{ label: "Source: " + (d.url || "").replace(/^https?:\/\/(www\.)?/, "").split("/")[0], url: d.url }]
+  };
+
   if (mapEnabled) initMap();
   ["barSort", "barGroup"].forEach(id => $(id).addEventListener("change", () => { renderBars(filtered()); renderCompare(); }));
   Object.keys(els).forEach(k => els[k].addEventListener(els[k].tagName === "INPUT" ? "input" : "change", render));
@@ -943,6 +1043,219 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   render();
 })();
 
+/*__UX_START__*/
+/* Research UX layer shared by the colo, neocloud and BTM power pages. Driven by window.UX_PAGE (set per page). */
+(function () {
+  "use strict";
+  const P = window.UX_PAGE; if (!P) return;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const nameOf = d => d ? (d.deal || d.n || null) : null;
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const sv = (n, fb) => (window.skinVar ? window.skinVar(n, fb) : fb);
+  function dealByName(n) { const all = P.deals(); for (let i = 0; i < all.length; i++) if (nameOf(all[i]) === n) return all[i]; return null; }
+
+  // ---------- Data-quality icons ----------
+  const Q = {
+    D: { label: "Disclosed", tip: "Disclosed: stated in a filing, press release or regulatory document",
+      svg: '<svg viewBox="0 0 16 16"><path d="M8 .8l1.9 1.5 2.4-.2.6 2.3 2 1.3-.9 2.3.9 2.3-2 1.3-.6 2.3-2.4-.2L8 15.2l-1.9-1.5-2.4.2-.6-2.3-2-1.3.9-2.3-.9-2.3 2-1.3.6-2.3 2.4.2z" fill="#16a34a"/><path d="M4.9 8.2l2.1 2.1 4.1-4.3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+    E: { label: "Estimated", tip: "Estimated: an analyst figure, inference or assumption, not stated by the parties",
+      svg: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="rgba(239,68,68,.16)" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="2.2 1.8"/><path d="M4.3 6.9c1.2-1.5 2.5-1.5 3.7 0s2.5 1.5 3.7 0M4.3 10c1.2-1.5 2.5-1.5 3.7 0s2.5 1.5 3.7 0" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round"/></svg>' },
+    C: { label: "Calculated", tip: "Calculated: derived from other figures on this page by a stated formula or model",
+      svg: '<svg viewBox="0 0 16 16"><rect x="1.2" y="1.2" width="13.6" height="13.6" rx="3" fill="#3b82f6"/><path d="M4.2 5.2h3.2M5.8 3.6v3.2M9 5.2h3M4.4 9.6l2.6 2.6M7 9.6l-2.6 2.6M9 10h3M9 12h3" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>' },
+    O: { label: "Other", tip: "Other: basis not classified in the dataset, or reported by press only",
+      svg: '<svg viewBox="0 0 16 16"><path d="M8 1l7 7-7 7-7-7z" fill="#8b93a3"/><path d="M6.3 6.4c0-2.2 3.4-2.2 3.4 0 0 1.3-1.7 1.3-1.7 2.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".95" fill="#fff"/></svg>' }
+  };
+  function qIcon(code, extra) { const q = Q[code]; if (!q) return ""; return '<span class="qi" title="' + esc(q.tip + (extra ? " — " + extra : "")) + '" aria-label="' + q.label + '">' + q.svg + "</span>"; }
+
+  // ---------- Header tools: density ----------
+  const header = document.querySelector(".top header"), skinBox = document.getElementById("skinBox");
+  const tools = document.createElement("div"); tools.className = "hdr-tools";
+  const dens = document.createElement("div"); dens.className = "dens";
+  dens.innerHTML = '<span id="densLbl">Density</span><span class="seg2" role="group" aria-labelledby="densLbl"><button type="button" data-d="compact">Compact</button><button type="button" data-d="standard">Standard</button><button type="button" data-d="expanded">Expanded</button></span>';
+  tools.appendChild(dens); if (skinBox) tools.appendChild(skinBox); if (header) header.appendChild(tools);
+  function setDensity(d, save) {
+    if (["compact", "standard", "expanded"].indexOf(d) === -1) d = "standard";
+    document.body.setAttribute("data-density", d);
+    dens.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.getAttribute("data-d") === d));
+    if (save) put("aiComps:density", d);
+    window.dispatchEvent(new Event("resize"));
+  }
+  dens.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setDensity(b.getAttribute("data-d"), true)));
+  setDensity(get("aiComps:density") || "standard", false);
+
+  // ---------- Expand a chart panel ----------
+  const ICON_MAX = '<svg viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2L9 7M6.5 14H2V9.5M2 14l5-5"/></svg>', ICON_MIN = '<svg viewBox="0 0 16 16"><path d="M13.5 6.5H9V2M9 6.5L14 2M2.5 9.5H7V14M7 9.5L2 14"/></svg>';
+  function closeMax() { document.querySelectorAll(".panel.panel-max").forEach(p => { p.classList.remove("panel-max"); const b = p.querySelector(".pmax"); if (b) { b.innerHTML = ICON_MAX; b.title = "Expand to full window"; } }); window.dispatchEvent(new Event("resize")); }
+  document.querySelectorAll(".charts .panel").forEach(p => {
+    const h = p.querySelector("h2"); if (!h) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "pmax"; b.title = "Expand to full window"; b.setAttribute("aria-label", "Expand chart to full window"); b.innerHTML = ICON_MAX;
+    b.addEventListener("click", () => {
+      const on = !p.classList.contains("panel-max"); closeMax();
+      if (on) { p.classList.add("panel-max"); b.innerHTML = ICON_MIN; b.title = "Back to dashboard (Esc)"; window.dispatchEvent(new Event("resize")); }
+    });
+    h.appendChild(b);
+  });
+
+  // ---------- Selection shared by charts, map, table and inspector ----------
+  let sel = null;
+  function keyAt(chart, di, i) {
+    const ds = chart.data.datasets[di]; if (!ds) return null;
+    const r = ds.data ? ds.data[i] : null;
+    let d = (r && typeof r === "object") ? (r.d || r._deal) : null;
+    if (!d && ds.deals) d = ds.deals[i];
+    if (typeof d === "string") return d;
+    if (!d || d._hdr) return null;
+    return nameOf(d);
+  }
+  const chartsOn = typeof Chart !== "undefined";
+  function eachChart(fn) { if (chartsOn) Object.keys(Chart.instances).forEach(k => fn(Chart.instances[k])); }
+  if (chartsOn) {
+    Chart.register({
+      id: "uxSelect",
+      afterEvent(chart, args) {
+        if (args.event.type !== "click") return;
+        const els = chart.getElementsAtEventForMode(args.event.native, "nearest", { intersect: true }, false);
+        if (!els.length) return;
+        const k = keyAt(chart, els[0].datasetIndex, els[0].index); if (k) select(k);
+      },
+      afterDatasetsDraw(chart) {
+        if (!sel) return;
+        const ctx = chart.ctx;
+        chart.data.datasets.forEach((ds, di) => {
+          const meta = chart.getDatasetMeta(di); if (!meta || meta.hidden) return;
+          meta.data.forEach((el, i) => {
+            if (keyAt(chart, di, i) !== sel) return;
+            ctx.save(); ctx.strokeStyle = sv("--text", "#ffffff"); ctx.lineWidth = 2.5;
+            if (meta.type === "bar") {
+              const p = el.getProps(["x", "y", "base", "width", "height", "horizontal"], true);
+              if (p.horizontal) ctx.strokeRect(Math.min(p.base, p.x) - 1, p.y - p.height / 2 - 2, Math.abs(p.x - p.base) + 3, p.height + 4);
+              else ctx.strokeRect(p.x - p.width / 2 - 2, Math.min(p.base, p.y) - 1, p.width + 4, Math.abs(p.y - p.base) + 3);
+            } else {
+              const r = ((el.options && el.options.radius) || 4) + 5;
+              ctx.beginPath(); ctx.arc(el.x, el.y, r, 0, Math.PI * 2); ctx.stroke();
+              ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(el.x, el.y, r + 5, 0, Math.PI * 2); ctx.stroke();
+            }
+            ctx.restore();
+          });
+        });
+      }
+    });
+    eachChart(c => c.update("none"));
+  }
+  function rowName(tr) { const a = tr.querySelector("a.deal-link"); return ((a || tr.cells[0] || {}).textContent || "").trim(); }
+  function markTable(scroll) {
+    let hit = null;
+    document.querySelectorAll("#dealTable tbody tr").forEach(tr => { const on = !!sel && rowName(tr) === sel; tr.classList.toggle("ux-sel", on); if (on) hit = tr; });
+    if (hit && scroll) {
+      const pane = document.getElementById("bottom");
+      if (pane && pane.getAttribute("data-state") === "collapsed") { const b = pane.querySelector('.seg button[data-state="partial"]'); if (b) b.click(); }
+      const wrap = hit.closest(".table-wrap");
+      if (wrap) { const head = wrap.querySelector("thead"); wrap.scrollTop = Math.max(0, hit.offsetTop - (head ? head.offsetHeight : 0) - 2); }
+    }
+  }
+  function markMap() { if (typeof d3 === "undefined") return; d3.selectAll("#dealMap circle.site").classed("hot", p => !!sel && !!p && nameOf(p.d) === sel); }
+  function select(k) {
+    sel = k; eachChart(c => c.draw()); markTable(true); markMap();
+    const d = dealByName(k); if (d) openInspector(d);
+  }
+  function clearSel() { sel = null; eachChart(c => c.draw()); markTable(false); markMap(); }
+  const table = document.getElementById("dealTable");
+  if (table) table.addEventListener("click", e => {
+    if (e.target.closest("a") || e.target.closest("th")) return;
+    const tr = e.target.closest("tbody tr"); if (!tr) return;
+    const n = rowName(tr); if (n && dealByName(n)) select(n);
+  });
+  const mapSvg = document.getElementById("dealMap");
+  if (mapSvg) mapSvg.addEventListener("click", e => { const c = e.target.closest("circle.site"); if (!c || typeof d3 === "undefined") return; const p = d3.select(c).datum(); const n = p && nameOf(p.d); if (n) select(n); });
+
+  // ---------- Transaction inspector ----------
+  const insp = document.createElement("aside"); insp.id = "uxInsp"; insp.setAttribute("aria-label", "Transaction inspector");
+  insp.innerHTML = '<div class="ih"><h3 id="uxInspT"></h3><button type="button" id="uxInspX" title="Close (Esc)" aria-label="Close inspector">&#10005;</button></div><div class="ib" id="uxInspB"></div>';
+  document.body.appendChild(insp);
+  function closeInspector() { insp.classList.remove("open"); clearSel(); }
+  document.getElementById("uxInspX").addEventListener("click", closeInspector);
+  document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (document.querySelector(".panel.panel-max")) closeMax(); else if (insp.classList.contains("open")) closeInspector(); });
+  function miniMap(d) {
+    const ll = d.ll;
+    if (!ll || typeof d3 === "undefined" || typeof US_STATES === "undefined") return '<div class="mini"><div class="cap"><span>No site coordinates disclosed.</span></div></div>';
+    const p = d3.geoAlbersUsa().scale(1300).translate([487.5, 305])([ll[1], ll[0]]);
+    const coord = ll[0].toFixed(3) + ", " + ll[1].toFixed(3);
+    const sat = "https://www.google.com/maps/place/" + ll[0] + "," + ll[1] + "/@" + ll[0] + "," + ll[1] + ",2500m/data=!3m1!1e3";
+    if (!p) return '<div class="mini"><div class="cap"><span>Outside the US map · ' + coord + '</span><a href="' + sat + '" target="_blank" rel="noopener noreferrer">Satellite view ↗</a></div></div>';
+    const w = 340, h = 190, vb = [p[0] - w / 2, p[1] - h / 2, w, h].map(v => v.toFixed(1)).join(" ");
+    return '<div class="mini"><svg viewBox="' + vb + '" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Site location">'
+      + US_STATES.map(s => '<path class="st" d="' + s.d + '"/>').join("")
+      + '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="13" fill="none" stroke="' + sv("--edge", "#3dd6c6") + '" stroke-width="1" stroke-dasharray="3 3"/>'
+      + '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5" fill="' + sv("--edge", "#3dd6c6") + '" stroke="#fff" stroke-width="1.2"/></svg>'
+      + '<div class="cap"><span>Lat, long: ' + coord + (P.geoNote && P.geoNote(d) ? " · " + esc(P.geoNote(d)) : "") + '</span><a href="' + sat + '" target="_blank" rel="noopener noreferrer">Satellite view ↗</a></div></div>';
+  }
+  function openInspector(d) {
+    document.getElementById("uxInspT").textContent = nameOf(d);
+    let h = '<div class="chips">' + (P.chips(d) || []).filter(Boolean).map(c => "<span>" + esc(c) + "</span>").join("") + "</div>" + miniMap(d);
+    (P.sections(d) || []).forEach(s => {
+      const rows = s.rows.filter(r => r && r[1] != null && r[1] !== "" && r[1] !== "—");
+      if (!rows.length) return;
+      h += "<h4>" + esc(s.t) + "</h4><dl>" + rows.map(r => "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + (r[2] ? qIcon(r[2]) : "") + (r[3] ? "<small>" + esc(r[3]) + "</small>" : "") + "</dd>").join("") + "</dl>";
+    });
+    const notes = (P.notes(d) || []).filter(Boolean);
+    if (notes.length) h += "<h4>Notes and assumptions</h4>" + notes.map(n => '<p class="note">' + esc(n) + "</p>").join("");
+    const src = (P.sources(d) || []).filter(s => s && s.url);
+    if (src.length) h += "<h4>Source documents</h4>" + src.map(s => '<p class="note"><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + " ↗</a></p>").join("");
+    h += "<h4>Data quality key</h4><dl>" + ["D", "E", "C", "O"].map(k => "<dt>" + qIcon(k).replace('class="qi"', 'class="qi" style="margin-left:0"') + " " + Q[k].label + "</dt><dd>" + esc(Q[k].tip.split(": ")[1]) + "</dd>").join("") + "</dl>";
+    const b = document.getElementById("uxInspB"); b.innerHTML = h; b.scrollTop = 0; insp.classList.add("open");
+  }
+
+  // ---------- Table: heatmap + quality icons (re-applied whenever the page re-renders the table) ----------
+  const HEAT = { ret: "#22c55e", profit: "#14b8a6", price: "#3b82f6", capint: "#f59e0b" };
+  let heatOn = get("aiComps:heat") !== "off";
+  const bar = document.querySelector(".bottom-bar");
+  if (bar) {
+    const hb = document.createElement("button"); hb.type = "button"; hb.className = "heatbtn"; hb.title = "Shade pricing, returns, profitability and capital-intensity columns by rank among the rows shown";
+    const paint = () => { hb.classList.toggle("on", heatOn); hb.textContent = "Heatmap: " + (heatOn ? "on" : "off"); };
+    hb.addEventListener("click", () => { heatOn = !heatOn; put("aiComps:heat", heatOn ? "on" : "off"); paint(); decorate(); });
+    paint(); bar.appendChild(hb);
+    const leg = document.createElement("span"); leg.className = "qleg";
+    leg.innerHTML = ["D", "E", "C", "O"].map(k => "<span>" + qIcon(k) + Q[k].label + "</span>").join("");
+    bar.appendChild(leg);
+  }
+  const tbody = table ? table.querySelector("tbody") : null;
+  let obs = null;
+  function decorate() {
+    if (!tbody) return;
+    if (obs) obs.disconnect();
+    const idx = {}; table.querySelectorAll("thead th").forEach((th, i) => { idx[th.getAttribute("data-k")] = i; });
+    const rows = Array.from(tbody.rows).map(tr => ({ tr: tr, d: dealByName(rowName(tr)) })).filter(r => r.d);
+    Object.keys(P.cols).forEach(k => {
+      const cfg = P.cols[k], ci = idx[k]; if (ci == null) return;
+      const val = d => { const v = P.val ? P.val(d, k) : d[k]; return (v == null || v === "" || isNaN(+v)) ? null : +v; };
+      let sorted = null;
+      if (cfg.heat && heatOn) sorted = rows.map(r => val(r.d)).filter(v => v != null).sort((a, b) => a - b);
+      rows.forEach(r => {
+        const td = r.tr.cells[ci]; if (!td) return;
+        const v = val(r.d);
+        td.style.background = "";
+        if (sorted && v != null && sorted.length > 1) {
+          let lo = 0; while (lo < sorted.length && sorted[lo] < v) lo++;
+          const pct = lo / (sorted.length - 1);
+          td.style.background = "color-mix(in srgb, " + HEAT[cfg.heat] + " " + Math.round(6 + pct * 40) + "%, transparent)";
+        }
+        if (cfg.q && !td.querySelector(".qi")) {
+          const has = (P.val ? P.val(r.d, k) : r.d[k]) != null && td.textContent.trim() !== "—" && td.textContent.trim() !== "";
+          const code = has ? cfg.q(r.d) : null;
+          if (code) td.insertAdjacentHTML("beforeend", qIcon(code, cfg.why ? cfg.why(r.d) : ""));
+        }
+      });
+    });
+    markTable(false);
+    if (!obs) obs = new MutationObserver(decorate);
+    obs.observe(tbody, { childList: true });
+  }
+  decorate();
+  // Re-mark the map after the page redraws it.
+  if (mapSvg && typeof MutationObserver !== "undefined") new MutationObserver(markMap).observe(mapSvg, { childList: true, subtree: true });
+})();
+/*__UX_END__*/
 </script>
 </body>
 </html>
