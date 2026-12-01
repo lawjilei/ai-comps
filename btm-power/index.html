@@ -298,7 +298,19 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function loadNames() { try { var o = JSON.parse(get(KN) || "{}"); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; } }
   var names = loadNames();
-  var cur = get(K); if (!SKINS.some(function (s) { return s.id === cur; })) cur = "dark1";
+  /* View state handed over from another dashboard in the link, as #v-<skin>-<density>. Needed where the pages do not share browser storage. */
+  function fromHash() {
+    var m = /^#v-([a-z0-9]+)-(compact|standard|expanded)$/.exec(location.hash || ""); if (!m) return null;
+    return { skin: SKINS.some(function (s) { return s.id === m[1]; }) ? m[1] : null, density: m[2] };
+  }
+  var handed = fromHash();
+  if (handed) { if (handed.skin) set(K, handed.skin); set("aiComps:density", handed.density); window.__uxDensity = handed.density; }
+  var cur = (handed && handed.skin) || get(K); if (!SKINS.some(function (s) { return s.id === cur; })) cur = "dark1";
+  window.addEventListener("hashchange", function () {
+    var v = fromHash(); if (!v) return;
+    if (v.skin && v.skin !== cur) { set(K, v.skin); apply(v.skin, true); if (sel) sel.value = cur; }
+    set("aiComps:density", v.density); window.__uxDensity = v.density; window.dispatchEvent(new Event("densityhandover"));
+  });
   function nameOf(s) { var n = names[s.id]; return (typeof n === "string" && n.trim()) ? n.trim() : s.name; }
   function apply(id, fire) {
     cur = id; document.documentElement.setAttribute("data-skin", id);
@@ -1151,7 +1163,14 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     window.dispatchEvent(new Event("resize"));
   }
   dens.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setDensity(b.getAttribute("data-d"), true)));
-  setDensity(get("aiComps:density") || "standard", false);
+  setDensity(window.__uxDensity || get("aiComps:density") || "standard", false);
+  window.addEventListener("densityhandover", () => setDensity(window.__uxDensity, false));
+  // Carry the current skin and density to the next dashboard in the link itself, so they persist even where storage is not shared.
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest(".nav-menu a"); if (!a) return;
+    const base = (a.getAttribute("href") || "").split("#")[0]; if (!base) return;
+    a.setAttribute("href", base + "#v-" + (document.documentElement.getAttribute("data-skin") || "dark1") + "-" + (document.body.getAttribute("data-density") || "standard"));
+  }, true);
 
   // ---------- Expand a chart panel ----------
   const ICON_MAX = '<svg viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2L9 7M6.5 14H2V9.5M2 14l5-5"/></svg>', ICON_MIN = '<svg viewBox="0 0 16 16"><path d="M13.5 6.5H9V2M9 6.5L14 2M2.5 9.5H7V14M7 9.5L2 14"/></svg>';
