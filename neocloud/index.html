@@ -291,10 +291,15 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
       </div>
       <div class="note" id="mapNote"></div>
     </div>
-    <div class="panel span2">
+    <div class="panel">
       <h2>TCV by deal <span class="hint">all deals, $mm · color = <span class="cby">customer type</span></span></h2>
       <div class="chart-box tall" id="barBox"><canvas id="barChart"></canvas></div>
       <div class="note" id="barLegend"></div>
+    </div>
+    <div class="panel">
+      <h2>$/GPU-hr (Adj) by deal <span class="hint">deals with a disclosed rate · color = <span class="cby">customer type</span></span></h2>
+      <div class="chart-box tall" id="barBox2"><canvas id="barChart2"></canvas></div>
+      <div class="note" id="barLegend2"></div>
     </div>
   </div>
   <p class="foot">Data compiled from public filings and press releases. $/GPU-hr (Adj) normalizes rack-scale (GB/VR) pricing per GPU. Customer type is inferred from the deal name; "Undisclosed" where the counterparty is not named. Deals without a date on the selected axis are omitted from the time-series charts. XIRR values above 300% or effectively 0% (solver artifacts) are left off the XIRR chart but kept in the table. © @HLJ Capital Advisors LLC</p>
@@ -1008,6 +1013,38 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     });
   }
 
+  function buildBar2(rows) {
+    const top = rows.filter(d => num(d.gpuHrAdj) != null).sort((a, b) => b.gpuHrAdj - a.gpuHrAdj);
+    const box = document.getElementById("barBox2");
+    if (box) box.style.height = Math.max(400, 70 + top.length * 22) + "px";
+    replaceChart("barChart2", {
+      type: "bar",
+      data: {
+        labels: top.map(barLabel),
+        datasets: [{
+          data: top.map(d => d.gpuHrAdj),
+          backgroundColor: top.map(d => rgba(groupMeta(d).color, 0.75)),
+          borderColor: top.map(d => groupMeta(d).color),
+          borderWidth: 1, borderRadius: 4,
+        }]
+      },
+      options: {
+        animation: false, indexAxis: "y", responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: {
+          title(items) { return items.length ? top[items[0].dataIndex].deal : ""; },
+          label(ctx) {
+            const d = top[ctx.dataIndex];
+            return ["$/GPU-hr (Adj): $" + fmt(ctx.raw), "$/GPU-hr (headline): $" + fmt(d.gpuHr), "Type: " + typeMeta(d).label, "Platform: " + (d.platform || "—")];
+          }
+        }}},
+        scales: {
+          x: { title: { display: true, text: "$/GPU-hr (Adj)" }, grid: { color: GRID } },
+          y: { grid: { display: false }, ticks: { autoSkip: false, font: { size: 11 } } }
+        }
+      }
+    });
+  }
+
   // ---------- Deal map ----------
   const mapEnabled = (typeof d3 !== "undefined") && typeof US_STATES !== "undefined";
   const map = {};
@@ -1241,7 +1278,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     try { renderMap(rows); } catch (e) { console.error(e); }
     if (!chartsEnabled) return;
     try {
-      buildGpuHr(rows); buildArr(rows); buildNoi(rows); buildNpv(rows); buildXirr(rows); buildCumulative(rows); buildBar(rows); renderBarLegend();
+      buildGpuHr(rows); buildArr(rows); buildNoi(rows); buildNpv(rows); buildXirr(rows); buildCumulative(rows); buildBar(rows); buildBar2(rows); renderBarLegend(); (function () { const a = document.getElementById("barLegend"), b = document.getElementById("barLegend2"); if (a && b) b.innerHTML = a.innerHTML; })();
     } catch (err) {
       console.error(err);
       showChartError("Chart rendering failed: " + (err && err.message ? err.message : String(err)));

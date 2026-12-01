@@ -292,10 +292,15 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
       </div>
       <div class="note" id="mapNote"></div>
     </div>
-    <div class="panel span2">
+    <div class="panel">
       <h2>Base TCV by deal <span class="hint">all deals, $mm · color = tenant type</span></h2>
       <div class="chart-box tall" id="barBox"><canvas id="barChart"></canvas></div>
       <div class="note" id="barLegend"></div>
+    </div>
+    <div class="panel">
+      <h2>1st Year $/MW/Yr by deal <span class="hint">deals with a first-year rent, $mm · color = tenant type</span></h2>
+      <div class="chart-box tall" id="barBox2"><canvas id="barChart2"></canvas></div>
+      <div class="note" id="barLegend2"></div>
     </div>
   </div>
   <p class="foot">Data compiled from public filings and press releases. © @HLJ Capital Advisors LLC</p>
@@ -1303,6 +1308,29 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     });
   }
 
+  function buildBar2(rows) {
+    const top = rows.filter(d => num(d.y1RentPerMwYr) != null).sort((a, b) => b.y1RentPerMwYr - a.y1RentPerMwYr);
+    const box = document.getElementById("barBox2");
+    if (box) box.style.height = Math.max(400, 70 + top.length * 22) + "px";
+    replaceChart("barChart2", {
+      type: "bar",
+      data: {
+        labels: top.map(barLabel),
+        datasets: [{ data: top.map(d => d.y1RentPerMwYr), backgroundColor: top.map(d => rgba(tenantTypeMeta(d).color, 0.75)), borderColor: top.map(d => tenantTypeMeta(d).color), borderWidth: 1, borderRadius: 4 }]
+      },
+      options: {
+        animation: false, indexAxis: "y", responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: {
+          label(ctx) { const d = top[ctx.dataIndex]; return tipLines(d, ["Type: " + tenantTypeMeta(d).label, "1st Yr $/MW/Yr: $" + fmt(ctx.raw) + "mm" + (d.y1RentTag ? " (" + String(d.y1RentTag).toLowerCase() + ")" : "")]); }
+        }}},
+        scales: {
+          x: { title: { display: true, text: "1st Year $/MW/Yr ($mm)" }, grid: { color: GRID } },
+          y: { grid: { display: false }, ticks: { autoSkip: false } }
+        }
+      }
+    });
+  }
+
   // ---------- Deal map ----------
   const mapEnabled = (typeof d3 !== "undefined") && typeof US_STATES !== "undefined";
   const map = {};
@@ -1406,6 +1434,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   function renderBarLegend() {
     const el = document.getElementById("barLegend"); if (!el) return;
     el.innerHTML = TENANT_TYPES.map(t => '<span style="margin-right:12px"><span class="dot" style="background:' + t.color + '"></span>' + t.label + "</span>").join("");
+    const el2 = document.getElementById("barLegend2"); if (el2) el2.innerHTML = el.innerHTML;
   }
   function renderKpis(rows) {
     const cards = [
@@ -1501,7 +1530,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     try { renderMap(rows); } catch (e) { console.error(e); }
     if (!chartsEnabled) return;
     try {
-      buildNoi(rows); buildNpv(rows); buildRent(rows); buildCumulative(rows); buildBar(rows); renderBarLegend();
+      buildNoi(rows); buildNpv(rows); buildRent(rows); buildCumulative(rows); buildBar(rows); buildBar2(rows); renderBarLegend();
     } catch (err) {
       console.error(err);
       showChartError("Chart rendering failed: " + (err && err.message ? err.message : String(err)));
