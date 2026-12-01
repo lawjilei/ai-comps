@@ -285,6 +285,63 @@ html[data-skin="term1"] #uxInsp h4 { color: #ff9f1a; border-bottom: 1px solid #2
 html[data-skin="term1"] #uxInsp dt { color: #c9993a; }
 html[data-skin="term1"] #uxInspTab { background: #000000; border-radius: 0; }
 html[data-skin="term1"] .mono { border-radius: 0 !important; }
+html[data-skin="ember1"] {
+  --bg:#0a0806; --panel:#14110e; --panel2:#1d1813; --border:rgba(232,220,198,.26); --text:#f4ecdc; --muted:#b3a894; --accent:#ffa62b; --accent2:#ffd08a;
+  --card:#16120e; --input:#0c0a08; --shadow:0 0 0 1px rgba(255,170,70,.10), 0 10px 30px rgba(0,0,0,.55); --chrome:#1a1611; --chrome2:#120f0b; --canvas:#080605; --divider:rgba(232,220,198,.3); --grid:#261e15;
+  --edge:#ffb347; --btn:#ffa62b; --btn-ink:#1a0f02; --btn-icon:#fff1d6; --frame-shadow:rgba(0,0,0,.7); --zebra:rgba(255,190,110,.045);
+  --map-bg:#0c0a08; --map-state:#18130e; --map-stroke:rgba(232,220,198,.28); --map-hover:#241b12; --map-border:rgba(255,190,110,.55); --tip-bg:rgba(14,11,8,.97); --legend-bg:rgba(14,11,8,.8);
+  --chart-font: "Exo 2", Inter, "Segoe UI", system-ui, sans-serif;
+}
+/* Ember skin: ivory plating on black, amber glow that breathes slowly, corners that alternate sweeping curves with hard cuts */
+@keyframes emberBreath { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes emberEdge { 0%, 100% { box-shadow: 0 10px 28px rgba(0,0,0,.7), 0 0 14px rgba(255,160,50,.28); } 50% { box-shadow: 0 10px 28px rgba(0,0,0,.7), 0 0 30px rgba(255,170,60,.62); } }
+html[data-skin="ember1"] body, html[data-skin="ember1"] input, html[data-skin="ember1"] select, html[data-skin="ember1"] button { font-family: "Exo 2", Inter, "Segoe UI", system-ui, sans-serif; }
+html[data-skin="ember1"] .scroll { background: radial-gradient(1100px 420px at 50% 108%, rgba(255,150,40,.20), transparent 62%), radial-gradient(700px 300px at 8% -6%, rgba(255,190,110,.07), transparent 60%), #080605; }
+html[data-skin="ember1"] .top { background: linear-gradient(180deg, #221c15, #14100c 70%); border-bottom: 2px solid #ffb347; border-radius: 0 0 34px 6px; animation: emberEdge 7s ease-in-out infinite; }
+html[data-skin="ember1"] .bottom { background: linear-gradient(0deg, #221c15, #14100c 70%); border-top: 2px solid #ffb347; border-radius: 34px 6px 0 0; animation: emberEdge 7s ease-in-out -3.5s infinite; }
+html[data-skin="ember1"] .top header { border-bottom: 1px solid rgba(232,220,198,.22); }
+html[data-skin="ember1"] .nav > button, html[data-skin="ember1"] header h1 { color: #f4ecdc; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; text-shadow: 0 0 14px rgba(255,170,60,.55); }
+html[data-skin="ember1"] .nav > button .caret { color: #ffa62b; }
+html[data-skin="ember1"] .panel { background: linear-gradient(160deg, #1b1611 0%, #100d0a 60%); border: 1px solid rgba(232,220,198,.3); border-radius: 30px 5px 30px 5px; box-shadow: inset 0 1px 0 rgba(255,236,200,.10), 0 12px 30px rgba(0,0,0,.6); }
+html[data-skin="ember1"] .charts .panel:nth-child(even) { border-radius: 5px 30px 5px 30px; }
+html[data-skin="ember1"] .panel:not(.panel-max) { position: relative; }
+html[data-skin="ember1"] .panel:not(.panel-max)::after, html[data-skin="ember1"] .kpi::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 22px 1px rgba(255,160,50,.42), inset 0 0 22px rgba(255,170,70,.07); animation: emberBreath 7s ease-in-out infinite; }
+html[data-skin="ember1"] .charts .panel:nth-child(even)::after, html[data-skin="ember1"] .kpi:nth-child(even)::after { animation-delay: -3.5s; }
+html[data-skin="ember1"] .panel.panel-max { border-radius: 0; }
+html[data-skin="ember1"] .panel h2 { color: #f4ecdc; text-transform: uppercase; letter-spacing: .08em; font-size: .86rem; padding: 2px 0 8px 14px; border-bottom: 1px solid rgba(232,220,198,.16); background: linear-gradient(90deg, #ffa62b, #ffa62b) left 2px/4px 14px no-repeat; }
+html[data-skin="ember1"] .panel h2 .hint { text-transform: none; letter-spacing: 0; color: #b3a894; }
+html[data-skin="ember1"] .kpi { position: relative; background: linear-gradient(150deg, #201a13, #110e0a); border: 1px solid rgba(232,220,198,.32); border-radius: 22px 4px 22px 4px; box-shadow: inset 0 1px 0 rgba(255,236,200,.12), 0 8px 20px rgba(0,0,0,.55); }
+html[data-skin="ember1"] .kpi:nth-child(even) { border-radius: 4px 22px 4px 22px; }
+html[data-skin="ember1"] .kpi .lbl { color: #ffb347; letter-spacing: .09em; }
+html[data-skin="ember1"] .kpi .val { color: #fff6e6; font-weight: 700; text-shadow: 0 0 16px rgba(255,170,60,.45); }
+html[data-skin="ember1"] label.f, html[data-skin="ember1"] .dens, html[data-skin="ember1"] .skin { color: #d9cdb6; letter-spacing: .08em; }
+html[data-skin="ember1"] input, html[data-skin="ember1"] select { border-radius: 14px 3px 14px 3px; border-color: rgba(232,220,198,.3); background: #0c0a08; color: #f4ecdc; }
+html[data-skin="ember1"] input:focus, html[data-skin="ember1"] select:focus { border-color: #ffa62b; box-shadow: 0 0 0 2px rgba(255,166,43,.22), 0 0 16px rgba(255,160,50,.35); }
+html[data-skin="ember1"] .table-wrap { border-radius: 24px 5px 24px 5px; border-color: rgba(232,220,198,.3); background: #100d0a; box-shadow: 0 0 20px rgba(255,160,50,.22), 0 10px 26px rgba(0,0,0,.6); }
+html[data-skin="ember1"] th { background: #1d1711; color: #ffb347; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid rgba(255,179,71,.55); }
+html[data-skin="ember1"] th.sorted { color: #fff6e6; }
+html[data-skin="ember1"] td { border-bottom-color: rgba(232,220,198,.09); }
+html[data-skin="ember1"] tbody tr:hover { background: rgba(255,166,43,.11); }
+html[data-skin="ember1"] a.deal-link, html[data-skin="ember1"] #uxInsp a { color: #ffd08a; border-bottom-color: rgba(255,208,138,.45); }
+html[data-skin="ember1"] a.deal-link:hover { color: #ffffff; }
+html[data-skin="ember1"] .bottom-bar h2 { color: #f4ecdc; text-transform: uppercase; letter-spacing: .08em; }
+html[data-skin="ember1"] .bottom-bar .seg, html[data-skin="ember1"] .dens .seg2 { border-radius: 16px 3px 16px 3px; box-shadow: 0 0 14px rgba(255,160,50,.28); }
+html[data-skin="ember1"] .heatbtn, html[data-skin="ember1"] .pmax, html[data-skin="ember1"] .skin button, html[data-skin="ember1"] #uxInsp .ih button, html[data-skin="ember1"] .map-ctl button { border-radius: 10px 3px 10px 3px; border-color: rgba(232,220,198,.34); }
+html[data-skin="ember1"] .nav-menu { background: #17120d; border-color: rgba(255,179,71,.6); border-radius: 22px 4px 22px 4px; box-shadow: 0 0 24px rgba(255,160,50,.35), 0 14px 30px rgba(0,0,0,.6); }
+html[data-skin="ember1"] .nav-menu a { border-radius: 14px 3px 14px 3px; }
+html[data-skin="ember1"] .nav-menu a.current { color: #1a0f02; background: linear-gradient(90deg, #ffa62b, #ffcf86); }
+html[data-skin="ember1"] .nav-menu a.current small { color: #4a3210; }
+html[data-skin="ember1"] .map-box { border-radius: 24px 5px 24px 5px; border-color: rgba(232,220,198,.3); }
+html[data-skin="ember1"] .chip { border-radius: 9px 2px 9px 2px; }
+html[data-skin="ember1"] .foot, html[data-skin="ember1"] .panel .note { color: #a59a86; }
+html[data-skin="ember1"] #uxInsp { background: linear-gradient(200deg, #1c1711, #0d0a08 55%); border-left: 2px solid #ffb347; border-radius: 34px 0 0 6px; animation: emberEdge 7s ease-in-out infinite; }
+html[data-skin="ember1"] #uxInsp .ih { background: transparent; border-bottom-color: rgba(232,220,198,.22); border-radius: 34px 0 0 0; }
+html[data-skin="ember1"] #uxInsp h4 { color: #ffb347; letter-spacing: .1em; }
+html[data-skin="ember1"] #uxInsp .mini { border-radius: 20px 4px 20px 4px; border-color: rgba(232,220,198,.3); box-shadow: 0 0 16px rgba(255,160,50,.22); }
+html[data-skin="ember1"] #uxInspTab { background: #1a1510; border-radius: 22px 0 0 5px; }
+html[data-skin="ember1"] .mono { box-shadow: inset 0 0 0 1px rgba(255,236,200,.35), 0 0 12px rgba(255,160,50,.4); }
+@media (prefers-reduced-motion: reduce) { html[data-skin="ember1"] .top, html[data-skin="ember1"] .bottom, html[data-skin="ember1"] #uxInsp, html[data-skin="ember1"] .panel::after, html[data-skin="ember1"] .kpi::after { animation: none !important; } }
+@media (max-width: 980px), (hover: none) and (pointer: coarse) { html[data-skin="ember1"] .top, html[data-skin="ember1"] .bottom { animation: none; border-radius: 0; } }
 /* Hard-coded colours rerouted through skin variables (defaults = Dark Theme 1) */
 .top { border-bottom-color: var(--edge, #3dd6c6); box-shadow: 0 10px 26px var(--frame-shadow, rgba(0,0,0,.6)); }
 .bottom { border-top-color: var(--edge, #3dd6c6); box-shadow: 0 -10px 26px var(--frame-shadow, rgba(0,0,0,.6)); }
@@ -311,10 +368,11 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
 .skin button:hover, .skin button:focus-visible { border-color: var(--accent); }
 .skin [hidden] { display: none !important; }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&display=swap">
 <script>
 /* Skins. Selection and custom names are kept in this browser (localStorage) under keys shared by all three pages. */
 (function () {
-  var SKINS = [{ id: "dark1", name: "Dark Theme 1" }, { id: "dark2", name: "Dark Theme 2" }, { id: "light1", name: "Light Theme 1" }, { id: "term1", name: "Terminal Dark 1" }];
+  var SKINS = [{ id: "dark1", name: "Dark Theme 1" }, { id: "dark2", name: "Dark Theme 2" }, { id: "light1", name: "Light Theme 1" }, { id: "term1", name: "Terminal Dark 1" }, { id: "ember1", name: "Ember Forge 1" }];
   var K = "aiComps:skin", KN = "aiComps:skinNames";
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
