@@ -260,12 +260,12 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
 <div class="scroll"><div class="wrap">
   <div class="charts">
     <div class="panel">
-      <h2>Implied $/kW-month <span class="hint">vs date · color = <span class="cby">category</span> · size = MW · diamond = portfolio benchmark</span></h2>
+      <h2>Implied $/kW-month <span class="hint">vs date · color = <span class="cby">category</span> · size = MW · circle = single deal · diamond = portfolio benchmark</span></h2>
       <div class="chart-box"><canvas id="kwmoChart"></canvas></div>
       <div class="note" id="kwmoNote"></div>
     </div>
     <div class="panel">
-      <h2>Capex / equipment $/kW <span class="hint">vs date · color = <span class="cby">category</span> · size = MW</span></h2>
+      <h2>Capex / equipment $/kW <span class="hint">vs date · color = <span class="cby">category</span> · size = MW · circle = single deal · diamond = portfolio benchmark</span></h2>
       <div class="chart-box"><canvas id="capexChart"></canvas></div>
       <div class="note" id="capexNote"></div>
     </div>
@@ -320,7 +320,7 @@ a.deal-link.approx { color: var(--muted); border-bottom-style: dashed; }
       <div class="note" id="barLegend"></div>
     </div>
   </div>
-  <p class="foot">Data compiled from public filings, press releases and trade press; every deal name links to its source. <b>Implied $/kW-month</b> is backed out of disclosed figures and its basis differs by row (contract revenue, service fees, EBITDA at a stated build multiple, or free cash flow) — read the basis column before comparing. <b>$/kW</b> mixes full project capex with equipment-only prices; the basis column says which. Fuel is generally passed through and is not in these figures. <b>Firmness</b>: Binding = signed contract or order; Conditional = signed but pre-FID, pre-permit or preliminary; Framework = up-to, MSA or reservation; MOU/LOI = non-binding; Reported = press or permit only. Portfolio and overlapping rows are flagged in Notes and left out of MW totals. Dates marked ~ are approximate to the month; deals without a date are omitted from time-series charts. Site coordinates are city-level. <b>Grid reference</b> rows are front-of-meter deals that serve named data center load (nuclear PPAs, utility-built plants); they are hidden by default, never counted in the KPIs, and exclude virtual renewable PPAs. Their $/MWh figures are analyst estimates or floors, as labelled. <b>All-in $/MWh</b> converts a BTM capacity price at the load factor you set and adds assumed fuel (heat rate × gas price); it is an estimate, not a disclosed price. Commissioning-power deals are rarely announced, so that category is mostly vendor case studies without pricing. © @HLJ Capital Advisors LLC</p>
+  <p class="foot">Data compiled from public filings, press releases and trade press; every deal name links to its source. <b>Implied $/kW-month</b> is backed out of disclosed figures and its basis differs by row (contract revenue, service fees, EBITDA at a stated build multiple, or free cash flow) — read the basis column before comparing. <b>$/kW</b> mixes full project capex with equipment-only prices; the basis column says which. Fuel is generally passed through and is not in these figures. <b>Firmness</b>: Binding = signed contract or order; Conditional = signed but pre-FID, pre-permit or preliminary; Framework = up-to, MSA or reservation; MOU/LOI = non-binding; Reported = press or permit only. <b>Diamonds</b> on the scatter charts are portfolio benchmarks: company-wide aggregates (for example a whole contracted backlog or a fleet-average cost) rather than single deals; circles are single deals. Portfolio and overlapping rows are flagged in Notes and left out of MW totals. Dates marked ~ are approximate to the month; deals without a date are omitted from time-series charts. Site coordinates are city-level. <b>Grid reference</b> rows are front-of-meter deals that serve named data center load (nuclear PPAs, utility-built plants); they are hidden by default, never counted in the KPIs, and exclude virtual renewable PPAs. Their $/MWh figures are analyst estimates or floors, as labelled. <b>All-in $/MWh</b> converts a BTM capacity price at the load factor you set and adds assumed fuel (heat rate × gas price); it is an estimate, not a disclosed price. Commissioning-power deals are rarely announced, so that category is mostly vendor case studies without pricing. © @HLJ Capital Advisors LLC</p>
 </div></div>
 <div class="bottom" id="bottom" data-state="partial"><div class="wrap">
   <div class="bottom-bar"><h2>Deals <span id="tableCount" style="color:var(--muted);font-weight:500"></span></h2><span class="seg" role="group" aria-label="Deals table size"><button type="button" data-state="collapsed">Hide</button><button type="button" data-state="partial">3 rows</button><button type="button" data-state="expanded">Expand</button></span></div>
@@ -531,8 +531,16 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
       options: {
         responsive: true, maintainAspectRatio: false, animation: false,
         plugins: {
-          legend: { position: "bottom", labels: { usePointStyle: true, boxWidth: 8, padding: 12 } },
-          tooltip: { callbacks: { title: items => items[0].raw.d.n, label: item => tipLines(item.raw.d) } }
+          legend: { position: "bottom",
+            onClick: (e, item, legend) => { if (item.datasetIndex != null) Chart.defaults.plugins.legend.onClick.call(legend, e, item, legend); },
+            labels: { usePointStyle: true, boxWidth: 8, padding: 12, generateLabels: chart => {
+              const base = Chart.defaults.plugins.legend.labels.generateLabels(chart);
+              base.forEach(l => { l.pointStyle = "circle"; });
+              if (!use.some(isPort)) return base;
+              const shape = (text, ps) => ({ text: text, pointStyle: ps, fillStyle: "rgba(154,168,191,0.35)", strokeStyle: MUTED, lineWidth: 1.3, fontColor: MUTED, hidden: false });
+              return base.concat([shape("Single deal", "circle"), shape("Portfolio benchmark (company-wide aggregate)", "rectRot")]);
+            } } },
+          tooltip: { callbacks: { title: items => items[0].raw.d.n, label: item => tipLines(item.raw.d).concat(isPort(item.raw.d) ? ["Portfolio benchmark: company-wide aggregate, not a single deal"] : []) } }
         },
         scales: {
           x: { type: "time", time: { unit: "quarter", tooltipFormat: "yyyy-MM-dd" }, grid: { color: GRID }, title: { display: true, text: "Announced" } },
