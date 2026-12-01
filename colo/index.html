@@ -393,6 +393,15 @@ body[data-density="expanded"] .kpi .val { font-size: 1.45rem; }
 #uxInsp .mini .cap { display: flex; justify-content: space-between; gap: 8px; padding: 6px 9px; font-size: .72rem; color: var(--muted); border-top: 1px solid var(--border); }
 #uxInsp a { color: var(--accent); }
 #uxInsp p.note { margin: 0 0 6px; color: var(--text); line-height: 1.4; }
+#uxInsp .ibtns { display: inline-flex; gap: 6px; flex: none; }
+#uxInsp .ih button.lbl { width: auto; padding: 0 9px; gap: 5px; font-size: .74rem; font-weight: 650; color: var(--btn, #3dd6c6); border-color: color-mix(in srgb, var(--btn, #3dd6c6) 60%, transparent); background: color-mix(in srgb, var(--btn, #3dd6c6) 13%, transparent); }
+#uxInsp .ih button.lbl svg, #uxInspTab svg { width: 12px; height: 12px; fill: none; stroke: var(--btn-icon, #f2c14e); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#uxInsp.wide { width: min(880px, 96vw); }
+#uxInsp.wide .secs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+#uxInsp.wide .mini svg { height: 260px; }
+#uxInspTab { all: unset; cursor: pointer; position: fixed; right: 0; top: 50%; z-index: 290; transform: translateY(-50%); display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 7px; border: 2px solid var(--edge, #3dd6c6); border-right: 0; border-radius: 10px 0 0 10px; background: var(--panel2); color: var(--text); font-size: .76rem; font-weight: 650; box-shadow: -8px 0 22px rgba(0,0,0,.4); }
+#uxInspTab[hidden] { display: none; }
+#uxInspTab span { writing-mode: vertical-rl; max-height: 46vh; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { #uxInsp { transition: none; } }
 </style>
 </head>
@@ -1925,13 +1934,29 @@ const uxJoin = a => a.filter(x => x != null && x !== "").join(" + ") || null;
     const n = rowName(tr); if (n && dealByName(n)) select(n);
   });
   const mapSvg = document.getElementById("dealMap");
-  if (mapSvg) mapSvg.addEventListener("click", e => { const c = e.target.closest("circle.site"); if (!c || typeof d3 === "undefined") return; const p = d3.select(c).datum(); const n = p && nameOf(p.d); if (n) select(n); });
+  // Capture phase: a click on a map site opens the inspector only, and never reaches the page's own handler (which opened the source site).
+  if (mapSvg) mapSvg.addEventListener("click", e => {
+    const c = e.target.closest("circle.site"); if (!c || typeof d3 === "undefined") return;
+    e.stopPropagation(); e.preventDefault();
+    const p = d3.select(c).datum(); const n = p && nameOf(p.d); if (n) select(n);
+  }, true);
 
   // ---------- Transaction inspector ----------
   const insp = document.createElement("aside"); insp.id = "uxInsp"; insp.setAttribute("aria-label", "Transaction inspector");
-  insp.innerHTML = '<div class="ih"><h3 id="uxInspT"></h3><button type="button" id="uxInspX" title="Close (Esc)" aria-label="Close inspector">&#10005;</button></div><div class="ib" id="uxInspB"></div>';
+  insp.innerHTML = '<div class="ih"><h3 id="uxInspT"></h3><span class="ibtns"><button type="button" id="uxInspH" class="lbl" title="Hide the inspector; the deal stays selected"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/><path d="M13.5 3v10"/></svg>Hide</button><button type="button" id="uxInspW" class="lbl" title="Widen the inspector"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/><path d="M2.5 3v10"/></svg><span id="uxInspWl">Expand</span></button><button type="button" id="uxInspX" title="Close and clear the selection (Esc)" aria-label="Close inspector">&#10005;</button></span></div><div class="ib" id="uxInspB"></div>';
   document.body.appendChild(insp);
-  function closeInspector() { insp.classList.remove("open"); clearSel(); }
+  const tab = document.createElement("button"); tab.type = "button"; tab.id = "uxInspTab"; tab.hidden = true; tab.title = "Show the inspector";
+  document.body.appendChild(tab);
+  function showTab(on) { tab.hidden = !on; if (on) tab.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span>' + esc(sel || "Inspector") + "</span>"; }
+  function hideInspector() { insp.classList.remove("open"); showTab(true); }
+  function closeInspector() { insp.classList.remove("open"); showTab(false); clearSel(); }
+  tab.addEventListener("click", () => { showTab(false); insp.classList.add("open"); });
+  document.getElementById("uxInspH").addEventListener("click", hideInspector);
+  document.getElementById("uxInspW").addEventListener("click", () => {
+    const on = insp.classList.toggle("wide"); put("aiComps:inspWide", on ? "1" : "0");
+    document.getElementById("uxInspWl").textContent = on ? "Narrow" : "Expand";
+  });
+  if (get("aiComps:inspWide") === "1") { insp.classList.add("wide"); document.getElementById("uxInspWl").textContent = "Narrow"; }
   document.getElementById("uxInspX").addEventListener("click", closeInspector);
   document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (document.querySelector(".panel.panel-max")) closeMax(); else if (insp.classList.contains("open")) closeInspector(); });
   function miniMap(d) {
@@ -1950,18 +1975,19 @@ const uxJoin = a => a.filter(x => x != null && x !== "").join(" + ") || null;
   }
   function openInspector(d) {
     document.getElementById("uxInspT").textContent = nameOf(d);
-    let h = '<div class="chips">' + (P.chips(d) || []).filter(Boolean).map(c => "<span>" + esc(c) + "</span>").join("") + "</div>" + miniMap(d);
+    let h = '<div class="chips">' + (P.chips(d) || []).filter(Boolean).map(c => "<span>" + esc(c) + "</span>").join("") + "</div>" + miniMap(d) + '<div class="secs">';
     (P.sections(d) || []).forEach(s => {
       const rows = s.rows.filter(r => r && r[1] != null && r[1] !== "" && r[1] !== "—");
       if (!rows.length) return;
-      h += "<h4>" + esc(s.t) + "</h4><dl>" + rows.map(r => "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + (r[2] ? qIcon(r[2]) : "") + (r[3] ? "<small>" + esc(r[3]) + "</small>" : "") + "</dd>").join("") + "</dl>";
+      h += '<section><h4>' + esc(s.t) + "</h4><dl>" + rows.map(r => "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + (r[2] ? qIcon(r[2]) : "") + (r[3] ? "<small>" + esc(r[3]) + "</small>" : "") + "</dd>").join("") + "</dl></section>";
     });
+    h += "</div>";
     const notes = (P.notes(d) || []).filter(Boolean);
     if (notes.length) h += "<h4>Notes and assumptions</h4>" + notes.map(n => '<p class="note">' + esc(n) + "</p>").join("");
     const src = (P.sources(d) || []).filter(s => s && s.url);
     if (src.length) h += "<h4>Source documents</h4>" + src.map(s => '<p class="note"><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + " ↗</a></p>").join("");
     h += "<h4>Data quality key</h4><dl>" + ["D", "E", "C", "O"].map(k => "<dt>" + qIcon(k).replace('class="qi"', 'class="qi" style="margin-left:0"') + " " + Q[k].label + "</dt><dd>" + esc(Q[k].tip.split(": ")[1]) + "</dd>").join("") + "</dl>";
-    const b = document.getElementById("uxInspB"); b.innerHTML = h; b.scrollTop = 0; insp.classList.add("open");
+    const b = document.getElementById("uxInspB"); b.innerHTML = h; b.scrollTop = 0; showTab(false); insp.classList.add("open");
   }
 
   // ---------- Table: heatmap + quality icons (re-applied whenever the page re-renders the table) ----------
