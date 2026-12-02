@@ -95,7 +95,7 @@ html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-
 html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) :is(.forge2-index-copy p, .forge2-index-sectors small, .forge2-home footer) {
   color: var(--index-muted);
 }
-html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) :is(.forge2-index-label, .forge2-index-sectors svg) { color: var(--index-accent); }
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-sectors svg { color: var(--index-accent); }
 html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-sector-arrow { border-color: var(--index-accent); }
 html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-sectors a {
   color: var(--index-ink);
@@ -143,7 +143,6 @@ html[data-skin="ember1"] .forge2-index-screen {
   box-shadow: inset 0 0 0 2px #456778, inset 0 0 20px #040e18aa;
 }
 html[data-skin="ember1"] .forge2-index-copy { border-color: #6bd5ff; }
-html[data-skin="ember1"] .forge2-index-label { color: #ffd6a3; }
 html[data-skin="ember1"] .forge2-index-sectors a { border-color: #3f687f; border-left-color: #6ac9ec; }
 html[data-skin="ember1"] .forge2-index-sectors a:is(:hover, :focus-visible) {
   background: linear-gradient(155deg, #294152, #152638);
@@ -163,5 +162,9 @@ html[data-skin="ember1"] .forge2-index-mechanics img {
 }
 html[data-skin="ember1"] .forge2-index-channel::before { box-shadow: 0 0 8px #77d8ff; }
 @media (max-width: 680px) {
+  html[data-skin] .forge2-landing {
+    min-height: 100svh;
+    padding-block: clamp(20px, 4svh, 40px) clamp(48px, 10svh, 90px);
+  }
   html[data-skin="ember1"] .forge2-index-mechanics { grid-template-columns: 1fr 83px 1fr; }
 }
