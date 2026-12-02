@@ -673,8 +673,8 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <link rel="stylesheet" href="../assets/sc-terran.css">
 <link rel="stylesheet" href="../assets/hookem-horns.css">
 <script src="../assets/dashboard-mobile.js" defer></script>
-<link rel="stylesheet" href="../assets/terminal-deal-rail.css?v=deal-pins-2">
-<script src="../assets/terminal-deal-rail.js?v=deal-pins-2" defer></script>
+<link rel="stylesheet" href="../assets/terminal-deal-rail.css?v=deal-pins-3">
+<script src="../assets/terminal-deal-rail.js?v=deal-pins-3" defer></script>
 <script src="../assets/dashboard-navigation.js?v=deal-pins-2" defer></script>
 </head>
 <body>
@@ -1796,6 +1796,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   });
 
   window.DEAL_RAIL = {
+    announced: d => d.announced,
     category: typeMeta,
     groups: {
       "Customer type": d => typeMeta(d).label, "Platform": platformGroup, "Tier": d => d.tier,

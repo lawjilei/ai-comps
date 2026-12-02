@@ -57,29 +57,25 @@ html[data-skin="term1"] .terminal-deal-rail { display: block; min-width: 0; }
 }
 .deal-rail-lists, .deal-rail-items { display: grid; min-width: 0; gap: 4px; }
 .deal-rail-lists { gap: 7px; color: var(--muted); font-size: .69rem; }
-.deal-rail-lists h3, .deal-rail-lists h4 { margin: 0; overflow-wrap: anywhere; }
-.deal-rail-lists h3 {
-  padding: 2px 3px 4px;
-  color: #ffc58c;
-  font: 650 .61rem/1.3 var(--mobile-mono);
-  letter-spacing: .045em;
-  text-transform: uppercase;
-}
 .deal-rail-lists h4 {
+  margin: 0;
   padding: 6px 3px 2px;
+  overflow-wrap: anywhere;
   color: #b5cee0;
   font-size: .66rem;
   font-weight: 650;
 }
-.deal-pin-lane .deal-rail-items, .deal-table-lane .deal-rail-items {
-  max-height: min(275px, 37dvh);
+.deal-rail-items {
+  max-height: min(322px, 42dvh);
   overflow-y: auto;
   scrollbar-width: thin;
 }
-.deal-rail-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; }
-.deal-rail-row.is-pinned {
+.deal-rail-row {
+  display: grid;
   grid-template-columns: 18px minmax(0, 1fr) 18px;
   align-items: stretch;
+  min-width: 0;
+  gap: 2px;
 }
 .terminal-deal-rail .dashboard-rail-deal {
   display: flex;
