@@ -20,5 +20,8 @@
   <path d="M0 5h129l21 15h167l24 13h751l29-17h152l19-12h148" fill="none" stroke="url(#light)" stroke-width="2.5"/>
   <path d="M170 24h140m824-3h126M363 39h207m302 0h196" fill="none" stroke="#fff" stroke-width="1.2"/>
   <path d="M24 8h57v4H24zm1335-1h57v4h-57zM476 25h93v4h-93zm396 0h93v4h-93z" fill="url(#grille)"/>
+  <path d="M202 23h81m-78 2h63m907-4h57m-48 2h64" stroke="#8da0aa" stroke-width=".65"/>
+  <path d="M373 36h59m586 0h59" stroke="#a2afb3" stroke-width=".8" stroke-dasharray="1.6 3"/>
+  <path d="M614 34h28m4 0h7m143 0h11m4 0h27" stroke="#ffe0ac" stroke-width=".75"/>
   <use href="#screw" x="107" y="7"/><use href="#screw" x="1325" y="6"/>
 </svg>

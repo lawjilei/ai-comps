@@ -13,5 +13,8 @@
   <path d="M0 26h118l20-14h302l24 14h523l19-16h305l24 16h105" fill="none" stroke="url(#light)" stroke-width="2"/>
   <path d="M149 17h181v7H149zm961 0h181v7h-181z" fill="url(#ticks)"/>
   <path d="M524 30h90m220 0h90" stroke="#717e83" stroke-width="3" stroke-dasharray="4 4"/>
+  <path d="M146 9h106m-103 2h87m965-2h91m-74 2h76M571 20h35m233 0h25" fill="none" stroke="#667984" stroke-width=".65" opacity=".8"/>
+  <path d="M18 30h54m1296 0h54" stroke="#a6bac1" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M149 24h181m780 0h181" stroke="#fff" stroke-width=".8"/>
   <path d="M13 32h98m1218 0h98M616 21h212" stroke="#fff" stroke-width="1.2"/>
 </svg>

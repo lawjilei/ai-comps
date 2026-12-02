@@ -1,11 +1,15 @@
 /* Ember Forge 3 — polished porcelain shell, titanium fittings, and orange light pipes. */
 html[data-skin="ember3"] {
-  --forge3-porcelain: linear-gradient(153deg, #fff 1%, #f9fbfc 34%, #e3e9eb 70%, #f6f9fa 96%);
+  --forge3-porcelain: linear-gradient(153deg, #fff 1%, #f9fbfc 30%, #dce6e9 72%, #f7fbfc 96%);
+  --forge3-grain: url("./forge3-ceramic-grain.svg");
+  --forge3-tooling: repeating-linear-gradient(0deg, #93aab007 0 1px, transparent 1px 3px);
+  --forge3-optical: linear-gradient(118deg, #d2effb0e, transparent 42%, #88c8e30b 64%, transparent 88%);
+  --forge3-filament: linear-gradient(90deg, #c65b2d, #fda062 24%, #fff1cc 43%, #ff964c 59%, #b3552d 82%, #c65b2d);
   --forge3-flange: linear-gradient(166deg, #fff 1%, #e9eff1 22%, #fdfefe 40%, #bac7cc 77%, #f0f5f6 96%);
   --forge3-ink: #253239;
   --forge3-copper: #a6461a;
   --forge3-energy: linear-gradient(90deg, #b13f12, #ff721e 16%, #ffc582 49%, #ff8f3f 75%, #a7451f);
-  --forge3-depth: 0 1px 0 #fff, 0 6px 13px #23384232, 0 2px 3px #293b4555;
+  --forge3-depth: 0 1px 0 #fff, 0 2px 3px #263e4a70, 0 6px 9px -2px #3a505e52, 0 15px 25px -11px #344a5b51;
   --forge-edge: clamp(13px, 2.15vw, 35px);
   --forge-glass: linear-gradient(155deg, #243139, #162128 37%, #0d161b 90%);
   --forge-recess: linear-gradient(170deg, #415058, #253037 31%, #151e23);
@@ -33,6 +37,7 @@ html[data-skin="ember3"] body:not(.forge2-landing) {
     url("./forge3-coupler.svg") left center / var(--forge-edge) 227px repeat-y,
     url("./forge3-coupler.svg") right center / var(--forge-edge) 227px repeat-y,
     linear-gradient(90deg, #adbdc455, transparent 40px, transparent calc(100% - 40px), #adbdc455),
+    var(--forge3-grain),
     radial-gradient(ellipse at 37% 0, #f9fbfc, #e0e7e9 52%, #bdcbd0);
 }
 html[data-skin="ember3"] :is(button, a, input, select):focus-visible {
@@ -46,8 +51,9 @@ html[data-skin="ember3"] .top {
   margin-bottom: 13px;
   border: 1px solid #9caeb6;
   border-radius: 31px 8px 19px 8px;
-  background: var(--forge3-porcelain);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -4px 0 #9badb4, 0 7px 12px #253c4a42;
+  background: var(--forge3-grain), var(--forge3-porcelain);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 1px #9eb1bb, inset 3px 0 0 #fff9,
+    inset -3px 0 5px #9badb45c, 0 3px 4px #253c4a56, 0 13px 18px -8px #253c4a6b;
 }
 html[data-skin="ember3"] .top::after {
   background-image: url("./forge3-bridge.svg");
@@ -70,8 +76,9 @@ html[data-skin="ember3"] .top header {
   min-height: 56px;
   padding-inline: 17px;
   background:
-    url("./forge3-fastener.svg") 48% -10px / 136px auto no-repeat,
-    linear-gradient(114deg, #fff 0 42%, #dee7ea 42.14%, #f9fbfc 42.6% 100%);
+    url("./forge3-crown.svg") 49.5% center / clamp(140px, 18vw, 290px) auto no-repeat,
+    var(--forge3-grain),
+    linear-gradient(114deg, #fff 0 42%, #c8d7dd 42.14%, #f9fbfc 42.6% 100%);
   border-radius: 30px 7px 3px 3px;
   box-shadow: inset 0 -1px 0 #abbac253, inset 0 1px 0 #fff;
   margin-bottom: 7px;
@@ -105,8 +112,8 @@ html[data-skin="ember3"] .top .wrap { grid-template-columns: minmax(0, 1fr) 145p
 html[data-skin="ember3"] .top .filters {
   border: 1px solid #6d8088;
   border-radius: 13px 4px 6px 4px;
-  background: var(--forge-glass);
-  box-shadow: inset 0 1px 1px #b7cfd63b, inset 0 3px 8px #0008, 0 1px 0 #fff;
+  background: var(--forge3-optical), var(--forge-glass);
+  box-shadow: inset 0 1px 0 #c8e0ea54, inset 0 4px 9px #000c, inset 0 -1px 0 #89adbd33, 0 1px 0 #fff;
 }
 html[data-skin="ember3"] .filters label.f { color: #cad6d9; }
 html[data-skin="ember3"] .filters :is(input, select) {
@@ -121,8 +128,8 @@ html[data-skin="ember3"] body[data-density="compact"] .kpis {
 }
 html[data-skin="ember3"] .kpis .kpi,
 html[data-skin="ember3"] .kpis .kpi:nth-child(even) {
-  background: linear-gradient(160deg, #2c3b42, #111b20 73%);
-  box-shadow: inset 0 1px 0 #d4e5ec36, inset 0 -1px 0 #050c10;
+  background: var(--forge3-optical), linear-gradient(160deg, #2c3b42, #111b20 73%);
+  box-shadow: inset 0 1px 0 #d4e5ec4a, inset -1px 0 1px #c8ebff12, inset 0 -2px 4px #050c10;
 }
 html[data-skin="ember3"] .kpis .kpi:first-child { background: linear-gradient(155deg, #704323, #2b211b 72%); }
 html[data-skin="ember3"] .kpi .lbl { color: #ccd6d8; }
@@ -153,11 +160,11 @@ html[data-skin="ember3"] .forge2-dock img { visibility: hidden; }
 html[data-skin="ember3"] .forge2-dock::after {
   content: "";
   position: absolute;
-  inset: 33% 9% 28% 24%;
-  background: radial-gradient(ellipse, #ff8e492b, transparent 67%);
+  inset: 27% 14% 24% 12%;
+  background: radial-gradient(ellipse, #fff1c764 0, #ff9e5370 24%, #ff8e491e 46%, transparent 69%);
   mix-blend-mode: screen;
   pointer-events: none;
-  animation: forge3-breathe 6.4s ease-in-out infinite;
+  animation: forge3-halo 6.4s ease-in-out -1.2s infinite;
 }
 html[data-skin="ember3"] .forge2-dock:hover { filter: brightness(1.06); }
 
@@ -168,7 +175,8 @@ html[data-skin="ember3"] .scroll {
   background:
     repeating-linear-gradient(90deg, #728c9a11 0 1px, transparent 1px 34px),
     repeating-linear-gradient(0deg, #728c9a11 0 1px, transparent 1px 34px),
-    linear-gradient(124deg, #eff4f5, #dbe4e7 67%, #f3f6f6);
+    var(--forge3-grain),
+    linear-gradient(124deg, #eff4f5, #d5e0e5 67%, #f3f6f6);
   box-shadow: inset 0 1px 0 #fff, inset 0 2px 9px #526e7940, 0 1px 0 #fff9;
   scrollbar-color: #a4775a #e5edef;
 }
@@ -185,20 +193,26 @@ html[data-skin="ember3"] .charts .panel:nth-child(n):not(.panel-max) {
   padding: 8px 11px 10px;
   border: solid transparent;
   border-width: 12px 10px 9px;
-  border-radius: 23px 6px 14px 6px;
+  border-radius: 24px 6px 15px 6px;
   background:
-    linear-gradient(154deg, #283740, #111d24 55%, #0d171d) padding-box,
+    var(--forge3-optical) padding-box,
+    radial-gradient(ellipse at 6% 0, #74bed124, transparent 60%) padding-box,
+    linear-gradient(154deg, #24353e, #111d24 50%, #0d171d) padding-box,
+    var(--forge3-grain) border-box,
+    var(--forge3-tooling) border-box,
     var(--forge3-flange) border-box;
-  box-shadow: inset 0 0 0 1px #566b7485, inset 0 3px 10px #04090cc4, var(--forge3-depth);
+  box-shadow: inset 0 0 0 1px #6b838fa3, inset 0 4px 12px #03090cae,
+    inset 0 -1px 0 #a3c2d13d, var(--forge3-depth);
 }
 html[data-skin="ember3"] .charts .panel:nth-child(even):not(.panel-max) { border-radius: 6px 24px 6px 14px; }
 html[data-skin="ember3"] .charts .panel:nth-child(n):not(.panel-max)::before {
   inset: -10px auto auto 14px;
   width: clamp(59px, 28%, 196px);
   height: 3px;
-  background: var(--forge3-energy);
-  box-shadow: 0 0 0 1px #8b532f8a, 0 0 7px #ff803e9c;
-  animation: forge3-breathe 5.8s ease-in-out infinite;
+  border-radius: 1px 4px 1px 4px;
+  background: var(--forge3-filament) 20% center / 240% 100%;
+  box-shadow: 0 0 0 1px #6d3c2aba, 0 0 6px #ff843bb0, 0 0 11px #ff913d6a;
+  animation: forge3-filament-flow 7.8s ease-in-out infinite;
 }
 html[data-skin="ember3"] .charts .panel:nth-child(even):not(.panel-max)::before {
   left: auto;
@@ -212,8 +226,12 @@ html[data-skin="ember3"] .charts .panel:nth-child(n):not(.panel-max)::after {
   inset: -12px -10px -9px;
   border-radius: inherit;
   pointer-events: none;
-  background: none;
-  box-shadow: inset 0 2px 0 #fff, inset 0 -2px 1px #6d838c8a, inset 2px 0 0 #fff9;
+  background:
+    repeating-linear-gradient(90deg, #5b707a8a 0 1px, #fbfdfe 1px 2px, transparent 2px 5px) right 27px bottom 3px / 37px 3px no-repeat,
+    linear-gradient(90deg, #7c939f80, #fff9) left 23px bottom 4px / 54px 1px no-repeat,
+    linear-gradient(180deg, #eef8fc 2%, #718f9d71 54%, #c5e1eb9c 82%, transparent) left 4px top 34px / 1px 48% no-repeat;
+  box-shadow: inset 0 2px 0 #fff, inset 0 -2px 1px #6d838caf, inset 2px 0 0 #fff9,
+    inset -2px 0 0 #7d939e70;
   animation: none;
 }
 html[data-skin="ember3"] .panel h2 {
@@ -251,8 +269,9 @@ html[data-skin="ember3"] .bottom {
   padding-top: 14px;
   border: 1px solid #9baeb7;
   border-radius: 7px 12px 28px 6px;
-  background: var(--forge3-porcelain);
-  box-shadow: inset 0 -3px 0 #a4b4bd, 0 -3px 10px #39576325, 0 5px 10px #293f4c3d;
+  background: var(--forge3-grain), var(--forge3-porcelain);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 #9eafb9, inset 4px 0 4px #fff9,
+    0 -4px 11px #39576344, 0 7px 11px -3px #293f4c7d;
 }
 html[data-skin="ember3"] .bottom::after {
   inset: -9px 0 auto;
@@ -260,6 +279,16 @@ html[data-skin="ember3"] .bottom::after {
   background-image: url("./forge3-tray.svg");
   transform: none;
   filter: drop-shadow(0 -1px 3px #e66b2e45);
+}
+html[data-skin="ember3"] .bottom::before {
+  display: block;
+  inset: auto 18px 3px auto;
+  width: clamp(34px, 15%, 165px);
+  height: 2px;
+  border-radius: 0;
+  background: var(--forge3-filament) 30% center / 240% 100%;
+  box-shadow: 0 0 6px #ff9a5cc0;
+  animation: forge3-filament-flow 8.6s ease-in-out -3.7s infinite;
 }
 html[data-skin="ember3"] .bottom .wrap { padding-inline: 12px; }
 html[data-skin="ember3"] .bottom-bar h2,
@@ -283,16 +312,30 @@ html[data-skin="ember3"] #colTab svg { stroke: #af481d; }
 
 /* Inspector: frosted white edge, graphite insert, and an animated vertical light pipe. */
 html[data-skin="ember3"] #uxInsp {
-  --forge3-inspector-edge: 13px;
+  --forge3-inspector-edge: 23px;
   border: 1px solid #8f9faa;
-  border-left: var(--forge3-inspector-edge) solid #e5edef;
+  border-left: var(--forge3-inspector-edge) solid transparent;
   border-radius: 36px 0 0 18px;
-  background: linear-gradient(148deg, #f8fcfdf2, #dde8edf0);
-  box-shadow: inset 0 1px 0 #fff, -15px 0 45px #2135416e, -2px 0 7px #3c515e80;
+  background:
+    var(--forge3-grain) border-box,
+    linear-gradient(148deg, #fcffffdf, #e8f3f6ec 51%, #c4d8e0e6) border-box;
+  box-shadow: inset 0 1px 0 #fff, inset 2px 0 0 #faffffc4, -19px 0 49px #152d3b74,
+    -4px 3px 14px #36586689;
   padding: 0 0 0 4px;
   color: #263840;
 }
-html[data-skin="ember3"] #uxInsp.open { backdrop-filter: blur(11px) saturate(1.15); }
+html[data-skin="ember3"] #uxInsp.open { backdrop-filter: blur(16px) saturate(1.3); }
+html[data-skin="ember3"] #uxInsp::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 32px auto 0 calc(1px - var(--forge3-inspector-edge));
+  width: var(--forge3-inspector-edge);
+  border-radius: 0 4px 0 11px;
+  background: url("./forge3-hinge.svg") 0 0 / 100% 193px repeat-y;
+  opacity: .88;
+  pointer-events: none;
+}
 html[data-skin="ember3"] #uxInsp::before {
   content: "";
   position: absolute;
@@ -301,8 +344,8 @@ html[data-skin="ember3"] #uxInsp::before {
   width: 2px;
   border-radius: 4px;
   background: linear-gradient(180deg, #a54c28, #ff9a55 26%, #ffcf8b 50%, #ff8e47 71%, #ae552e);
-  box-shadow: 0 0 5px #ff8b42;
-  animation: forge3-breathe 5s ease-in-out infinite;
+  box-shadow: 0 0 5px #ff8b42e6, 0 0 11px #ff98598a;
+  animation: forge3-halo 5.4s ease-in-out -.9s infinite;
   pointer-events: none;
 }
 html[data-skin="ember3"] #uxInsp .ih {
@@ -359,6 +402,13 @@ html[data-skin="ember3"] #uxInsp h4 {
   text-shadow: none;
   background: linear-gradient(90deg, #c4774c, transparent) left bottom / 95% 1px no-repeat;
 }
+html[data-skin="ember3"] #uxInsp dl {
+  padding: 7px 9px;
+  background: linear-gradient(165deg, #ffffff93, #edf7f98a 58%, #cfe1e87a);
+  border: 1px solid #9fb6c06b;
+  border-radius: 7px 2px;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 4px #40596717;
+}
 html[data-skin="ember3"] #uxInsp dt { color: #465d66; }
 html[data-skin="ember3"] #uxInsp dd,
 html[data-skin="ember3"] #uxInsp p.note { color: #20343e; }
@@ -378,16 +428,28 @@ html[data-skin="ember3"] #uxInsp .tier.priv { color: #604d82; }
   0%, 100% { opacity: .65; }
   48% { opacity: 1; }
 }
+@keyframes forge3-filament-flow {
+  0%, 100% { background-position: 10% center; opacity: .69; }
+  48% { background-position: 82% center; opacity: 1; }
+}
+@keyframes forge3-halo {
+  0%, 100% { opacity: .46; }
+  50% { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
   html[data-skin="ember3"] .top::before,
   html[data-skin="ember3"] .forge2-dock::after,
+  html[data-skin="ember3"] .bottom::before,
+  html[data-skin="ember3"] .forge2-index-mechanics::after,
   html[data-skin="ember3"] .charts .panel:nth-child(n):not(.panel-max)::before,
   html[data-skin="ember3"] #uxInsp::before { animation: none; }
   html[data-skin="ember3"] .scroll .wrap { background-image: none; }
 }
 
 @media (max-width: 1300px) {
-  html[data-skin="ember3"] .top header { background-image: linear-gradient(114deg, #fff 0 42%, #dee7ea 42.14%, #f9fbfc 42.6% 100%); }
+  html[data-skin="ember3"] .top header {
+    background: var(--forge3-grain), linear-gradient(114deg, #fff 0 42%, #dee7ea 42.14%, #f9fbfc 42.6% 100%);
+  }
 }
 @media (max-width: 1160px) {
   html[data-skin="ember3"] .top .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -397,10 +459,10 @@ html[data-skin="ember3"] #uxInsp .tier.priv { color: #604d82; }
 }
 @media (max-width: 680px) {
   html[data-skin="ember3"] body[data-forge2-mobile] {
-    background: linear-gradient(145deg, #faffff, #dce7e9 58%, #ccdadd) fixed;
+    background: var(--forge3-grain), linear-gradient(145deg, #faffff, #dce7e9 58%, #ccdadd) fixed;
   }
   html[data-skin="ember3"] [data-forge2-mobile] .top header {
-    background: linear-gradient(115deg, #fff, #edf4f6);
+    background: var(--forge3-grain), linear-gradient(115deg, #fff, #edf4f6);
     margin-bottom: 3px;
   }
   html[data-skin="ember3"] [data-forge2-mobile] .top .wrap { margin-inline: 6px; }
@@ -424,8 +486,9 @@ html[data-skin="ember3"] #uxInsp .tier.priv { color: #604d82; }
     border-top-left-radius: 15px;
     padding: 0;
   }
+  html[data-skin="ember3"] [data-forge2-mobile] #uxInsp::after { background-size: 13px 145px; }
   html[data-skin="ember3"] [data-forge2-mobile] #uxInsp .ih {
-    background: var(--forge3-porcelain);
+    background: var(--forge3-grain), var(--forge3-porcelain);
   }
   html[data-skin="ember3"] [data-forge2-mobile] #uxInsp .mini { border-color: #fafefe; }
   html[data-skin="ember3"] .forge2-mobile-toolbar {
@@ -448,8 +511,9 @@ html[data-skin="ember3"] .forge2-landing {
 html[data-skin="ember3"] .forge2-index-chassis {
   border: 1px solid #98adb7;
   border-radius: 35px 10px 34px 8px;
-  background: var(--forge3-porcelain);
-  box-shadow: inset 0 2px 0 #fff, inset 0 -4px 0 #9eafb5, 0 21px 38px #3149574d, 0 4px 8px #324d5959;
+  background: var(--forge3-grain), var(--forge3-porcelain);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -4px 0 #9eafb5, inset 4px 0 0 #fff9,
+    0 28px 40px -9px #3149577d, 0 6px 9px #324d5959;
 }
 html[data-skin="ember3"] .forge2-index-chassis::after { background-image: url("./forge3-bridge.svg"); }
 html[data-skin="ember3"] .forge2-index-brow,
@@ -467,6 +531,7 @@ html[data-skin="ember3"] .forge2-index-mechanics {
   border-color: #9fb0b8;
   background:
     url("./forge3-fastener.svg") left top / 102px auto no-repeat,
+    var(--forge3-grain),
     var(--forge3-flange);
 }
 html[data-skin="ember3"] .forge2-index-mechanics img {
@@ -475,6 +540,15 @@ html[data-skin="ember3"] .forge2-index-mechanics img {
   max-height: 310px;
   object-fit: contain;
   filter: drop-shadow(3px 9px 6px #40555e45);
+}
+html[data-skin="ember3"] .forge2-index-mechanics::after {
+  content: "";
+  position: absolute;
+  inset: 24% 11% 25%;
+  background: radial-gradient(ellipse, #ffca8f64, #ffa85431 27%, transparent 61%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: forge3-halo 6.4s ease-in-out -2.1s infinite;
 }
 html[data-skin="ember3"] .forge2-index-channel::before { background: var(--forge3-energy); }
 html[data-skin="ember3"] .forge2-index-vents {
