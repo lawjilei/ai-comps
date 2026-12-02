@@ -265,100 +265,115 @@ html[data-skin="term1"] #uxInsp dt { color: #c9993a; }
 html[data-skin="term1"] #uxInspTab { background: #000000; border-radius: 0; }
 html[data-skin="term1"] .mono { border-radius: 0 !important; }
 html[data-skin="ember1"] {
-  --bg:#0a0806; --panel:#14110e; --panel2:#1d1813; --border:rgba(240,232,214,.32); --text:#f7f0e1; --muted:#b9ae9a; --accent:#ff9a2e; --accent2:#4fd2e8;
-  --card:#16120e; --input:#0c0a08; --shadow:0 10px 30px rgba(0,0,0,.55); --chrome:#1a1611; --chrome2:#120f0b; --canvas:#080605; --divider:rgba(240,232,214,.32); --grid:#261e15;
-  --edge:#ff9a2e; --btn:#ff9a2e; --btn-ink:#201204; --btn-icon:#4fd2e8; --frame-shadow:rgba(0,0,0,.7); --zebra:rgba(79,210,232,.055);
-  --map-bg:#0c0a08; --map-state:#18130e; --map-stroke:rgba(232,220,198,.28); --map-hover:#241b12; --map-border:rgba(255,190,110,.55); --tip-bg:rgba(14,11,8,.97); --legend-bg:rgba(14,11,8,.8);
+  color-scheme: light;
+  --bg:#eef1f4; --panel:#ffffff; --panel2:#eef1f5; --border:#c4ccd6; --text:#10151c; --muted:#525e6d; --accent:#f26a00; --accent2:#00a3c7;
+  --card:#ffffff; --input:#f1f4f7; --shadow:none; --radius:4px; --chrome:#ffffff; --chrome2:#e8ecf1; --canvas:#101318; --divider:#c4ccd6; --grid:#e1e5ea;
+  --edge:#f26a00; --btn:#ee6400; --btn-ink:#ffffff; --btn-icon:#0090b4; --frame-shadow:rgba(0,0,0,.55); --zebra:rgba(16,21,28,.035);
+  --map-bg:#e6eaef; --map-state:#ffffff; --map-stroke:#bcc5cf; --map-hover:#dff3f8; --map-border:#8d98a6; --tip-bg:rgba(255,255,255,.98); --legend-bg:rgba(255,255,255,.9); --hot:#10151c;
   --chart-font: "Exo 2", Inter, "Segoe UI", system-ui, sans-serif;
-  --em-o:#ff9a2e; --em-b:#4fd2e8; --em-p:#a885ff; --em-g:#35e08c; --em-c:#f7f0e1;
+  --mx-o:#ff7a1a; --mx-c:#12c4ea; --mx-v:#8a5cff; --mx-r:#ff3d57;
+  --plate:#ffffff; --cut:26px; --nib:7px;
 }
-/* Ember skin: polished gunmetal plating, an ember-lit honeycomb underneath, sea-blue, violet and green accent lights. Glows breathe slowly. */
-@keyframes emberBreath { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-@keyframes emberEdge { 0%, 100% { box-shadow: 0 10px 26px rgba(0,0,0,.55), 0 0 12px rgba(255,150,40,.30); } 50% { box-shadow: 0 10px 26px rgba(0,0,0,.55), 0 0 30px rgba(255,160,50,.70); } }
-@keyframes seaPulse { 0%, 100% { filter: drop-shadow(0 0 3px rgba(79,210,232,.55)); } 50% { filter: drop-shadow(0 0 10px rgba(79,210,232,.95)) drop-shadow(0 0 18px rgba(79,210,232,.45)); } }
+/* Mech skin: white armour plates with machined chamfers over a dark chassis; orange, cyan and violet light slots that breathe slowly */
+@keyframes mxBreath { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+@keyframes mxLine { 0%, 100% { box-shadow: 0 10px 26px rgba(0,0,0,.55), 0 2px 10px rgba(255,122,26,.45); } 50% { box-shadow: 0 10px 26px rgba(0,0,0,.55), 0 2px 26px rgba(255,122,26,.95); } }
+@keyframes mxCore { 0%, 100% { filter: drop-shadow(0 0 2px rgba(18,196,234,.6)); } 50% { filter: drop-shadow(0 0 9px rgba(18,196,234,1)) drop-shadow(0 0 16px rgba(18,196,234,.5)); } }
 html[data-skin="ember1"] body, html[data-skin="ember1"] input, html[data-skin="ember1"] select, html[data-skin="ember1"] button { font-family: "Exo 2", Inter, "Segoe UI", system-ui, sans-serif; }
-/* Honeycomb floor: dim cells everywhere, a brighter ember layer that breathes on top */
+/* Chassis: dark machined base with lit traces */
 html[data-skin="ember1"] .scroll {
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='196' height='240'%3E%3Cpolygon points='42,0 56,8 56,24 42,32 28,24 28,8' fill='rgb(255,150,40)' fill-opacity='0.13'/%3E%3Cpolygon points='126,96 140,104 140,120 126,128 112,120 112,104' fill='rgb(255,150,40)' fill-opacity='0.09'/%3E%3Cpolygon points='56,120 70,128 70,144 56,152 42,144 42,128' fill='rgb(255,150,40)' fill-opacity='0.16'/%3E%3Cpolygon points='168,24 182,32 182,48 168,56 154,48 154,32' fill='rgb(255,150,40)' fill-opacity='0.07'/%3E%3Cpolygon points='98,192 112,200 112,216 98,224 84,216 84,200' fill='rgb(255,150,40)' fill-opacity='0.11'/%3E%3Cpolygon points='14,192 28,200 28,216 14,224 0,216 0,200' fill='rgb(255,150,40)' fill-opacity='0.06'/%3E%3C/svg%3E") 0 0 / 196px 240px,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48'%3E%3Cpath d='M0 8L14 0L28 8M0 24L14 32L28 24M14 32V48M0 8V24M28 8V24' fill='none' stroke='rgb(255,160,70)' stroke-opacity='.20' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 28px 48px,
-    radial-gradient(900px 380px at 12% 0%, rgba(168,133,255,.13), transparent 65%),
-    radial-gradient(900px 420px at 92% 30%, rgba(79,210,232,.10), transparent 65%),
-    linear-gradient(180deg, #0c0a08, #080605);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='none' stroke-width='1.3' stroke-opacity='.30'%3E%3Cpath d='M0 40H70L100 70H170L200 40H240M120 0V30L150 60V110M120 240V210M30 240V200M30 0V12' stroke='rgb(255,138,42)'/%3E%3Cpath d='M0 150H40L70 180H140L170 150H240M200 240V205L185 190M200 0V18M60 110H95L110 125' stroke='rgb(42,208,242)'/%3E%3C/g%3E%3Cg fill-opacity='.30'%3E%3Ccircle cx='150' cy='110' r='3' fill='rgb(255,138,42)'/%3E%3Ccircle cx='120' cy='210' r='3' fill='rgb(255,138,42)'/%3E%3Ccircle cx='185' cy='190' r='3' fill='rgb(42,208,242)'/%3E%3Ccircle cx='110' cy='125' r='3' fill='rgb(42,208,242)'/%3E%3Ccircle cx='60' cy='110' r='3' fill='rgb(42,208,242)'/%3E%3Crect x='14' y='84' width='22' height='4' fill='rgb(255,138,42)'/%3E%3Crect x='14' y='92' width='14' height='4' fill='rgb(255,138,42)'/%3E%3Crect x='204' y='108' width='22' height='4' fill='rgb(42,208,242)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 240px,
+    radial-gradient(900px 420px at 10% 0%, rgba(255,122,26,.16), transparent 65%),
+    radial-gradient(900px 460px at 95% 40%, rgba(18,196,234,.14), transparent 65%),
+    radial-gradient(800px 420px at 40% 100%, rgba(138,92,255,.14), transparent 65%),
+    linear-gradient(180deg, #171b21, #0d1014);
 }
 html[data-skin="ember1"] .scroll .wrap { position: relative; }
 html[data-skin="ember1"] .scroll .wrap::before {
   content: ""; position: absolute; inset: 0 -40px; pointer-events: none;
-  background: radial-gradient(520px 300px at 18% 12%, rgba(255,150,40,.95), transparent 70%), radial-gradient(620px 340px at 82% 46%, rgba(255,140,30,.9), transparent 70%), radial-gradient(560px 320px at 30% 86%, rgba(255,160,50,.9), transparent 70%);
+  background: radial-gradient(520px 300px at 18% 12%, #ff8a2a, transparent 70%), radial-gradient(620px 340px at 82% 46%, #2ad0f2, transparent 70%), radial-gradient(560px 320px at 30% 86%, #9a70ff, transparent 70%);
   background-size: 100% 1400px; background-repeat: repeat-y;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48'%3E%3Cpath d='M0 8L14 0L28 8M0 24L14 32L28 24M14 32V48M0 8V24M28 8V24' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") 0 0 / 28px 48px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48'%3E%3Cpath d='M0 8L14 0L28 8M0 24L14 32L28 24M14 32V48M0 8V24M28 8V24' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") 0 0 / 28px 48px;
-  animation: emberBreath 8s ease-in-out infinite;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='none' stroke-width='1.8' stroke-opacity='1'%3E%3Cpath d='M0 40H70L100 70H170L200 40H240M120 0V30L150 60V110M120 240V210M30 240V200M30 0V12' stroke='white'/%3E%3Cpath d='M0 150H40L70 180H140L170 150H240M200 240V205L185 190M200 0V18M60 110H95L110 125' stroke='white'/%3E%3C/g%3E%3Cg fill-opacity='1'%3E%3Ccircle cx='150' cy='110' r='3' fill='white'/%3E%3Ccircle cx='120' cy='210' r='3' fill='white'/%3E%3Ccircle cx='185' cy='190' r='3' fill='white'/%3E%3Ccircle cx='110' cy='125' r='3' fill='white'/%3E%3Ccircle cx='60' cy='110' r='3' fill='white'/%3E%3Crect x='14' y='84' width='22' height='4' fill='white'/%3E%3Crect x='14' y='92' width='14' height='4' fill='white'/%3E%3Crect x='204' y='108' width='22' height='4' fill='white'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 240px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='none' stroke-width='1.8' stroke-opacity='1'%3E%3Cpath d='M0 40H70L100 70H170L200 40H240M120 0V30L150 60V110M120 240V210M30 240V200M30 0V12' stroke='white'/%3E%3Cpath d='M0 150H40L70 180H140L170 150H240M200 240V205L185 190M200 0V18M60 110H95L110 125' stroke='white'/%3E%3C/g%3E%3Cg fill-opacity='1'%3E%3Ccircle cx='150' cy='110' r='3' fill='white'/%3E%3Ccircle cx='120' cy='210' r='3' fill='white'/%3E%3Ccircle cx='185' cy='190' r='3' fill='white'/%3E%3Ccircle cx='110' cy='125' r='3' fill='white'/%3E%3Ccircle cx='60' cy='110' r='3' fill='white'/%3E%3Crect x='14' y='84' width='22' height='4' fill='white'/%3E%3Crect x='14' y='92' width='14' height='4' fill='white'/%3E%3Crect x='204' y='108' width='22' height='4' fill='white'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 240px;
+  animation: mxBreath 8s ease-in-out infinite;
 }
-/* Frames: bright brushed steel */
-html[data-skin="ember1"] .top { background: linear-gradient(180deg, #221c15, #14100c 70%); border-bottom: 2px solid #ff9a2e; border-radius: 0 0 40px 8px; animation: emberEdge 7s ease-in-out infinite; }
-html[data-skin="ember1"] .bottom { background: linear-gradient(0deg, #221c15, #14100c 70%); border-top: 2px solid #ff9a2e; border-radius: 40px 8px 0 0; animation: emberEdge 7s ease-in-out -3.5s infinite; }
-html[data-skin="ember1"] .top header { border-bottom: 1px solid rgba(240,232,214,.26); box-shadow: 0 1px 0 rgba(0,0,0,.35); }
-html[data-skin="ember1"] .nav > button, html[data-skin="ember1"] header h1 { color: #fffaf0; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; text-shadow: 0 1px 0 rgba(0,0,0,.5), 0 0 14px rgba(255,170,60,.55); }
-html[data-skin="ember1"] .nav > button .caret { color: #ff9a2e; }
-html[data-skin="ember1"] .nav > button:hover, html[data-skin="ember1"] .nav > button:focus-visible { background: rgba(79,210,232,.14); }
-html[data-skin="ember1"] header .sub { color: #cfc5b2; }
+html[data-skin="ember1"] .foot { color: #aab3bf; position: relative; }
+/* Frames: bright plating with a lit seam */
+html[data-skin="ember1"] .top { background: linear-gradient(180deg, #ffffff 0%, #f4f6f9 55%, #e3e8ee 100%); border-bottom: 3px solid #ff7a1a; animation: mxLine 7s ease-in-out infinite; }
+html[data-skin="ember1"] .bottom { background: linear-gradient(0deg, #ffffff 0%, #f4f6f9 55%, #e3e8ee 100%); border-top: 3px solid #12c4ea; box-shadow: 0 -10px 26px rgba(0,0,0,.55), 0 -2px 16px rgba(18,196,234,.7); }
+html[data-skin="ember1"] .top header { border-bottom: 1px solid #c4ccd6; background: linear-gradient(90deg, rgba(16,21,28,.06), transparent 30%); }
+html[data-skin="ember1"] .nav > button, html[data-skin="ember1"] header h1 { color: #10151c; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; }
+html[data-skin="ember1"] .nav > button .caret { color: #f26a00; }
+html[data-skin="ember1"] .nav > button:hover, html[data-skin="ember1"] .nav > button:focus-visible { background: rgba(18,196,234,.14); }
 .skin-emblem { display: none; }
-html[data-skin="ember1"] .skin-emblem { display: inline-flex; align-self: center; width: 40px; height: 40px; flex: none; margin-right: -6px; animation: seaPulse 6s ease-in-out infinite; }
+html[data-skin="ember1"] .skin-emblem { display: inline-flex; align-self: center; width: 38px; height: 38px; flex: none; margin-right: -6px; animation: mxCore 6s ease-in-out infinite; }
 html[data-skin="ember1"] .skin-emblem svg { width: 100%; height: 100%; }
-/* Panels: polished plate with a specular sweep, one pair of sweeping corners and one pair of hard ones */
-html[data-skin="ember1"] .panel {
-  background: linear-gradient(160deg, #1b1611 0%, #100d0a 60%);
-  border: 1px solid rgba(240,232,214,.38); border-radius: 36px 6px 36px 6px;
-  box-shadow: inset 0 1px 0 rgba(255,236,200,.10), 0 12px 30px rgba(0,0,0,.6);
+/* Plates. ::before is the armour shape (so the shadow follows the chamfers), ::after carries the light slot */
+html[data-skin="ember1"] .panel:not(.panel-max), html[data-skin="ember1"] .kpi { position: relative; isolation: isolate; background: none; border: 0; box-shadow: none; border-radius: 0; }
+html[data-skin="ember1"] .panel:not(.panel-max)::before, html[data-skin="ember1"] .kpi::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle, #c3cad3 0 1.6px, #6b7684 1.7px 3px, transparent 3.6px) right 12px bottom 8px / var(--bolt, 8px) var(--bolt, 8px) no-repeat,
+    radial-gradient(circle, #c3cad3 0 1.6px, #6b7684 1.7px 3px, transparent 3.6px) right 26px bottom 8px / var(--bolt, 8px) var(--bolt, 8px) no-repeat,
+    repeating-linear-gradient(115deg, var(--slot, transparent) 0 4px, transparent 4px 9px) right 46px bottom 9px / 58px 5px no-repeat,
+    linear-gradient(135deg, transparent calc(var(--c1) * .7071), var(--plate) calc(var(--c1) * .7071 + .8px)) top left / 50.5% 50.5% no-repeat,
+    linear-gradient(225deg, transparent calc(var(--c2) * .7071), var(--plate) calc(var(--c2) * .7071 + .8px)) top right / 50.5% 50.5% no-repeat,
+    linear-gradient(315deg, transparent calc(var(--c1) * .7071), var(--plate2) calc(var(--c1) * .7071 + .8px)) bottom right / 50.5% 50.5% no-repeat,
+    linear-gradient(45deg, transparent calc(var(--c2) * .7071), var(--plate2) calc(var(--c2) * .7071 + .8px)) bottom left / 50.5% 50.5% no-repeat;
+  filter: drop-shadow(0 0 .6px #5d6875) drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 10px 16px rgba(0,0,0,.55)) drop-shadow(0 0 14px var(--halo));
 }
-html[data-skin="ember1"] .charts .panel:nth-child(even) { border-radius: 6px 36px 6px 36px; }
-html[data-skin="ember1"] .panel:not(.panel-max) { position: relative; }
-html[data-skin="ember1"] .panel:not(.panel-max)::after, html[data-skin="ember1"] .kpi::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 20px 1px rgba(255,150,40,.50), inset 0 0 26px rgba(255,160,60,.06); animation: emberBreath 7s ease-in-out infinite; }
-html[data-skin="ember1"] .charts .panel:nth-child(even)::after, html[data-skin="ember1"] .kpi:nth-child(even)::after { animation-delay: -3.5s; }
-/* Angled heat vents at a hard corner */
-html[data-skin="ember1"] .panel:not(.panel-max)::before { content: ""; position: absolute; left: 20px; bottom: 6px; width: 74px; height: 6px; pointer-events: none; transform: skewX(-38deg); border-radius: 1px; background: repeating-linear-gradient(90deg, #ffab45 0 6px, transparent 6px 11px); box-shadow: 0 0 10px rgba(255,150,40,.75); opacity: .9; }
-html[data-skin="ember1"] .charts .panel:nth-child(even):not(.panel-max)::before { left: auto; right: 20px; transform: skewX(38deg); background: repeating-linear-gradient(90deg, #6fdcf0 0 6px, transparent 6px 11px); box-shadow: 0 0 10px rgba(79,210,232,.75); }
-html[data-skin="ember1"] .panel.panel-max { border-radius: 0; }
-html[data-skin="ember1"] .panel h2 { color: #fffaf0; text-transform: uppercase; letter-spacing: .08em; font-size: .86rem; padding: 2px 0 8px 22px; border-bottom: 1px solid rgba(240,232,214,.2); text-shadow: 0 1px 0 rgba(0,0,0,.45); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 17'%3E%3Cpolygon points='7.5,1 14,4.75 14,12.25 7.5,16 1,12.25 1,4.75' fill='rgb(255,154,46)' fill-opacity='.28' stroke='rgb(255,154,46)' stroke-width='1.4'/%3E%3Ccircle cx='7.5' cy='8.5' r='2' fill='rgb(255,214,150)'/%3E%3C/svg%3E") left 1px / 15px 17px no-repeat; }
-html[data-skin="ember1"] .panel h2 .hint { text-transform: none; letter-spacing: 0; color: #b9ae9a; }
-/* KPI tiles: each carries its own light strip */
-html[data-skin="ember1"] .kpi { position: relative; --k: var(--em-o); background: linear-gradient(150deg, #201a13, #110e0a); border: 1px solid rgba(240,232,214,.40); border-radius: 24px 5px 24px 5px; box-shadow: inset 0 1px 0 rgba(255,236,200,.12), 0 8px 20px rgba(0,0,0,.55); }
-html[data-skin="ember1"] .kpi:nth-child(even) { border-radius: 5px 24px 5px 24px; }
-html[data-skin="ember1"] .kpi:nth-child(4n+2) { --k: var(--em-b); }
-html[data-skin="ember1"] .kpi:nth-child(4n+3) { --k: var(--em-p); }
-html[data-skin="ember1"] .kpi:nth-child(4n+4) { --k: var(--em-g); }
-html[data-skin="ember1"] .kpi::before { content: ""; position: absolute; left: 26px; right: 26px; top: -1px; height: 3px; border-radius: 0 0 4px 4px; background: var(--k); box-shadow: 0 0 12px var(--k); pointer-events: none; }
-html[data-skin="ember1"] .kpi .lbl { color: color-mix(in srgb, var(--k) 55%, #fffaf0); letter-spacing: .09em; }
-html[data-skin="ember1"] .kpi .val { color: #fffaf0; font-weight: 700; text-shadow: 0 1px 0 rgba(0,0,0,.45), 0 0 16px color-mix(in srgb, var(--k) 55%, transparent); }
-html[data-skin="ember1"] label.f, html[data-skin="ember1"] .dens, html[data-skin="ember1"] .skin { color: #e9e4d6; letter-spacing: .08em; }
-html[data-skin="ember1"] input, html[data-skin="ember1"] select { border-radius: 14px 3px 14px 3px; border-color: rgba(240,232,214,.34); background: #0c0a08; color: #f7f0e1; box-shadow: inset 0 2px 5px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.14); }
-html[data-skin="ember1"] input:focus, html[data-skin="ember1"] select:focus { border-color: #4fd2e8; box-shadow: inset 0 2px 5px rgba(0,0,0,.55), 0 0 0 2px rgba(79,210,232,.25), 0 0 16px rgba(79,210,232,.45); }
-html[data-skin="ember1"] .table-wrap { border-radius: 26px 6px 26px 6px; border-color: rgba(240,232,214,.36); background: #100d0a; box-shadow: 0 0 18px rgba(255,150,40,.26), 0 10px 24px rgba(0,0,0,.45); }
-html[data-skin="ember1"] th { background: #1d1711; color: #8fe3f3; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid rgba(79,210,232,.6); }
-html[data-skin="ember1"] th.sorted { color: #ffb45c; }
-html[data-skin="ember1"] td { border-bottom-color: rgba(240,232,214,.10); }
-html[data-skin="ember1"] tbody tr:hover { background: rgba(168,133,255,.20); }
-html[data-skin="ember1"] a.deal-link, html[data-skin="ember1"] #uxInsp a { color: #8fe3f3; border-bottom-color: rgba(79,210,232,.5); }
-html[data-skin="ember1"] a.deal-link:hover { color: #ffffff; }
-html[data-skin="ember1"] .bottom-bar h2 { color: #fffaf0; text-transform: uppercase; letter-spacing: .08em; text-shadow: 0 1px 0 rgba(0,0,0,.5); }
-html[data-skin="ember1"] .bottom-bar .seg { border-radius: 16px 3px 16px 3px; box-shadow: 0 0 14px rgba(255,150,40,.35); background: #0c0a08; }
-html[data-skin="ember1"] .dens .seg2 { border-radius: 16px 3px 16px 3px; box-shadow: 0 0 12px rgba(168,133,255,.35); }
-html[data-skin="ember1"] .heatbtn, html[data-skin="ember1"] .pmax, html[data-skin="ember1"] .skin button, html[data-skin="ember1"] #uxInsp .ih button, html[data-skin="ember1"] .map-ctl button { border-radius: 10px 3px 10px 3px; border-color: rgba(240,232,214,.4); }
-html[data-skin="ember1"] .nav-menu { background: #17120d; border-color: rgba(255,154,46,.7); border-radius: 24px 5px 24px 5px; box-shadow: 0 0 24px rgba(255,150,40,.4), 0 14px 30px rgba(0,0,0,.5); }
-html[data-skin="ember1"] .nav-menu a { border-radius: 14px 3px 14px 3px; }
-html[data-skin="ember1"] .nav-menu a.current { color: #201204; background: linear-gradient(90deg, #ff9a2e, #ffd08a); }
-html[data-skin="ember1"] .nav-menu a.current small { color: #4a3210; }
-html[data-skin="ember1"] .map-box { border-radius: 26px 6px 26px 6px; border-color: rgba(240,232,214,.34); box-shadow: inset 0 2px 8px rgba(0,0,0,.45); }
-html[data-skin="ember1"] .chip { border-radius: 9px 2px 9px 2px; }
-html[data-skin="ember1"] .foot, html[data-skin="ember1"] .panel .note { color: #a59a86; }
-html[data-skin="ember1"] #uxInsp { background: linear-gradient(200deg, #1c1711, #0d0a08 55%); border-left: 2px solid #ff9a2e; border-radius: 40px 0 0 8px; animation: emberEdge 7s ease-in-out infinite; }
-html[data-skin="ember1"] #uxInsp .ih { background: transparent; border-bottom-color: rgba(240,232,214,.26); border-radius: 40px 0 0 0; }
-html[data-skin="ember1"] #uxInsp h4 { color: #c9b3ff; letter-spacing: .1em; }
-html[data-skin="ember1"] #uxInsp .mini { border-radius: 20px 4px 20px 4px; border-color: rgba(240,232,214,.34); box-shadow: 0 0 16px rgba(79,210,232,.25); }
-html[data-skin="ember1"] #uxInspTab { background: #1a1510; border-radius: 22px 0 0 5px; }
-html[data-skin="ember1"] .mono { box-shadow: inset 0 0 0 1px rgba(255,250,240,.4), 0 0 12px rgba(255,150,40,.45); }
-@media (prefers-reduced-motion: reduce) { html[data-skin="ember1"] .top, html[data-skin="ember1"] .bottom, html[data-skin="ember1"] #uxInsp, html[data-skin="ember1"] .panel::after, html[data-skin="ember1"] .kpi::after, html[data-skin="ember1"] .scroll .wrap::before, html[data-skin="ember1"] .skin-emblem { animation: none !important; } }
-@media (max-width: 980px), (hover: none) and (pointer: coarse) { html[data-skin="ember1"] .top, html[data-skin="ember1"] .bottom { animation: none; border-radius: 0; } html[data-skin="ember1"] .scroll .wrap::before { animation: none; opacity: .6; } }
+html[data-skin="ember1"] .panel { --c1: var(--cut); --c2: var(--nib); --plate: #ffffff; --plate2: #ffffff; --halo: rgba(255,122,26,.30); --slot: var(--mx-o); padding-left: 22px; }
+html[data-skin="ember1"] .charts .panel:nth-child(even) { --c1: var(--nib); --c2: var(--cut); --halo: rgba(18,196,234,.30); --slot: var(--mx-c); }
+html[data-skin="ember1"] .charts .panel:nth-child(4n+3) { --halo: rgba(138,92,255,.30); --slot: var(--mx-v); }
+/* Light slot down the left edge, plus two bolts */
+html[data-skin="ember1"] .panel:not(.panel-max)::after { content: ""; position: absolute; left: 8px; top: 46px; bottom: 34px; width: 4px; border-radius: 3px; pointer-events: none; background: linear-gradient(180deg, #fff, var(--slot) 12%, var(--slot) 88%, #fff); box-shadow: 0 0 10px var(--slot), 0 0 22px var(--slot), inset 0 0 2px #fff; max-height: 220px; animation: mxBreath 7s ease-in-out infinite; }
+html[data-skin="ember1"] .charts .panel:nth-child(even)::after { animation-delay: -3.5s; }
+html[data-skin="ember1"] .panel.panel-max { background: #ffffff; border-radius: 0; }
+html[data-skin="ember1"] .panel h2 { color: #10151c; text-transform: uppercase; letter-spacing: .09em; font-size: .86rem; font-weight: 700; padding: 2px 0 8px 22px; border-bottom: 1px solid #d5dbe3; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'%3E%3Cpolygon points='4.5,.8 10.5,.8 14.2,4.5 14.2,10.5 10.5,14.2 4.5,14.2 .8,10.5 .8,4.5' fill='rgb(16,21,28)'/%3E%3Ccircle cx='7.5' cy='7.5' r='3.1' fill='rgb(255,122,26)'/%3E%3Ccircle cx='7.5' cy='7.5' r='1.3' fill='white'/%3E%3C/svg%3E") left 1px / 15px 15px no-repeat; }
+html[data-skin="ember1"] .panel h2 .hint { text-transform: none; letter-spacing: 0; color: #5b6676; font-weight: 500; }
+html[data-skin="ember1"] .panel .note { color: #5b6676; }
+/* KPI tiles */
+html[data-skin="ember1"] .kpi { --bolt: 0px; --c1: 14px; --c2: 4px; --plate: #ffffff; --plate2: #ffffff; --k: var(--mx-o); --halo: color-mix(in srgb, var(--k) 38%, transparent); padding-left: 20px; }
+html[data-skin="ember1"] .kpi:nth-child(even) { --c1: 4px; --c2: 14px; }
+html[data-skin="ember1"] .kpi:nth-child(4n+2) { --k: var(--mx-c); }
+html[data-skin="ember1"] .kpi:nth-child(4n+3) { --k: var(--mx-v); }
+html[data-skin="ember1"] .kpi:nth-child(4n+4) { --k: var(--mx-r); }
+html[data-skin="ember1"] .kpi::after { content: ""; position: absolute; left: 8px; top: 14px; bottom: 14px; width: 4px; border-radius: 3px; pointer-events: none; background: var(--k); box-shadow: 0 0 8px var(--k), 0 0 18px var(--k); animation: mxBreath 7s ease-in-out infinite; }
+html[data-skin="ember1"] .kpi:nth-child(even)::after { animation-delay: -3.5s; }
+html[data-skin="ember1"] .kpi .lbl { color: #525e6d; letter-spacing: .1em; font-weight: 600; }
+html[data-skin="ember1"] .kpi .val { color: #10151c; font-weight: 700; }
+/* Controls */
+html[data-skin="ember1"] label.f, html[data-skin="ember1"] .dens, html[data-skin="ember1"] .skin { color: #3d4855; letter-spacing: .09em; font-weight: 600; }
+html[data-skin="ember1"] input, html[data-skin="ember1"] select { border-radius: 3px 10px 3px 10px; border: 1px solid #b9c2cd; background: #f1f4f7; color: #10151c; box-shadow: inset 0 2px 3px rgba(16,21,28,.10), 0 1px 0 #fff; }
+html[data-skin="ember1"] input::placeholder { color: #7b8694; }
+html[data-skin="ember1"] input:focus, html[data-skin="ember1"] select:focus { border-color: #12c4ea; box-shadow: 0 0 0 2px rgba(18,196,234,.25), 0 0 14px rgba(18,196,234,.55); }
+html[data-skin="ember1"] .table-wrap { border-radius: 3px 14px 3px 14px; border-color: #b9c2cd; background: #ffffff; box-shadow: inset 0 1px 3px rgba(16,21,28,.08); }
+html[data-skin="ember1"] th { background: linear-gradient(180deg, #232931, #161a20); color: #e9edf2; text-transform: uppercase; letter-spacing: .07em; border-bottom: 2px solid #12c4ea; }
+html[data-skin="ember1"] th.sorted { color: #ffa257; }
+html[data-skin="ember1"] td { border-bottom-color: #e4e8ed; }
+html[data-skin="ember1"] tbody tr:hover { background: rgba(18,196,234,.14); }
+html[data-skin="ember1"] a.deal-link, html[data-skin="ember1"] #uxInsp a { color: #0b6f95; border-bottom-color: rgba(11,111,149,.4); }
+html[data-skin="ember1"] a.deal-link:hover { color: #f26a00; }
+html[data-skin="ember1"] .bottom-bar h2 { color: #10151c; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; }
+html[data-skin="ember1"] .bottom-bar .seg { border-radius: 3px 12px 3px 12px; box-shadow: 0 0 12px rgba(255,122,26,.45); background: #fff; }
+html[data-skin="ember1"] .dens .seg2 { border-radius: 3px 12px 3px 12px; }
+html[data-skin="ember1"] .heatbtn, html[data-skin="ember1"] .pmax, html[data-skin="ember1"] .skin button, html[data-skin="ember1"] #uxInsp .ih button, html[data-skin="ember1"] .map-ctl button { border-radius: 3px 9px 3px 9px; border-color: #b9c2cd; }
+html[data-skin="ember1"] .nav-menu { background: #ffffff; border: 1px solid #b9c2cd; border-top: 3px solid #ff7a1a; border-radius: 3px 16px 3px 16px; box-shadow: 0 0 22px rgba(255,122,26,.35), 0 16px 30px rgba(0,0,0,.35); }
+html[data-skin="ember1"] .nav-menu a { border-radius: 3px 10px 3px 10px; }
+html[data-skin="ember1"] .nav-menu a.current { color: #ffffff; background: linear-gradient(90deg, #f26a00, #ff9a45); }
+html[data-skin="ember1"] .nav-menu a.current small { color: #ffe6d0; }
+html[data-skin="ember1"] .map-box { border-radius: 3px 16px 3px 16px; border-color: #b9c2cd; box-shadow: inset 0 2px 6px rgba(16,21,28,.12); }
+html[data-skin="ember1"] .chip { border-radius: 2px 8px 2px 8px; }
+/* Inspector */
+html[data-skin="ember1"] #uxInsp { background: linear-gradient(180deg, #ffffff, #eef2f6); border-left: 3px solid #8a5cff; box-shadow: -12px 0 30px rgba(0,0,0,.45), -2px 0 18px rgba(138,92,255,.6); }
+html[data-skin="ember1"] #uxInsp .ih { background: linear-gradient(180deg, #232931, #161a20); border-bottom: 2px solid #ff7a1a; color: #f3f5f8; }
+html[data-skin="ember1"] #uxInsp .ih * { color: #f3f5f8; }
+html[data-skin="ember1"] #uxInsp .ih button { background: #2c333c; border-color: #4a5462; }
+html[data-skin="ember1"] #uxInsp h4 { color: #6b3fe0; letter-spacing: .1em; }
+html[data-skin="ember1"] #uxInsp .mini { border-radius: 3px 14px 3px 14px; border-color: #b9c2cd; }
+html[data-skin="ember1"] #uxInspTab { background: #ffffff; border-radius: 12px 0 0 3px; }
+@media (prefers-reduced-motion: reduce) { html[data-skin="ember1"] .top, html[data-skin="ember1"] .panel::after, html[data-skin="ember1"] .kpi::after, html[data-skin="ember1"] .scroll .wrap::before, html[data-skin="ember1"] .skin-emblem { animation: none !important; } }
+@media (max-width: 980px), (hover: none) and (pointer: coarse) { html[data-skin="ember1"] .top { animation: none; } html[data-skin="ember1"] .scroll .wrap::before { animation: none; opacity: .6; } html[data-skin="ember1"] .panel:not(.panel-max)::before, html[data-skin="ember1"] .kpi::before { filter: drop-shadow(0 0 .6px #5d6875) drop-shadow(0 6px 10px rgba(0,0,0,.5)); } }
+html[data-skin="ember1"] td .chip, html[data-skin="ember1"] #uxInsp .chip, html[data-skin="ember1"] td span[style*="color:"] { filter: brightness(.6) saturate(1.7); }
 /* Hard-coded colours rerouted through skin variables (defaults = Dark Theme 1) */
 .top { border-bottom-color: var(--edge, #3dd6c6); box-shadow: 0 10px 26px var(--frame-shadow, rgba(0,0,0,.6)); }
 .bottom { border-top-color: var(--edge, #3dd6c6); box-shadow: 0 -10px 26px var(--frame-shadow, rgba(0,0,0,.6)); }
@@ -389,7 +404,7 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
 <script>
 /* Skins. Selection and custom names are kept in this browser (localStorage) under keys shared by all three pages. */
 (function () {
-  var SKINS = [{ id: "dark1", name: "Dark Theme 1" }, { id: "dark2", name: "Dark Theme 2" }, { id: "light1", name: "Light Theme 1" }, { id: "term1", name: "Terminal Dark 1" }, { id: "ember1", name: "Ember Forge 1" }];
+  var SKINS = [{ id: "dark1", name: "Dark Theme 1" }, { id: "dark2", name: "Dark Theme 2" }, { id: "light1", name: "Light Theme 1" }, { id: "term1", name: "Terminal Dark 1" }, { id: "ember1", name: "Nova Mech 1" }];
   var K = "aiComps:skin", KN = "aiComps:skinNames";
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -419,7 +434,7 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
     dark2: ["#8E9BF5", "#F2B84B", "#E8743B", "#4FCF98", "#C9A0E8", "#6DB8F0", "#F2A0D0", "#6470E0", "#D96BA8", "#A3D16B", "#A8A8A0", "#77776F", "#E5534B"],
     light1: ["#2F5FD0", "#D1A21C", "#C8501A", "#0E8F6E", "#7C5CC4", "#2A9BD8", "#C45FC0", "#2450B8", "#B8307A", "#3F9142", "#6B7688", "#4A5364", "#C8322F"],
     term1: ["#4DA3FF", "#FFE14D", "#FF9F1A", "#00D68A", "#C792FF", "#6FCBFF", "#FF8FC7", "#3D8BFF", "#FF4FB0", "#5CE65C", "#B0B0B0", "#7A7A7A", "#FF433D"],
-    ember1: ["#2FA8E0", "#F7DC8C", "#FF8A1F", "#35E08C", "#A885FF", "#8AD4FF", "#F58DC4", "#2B8FD8", "#E85FA8", "#A6E35A", "#C3CAD2", "#8B949F", "#FF5247"]
+    ember1: ["#1F6FE0", "#C9AE00", "#F26A00", "#00A07A", "#8A4FF0", "#19B5E0", "#E056B8", "#1456C8", "#D81B77", "#4CAF2E", "#7A8492", "#505866", "#E0312B"]
   };
   window.skinColor = function (hex) { var m = PAL[cur], i = PAL_KEYS.indexOf(String(hex).toUpperCase()); return (m && i >= 0) ? m[i] : hex; };
   window.skinPaint = function () { for (var a = 0; a < arguments.length; a++) arguments[a].forEach(function (g) { if (!g.base) g.base = g.color; g.color = window.skinColor(g.base); }); };
@@ -447,12 +462,13 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
     var hd = document.querySelector("header");
     if (hd && !hd.querySelector(".skin-emblem")) {
       var em = document.createElement("span"); em.className = "skin-emblem"; em.setAttribute("aria-hidden", "true");
-      em.innerHTML = '<svg viewBox="0 0 48 48"><defs><linearGradient id="emG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eafcff"/><stop offset="1" stop-color="#2fb6d6"/></linearGradient></defs>'
-        + '<polygon points="24,3 42.2,13.5 42.2,34.5 24,45 5.8,34.5 5.8,13.5" fill="rgba(79,210,232,.10)" stroke="#4fd2e8" stroke-width="1.6" stroke-linejoin="round"/>'
-        + '<path d="M24 3v6M42.2 34.5l-5.2-3M5.8 34.5l5.2-3" stroke="#4fd2e8" stroke-width="1.6" stroke-linecap="round"/>'
-        + '<polygon points="24,11 32.5,23 24,38 15.5,23" fill="url(#emG)"/>'
-        + '<path d="M15.5 23h17M24 11l-3.2 12L24 38l3.2-15z" fill="none" stroke="#12303a" stroke-opacity=".55" stroke-width=".9" stroke-linejoin="round"/>'
-        + '<circle cx="11" cy="16.5" r="1.7" fill="#9fefff"/><circle cx="37" cy="16.5" r="1.7" fill="#9fefff"/><circle cx="24" cy="42" r="1.4" fill="#9fefff"/></svg>';
+      em.innerHTML = '<svg viewBox="0 0 48 48"><defs><radialGradient id="emG"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#7fe6fb"/><stop offset="1" stop-color="#0b9fc4"/></radialGradient></defs>'
+        + '<polygon points="15,2 33,2 46,15 46,33 33,46 15,46 2,33 2,15" fill="#ffffff" stroke="#8d98a6" stroke-width="1"/>'
+        + '<polygon points="16.5,6 31.5,6 42,16.5 42,31.5 31.5,42 16.5,42 6,31.5 6,16.5" fill="#12161c"/>'
+        + '<circle cx="24" cy="24" r="12.5" fill="none" stroke="#12c4ea" stroke-width="2.4" stroke-dasharray="15 4.6" transform="rotate(-20 24 24)"/>'
+        + '<circle cx="24" cy="24" r="8" fill="none" stroke="#ff7a1a" stroke-width="1.2" stroke-dasharray="3 3"/>'
+        + '<circle cx="24" cy="24" r="5" fill="url(#emG)"/>'
+        + '<path d="M24 2v4M24 42v4M2 24h4M42 24h4" stroke="#ff7a1a" stroke-width="2"/></svg>';
       hd.insertBefore(em, hd.firstChild);
     }
     var box = document.getElementById("skinBox"); if (!box) return;
@@ -1292,7 +1308,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     });
     if (trend.length === 2) {
       datasets.push({
-        type: "line", label: "Trend", data: trend, borderColor: "#d5deea", borderDash: [6, 4], borderWidth: 1.5,
+        type: "line", label: "Trend", data: trend, borderColor: skinVar("--text", "#d5deea"), borderDash: [6, 4], borderWidth: 1.5,
         pointRadius: 0, pointHitRadius: 0, pointStyle: "line", tension: 0, order: 1,
       });
     }
@@ -1775,11 +1791,14 @@ const uxJoin = a => a.filter(x => x != null && x !== "").join(" + ") || null;
   setDensity(window.__uxDensity || get("aiComps:density") || "standard", false);
   window.addEventListener("densityhandover", () => setDensity(window.__uxDensity, false));
   // Carry the current skin and density to the next dashboard in the link itself, so they persist even where storage is not shared.
-  document.addEventListener("click", e => {
-    const a = e.target.closest && e.target.closest(".nav-menu a"); if (!a) return;
-    const base = (a.getAttribute("href") || "").split("#")[0]; if (!base) return;
-    a.setAttribute("href", base + "#v-" + (document.documentElement.getAttribute("data-skin") || "dark1") + "-" + (document.body.getAttribute("data-density") || "standard"));
-  }, true);
+  function stampNav() {
+    const v = "#v-" + (document.documentElement.getAttribute("data-skin") || "dark1") + "-" + (document.body.getAttribute("data-density") || "standard");
+    document.querySelectorAll(".nav-menu a").forEach(a => { const base = (a.getAttribute("href") || "").split("#")[0]; if (base) a.setAttribute("href", base + v); });
+  }
+  ["pointerdown", "mousedown", "click", "auxclick", "contextmenu", "focusin", "keydown"].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest(".nav")) stampNav(); }, true));
+  window.addEventListener("skinchange", stampNav); window.addEventListener("densityhandover", stampNav);
+  dens.querySelectorAll("button").forEach(b => b.addEventListener("click", stampNav));
+  stampNav(); setTimeout(stampNav, 0);
 
   // ---------- Expand a chart panel ----------
   const ICON_MAX = '<svg viewBox="0 0 16 16"><path d="M9.5 2H14v4.5M14 2L9 7M6.5 14H2V9.5M2 14l5-5"/></svg>', ICON_MIN = '<svg viewBox="0 0 16 16"><path d="M13.5 6.5H9V2M9 6.5L14 2M2.5 9.5H7V14M7 9.5L2 14"/></svg>';
