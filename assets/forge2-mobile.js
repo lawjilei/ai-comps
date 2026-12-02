@@ -1,0 +1,85 @@
+(() => {
+  const forge = document.documentElement;
+  const width = matchMedia("(max-width: 680px)");
+  const filters = document.querySelector(".top .filters");
+  const display = document.querySelector(".top .hdr-tools");
+  const charts = document.querySelector(".scroll");
+  const deals = document.getElementById("bottom");
+  if (!filters || !display || !charts || !deals || !window.HTMLDialogElement?.prototype.showModal) return;
+
+  const toolbar = document.createElement("nav");
+  toolbar.className = "forge2-mobile-toolbar";
+  toolbar.setAttribute("aria-label", "Dashboard controls");
+  toolbar.innerHTML = `
+    <button type="button" data-action="charts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l4-5 4 2 4-6"/></svg>Charts
+    </button>
+    <button type="button" data-action="deals">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14h16M10 10v9"/></svg>Deals
+    </button>
+    <button type="button" data-action="filters" aria-haspopup="dialog" aria-controls="forge2-mobile-sheet">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16l-6 7v5l-4 2v-7z"/></svg>Filters
+    </button>
+    <button type="button" data-action="display" aria-haspopup="dialog" aria-controls="forge2-mobile-sheet">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 4v4m6 2v4M9 16v4"/></svg>Display
+    </button>`;
+
+  const sheet = document.createElement("dialog");
+  sheet.id = "forge2-mobile-sheet";
+  sheet.className = "forge2-mobile-sheet";
+  sheet.setAttribute("aria-labelledby", "forge2-sheet-title");
+  sheet.innerHTML = `
+    <div class="forge2-sheet-heading">
+      <h2 id="forge2-sheet-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Done</button></form>
+    </div>
+    <div class="forge2-sheet-controls"></div>`;
+
+  const title = sheet.querySelector("h2");
+  const slot = sheet.querySelector(".forge2-sheet-controls");
+  let mounted;
+  let placeholder;
+
+  function restoreControls() {
+    if (placeholder) placeholder.replaceWith(mounted);
+    mounted = null;
+    placeholder = null;
+  }
+
+  function sync() {
+    const active = width.matches && forge.dataset.skin === "ember2";
+    document.body.toggleAttribute("data-forge2-mobile", active);
+    if (!active && sheet.open) {
+      sheet.close();
+      restoreControls();
+    }
+  }
+
+  toolbar.addEventListener("click", event => {
+    const action = event.target.closest("button")?.dataset.action;
+    switch (action) {
+      case "charts":
+        charts.scrollIntoView({ block: "start" });
+        break;
+      case "deals":
+        if (deals.dataset.state === "collapsed") deals.querySelector('[data-state="expanded"]')?.click();
+        deals.scrollIntoView({ block: "start" });
+        break;
+      case "filters":
+      case "display":
+        mounted = action === "filters" ? filters : display;
+        placeholder = document.createComment("Forge 2 controls");
+        mounted.before(placeholder);
+        slot.append(mounted);
+        title.textContent = action === "filters" ? "Deal filters" : "Display settings";
+        sheet.showModal();
+        break;
+    }
+  });
+
+  sheet.addEventListener("close", restoreControls);
+  document.body.append(toolbar, sheet);
+  width.addEventListener("change", sync);
+  window.addEventListener("skinchange", sync);
+  sync();
+})();
