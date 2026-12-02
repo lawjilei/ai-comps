@@ -86,7 +86,7 @@ html[data-skin="ember3"] .top header {
   margin-bottom: 7px;
 }
 html[data-skin="ember3"] .top .skin-emblem {
-  background: url("./forge3-armature.svg") center / 135% auto no-repeat;
+  background: url("./forge3-crystal.svg") center / 108% auto no-repeat;
   border-radius: 50%;
   filter: drop-shadow(0 1px 2px #26393980);
 }
@@ -144,45 +144,44 @@ html[data-skin="ember3"] .kpis .kpi::before {
 }
 
 html[data-skin="ember3"] .forge2-dock {
-  position: relative;
-  overflow: hidden;
-  align-items: flex-end;
-  justify-content: flex-end;
+  --forge3-crest: url("./forge3-crystal.svg");
   min-height: 113px;
-  padding: 0 11px 8px;
-  border: 1px solid #a0adb1;
-  border-radius: 6px 21px 8px 13px;
+  border-radius: 9px 20px 4px 6px;
   background:
-    url("./forge3-armature.svg") 35% 56% / 132px auto no-repeat,
-    var(--forge3-flange);
-  color: #4b5e67;
-  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px #879da544, 0 1px 0 #fff;
+    radial-gradient(ellipse at 50% 47%, #bc742b, #694125 24%, #263139 54%, #101b21 80%) padding-box,
+    var(--forge3-grain) border-box,
+    var(--forge3-flange) border-box;
+  box-shadow: inset 0 0 0 1px #788b94, inset 0 2px 9px #000c, 0 1px 1px #51626a7d;
 }
-html[data-skin="ember3"] .forge2-dock img { visibility: hidden; }
-html[data-skin="ember3"] .forge2-dock::before,
-html[data-skin="ember3"] .forge2-index-mechanics::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  clip-path: polygon(12% 2%, 85% 2%, 98% 22%, 98% 75%, 84% 98%, 13% 98%, 2% 81%, 2% 21%);
-  background:
-    linear-gradient(111deg, transparent 22%, #fff7db1a 43%, #fff7db78 48%, #fff9e51a 53%, transparent 63%)
-      72% center / 290% 100% no-repeat,
-    url("./forge3-optic.svg") center / 100% 100% no-repeat;
-  pointer-events: none;
-  animation: forge3-refraction 13s ease-in-out infinite;
+html[data-skin="ember3"] .forge2-dock::before {
+  background: linear-gradient(90deg, #7e919b, #d9e5e9 27%, #feffff 60%, #95a6ad);
 }
-html[data-skin="ember3"] .forge2-dock::before { inset: 12px 15px 21px 9px; }
+html[data-skin="ember3"] .forge2-dock img {
+  content: var(--forge3-crest);
+  width: 110px;
+  height: 89px;
+}
 html[data-skin="ember3"] .forge2-dock::after {
   content: "";
   position: absolute;
-  inset: 27% 14% 24% 12%;
-  background: radial-gradient(ellipse, #fff1c764 0, #ff9e5370 24%, #ff8e491e 46%, transparent 69%);
+  inset: 11% 19% 30%;
+  background:
+    linear-gradient(115deg, transparent 32%, #fff0be24 44%, #fff8d55c 49%, transparent 57%)
+      80% center / 280% 100% no-repeat,
+    radial-gradient(ellipse, #ffdc7d72 0, #ff984332 35%, transparent 66%);
+  mask: var(--forge3-crest) center / contain no-repeat;
   mix-blend-mode: screen;
   pointer-events: none;
-  animation: forge3-halo 6.4s ease-in-out -1.2s infinite;
+  animation: forge3-refraction 11s ease-in-out infinite, forge3-halo 7.1s ease-in-out -1.8s infinite;
 }
-html[data-skin="ember3"] .forge2-dock:hover { filter: brightness(1.06); }
+html[data-skin="ember3"] .forge2-dock .forge-dock-label {
+  background: linear-gradient(180deg, #39444b, #1a252b);
+  box-shadow: inset 0 1px 0 #ffc5844f;
+  color: #fae5cb;
+}
+html[data-skin="ember3"] .forge2-dock:is(:hover, :focus-visible) .forge-dock-label {
+  background: linear-gradient(180deg, #594537, #272328);
+}
 
 /* Independent instrument housings over a bright, machined mounting plate. */
 html[data-skin="ember3"] .scroll {
@@ -540,15 +539,25 @@ html[data-skin="ember3"] .forge2-index-mechanics {
     var(--forge3-flange);
 }
 html[data-skin="ember3"] .forge2-index-mechanics img {
-  content: url("./forge3-armature.svg");
+  content: url("./forge3-crystal.svg");
   width: min(100%, 260px);
   max-height: 310px;
   object-fit: contain;
   filter: drop-shadow(3px 9px 6px #40555e45);
 }
 html[data-skin="ember3"] .forge2-index-mechanics::before {
-  inset: 28% 17% 30%;
-  animation-delay: -4s;
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 25% 10% 24%;
+  background:
+    linear-gradient(111deg, transparent 24%, #fff7db1a 43%, #fff7db65 48%, #fff9e51a 53%, transparent 63%)
+      72% center / 290% 100% no-repeat,
+    url("./forge3-optic.svg") center / 100% 100% no-repeat;
+  opacity: .34;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: forge3-refraction 13s ease-in-out -4s infinite;
 }
 html[data-skin="ember3"] .forge2-index-mechanics::after {
   content: "";
@@ -634,7 +643,6 @@ html[data-skin="ember3"] .forge2-sheet-heading {
   html[data-skin="ember3"] .forge2-index-mechanics::before { inset: 15% calc(50% - 33px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-skin="ember3"] .forge2-dock::before,
   html[data-skin="ember3"] .forge2-index-mechanics::before { animation: none; }
   html[data-skin="ember3"] .nav-menu { transition: none; }
 }
