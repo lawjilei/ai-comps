@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="40" viewBox="0 0 1440 40" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="porcelain" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a29a8e"/>
+      <stop offset=".20" stop-color="#fdf4e3"/>
+      <stop offset=".52" stop-color="#e2d8c6"/>
+      <stop offset=".83" stop-color="#9f9687"/>
+      <stop offset="1" stop-color="#514b45"/>
+    </linearGradient>
+    <linearGradient id="ember">
+      <stop stop-color="#a83a12"/>
+      <stop offset=".27" stop-color="#ff781f"/>
+      <stop offset=".5" stop-color="#ffe0a5"/>
+      <stop offset=".73" stop-color="#ff781f"/>
+      <stop offset="1" stop-color="#a83a12"/>
+    </linearGradient>
+    <path id="armor" d="M0 1h498c36 0 45 18 77 18h290c32 0 41-18 77-18h498v18h-332l-13 10H945c-31 0-44 10-77 10H572c-33 0-46-10-77-10H345l-13-10H0Z"/>
+  </defs>
+  <use href="#armor" fill="url(#porcelain)" stroke="#3a322d"/>
+  <path d="M0 5h496c34 0 45 18 78 18h292c33 0 44-18 78-18h496" fill="none" stroke="#fff9ef" opacity=".84"/>
+  <path d="M0 13h333l13 10h149c34 0 48 10 77 10h296c29 0 43-10 77-10h149l13-10h333" fill="none" stroke="#332920" stroke-width="6"/>
+  <path d="M0 13h333l13 10h149c34 0 48 10 77 10h296c29 0 43-10 77-10h149l13-10h333" fill="none" stroke="url(#ember)" stroke-width="2"/>
+  <path d="M42 5h79m1198 0h79" stroke="#5e554b" stroke-width="4" stroke-dasharray="4 5"/>
+  <path d="M605 26h230" stroke="#756a58" stroke-width="3" stroke-dasharray="2 5"/>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 460">
+  <defs>
+    <linearGradient id="armor" x1=".15" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fffaf0"/><stop offset=".31" stop-color="#eae1d1"/>
+      <stop offset=".53" stop-color="#c4baaa"/><stop offset=".79" stop-color="#f1e6d4"/>
+      <stop offset="1" stop-color="#82796d"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#555350"/><stop offset=".42" stop-color="#262627"/><stop offset="1" stop-color="#121214"/>
+    </linearGradient>
+    <radialGradient id="glass">
+      <stop stop-color="#68301b"/><stop offset=".42" stop-color="#2c1913"/><stop offset="1" stop-color="#101113"/>
+    </radialGradient>
+    <radialGradient id="heat">
+      <stop stop-color="#fff4d5"/><stop offset=".22" stop-color="#ffc479"/><stop offset=".55" stop-color="#f7712a" stop-opacity=".8"/><stop offset="1" stop-color="#ec4e0e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="hot" x="-.6" y="-.6" width="2.2" height="2.2">
+      <feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000" flood-opacity=".8"/>
+    </filter>
+    <pattern id="vents" width="8" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 1h8" stroke="#130e0c" stroke-width="2"/>
+      <path d="M0 3h8" stroke="#605950" opacity=".5"/>
+    </pattern>
+    <path id="plate" d="M86 114 156 48Q171 36 192 36h63l-16 29h-35q-16 0-29 13l-62 59-32 64H51l16-59q5-16 19-28Z"/>
+    <g id="fastener"><circle r="7" fill="#292622" stroke="#fff3dd"/><circle r="4.8" fill="#777065"/><path d="m-2.5 2.5 5-5" stroke="#1c1917" stroke-width="1.6"/></g>
+  </defs>
+  <g fill="none" stroke="#655349" opacity=".7">
+    <path d="M18 74h92l20-20h55m173 0h56l20 20h88M18 385h92l20 20h55m173 0h56l20-20h88"/>
+    <path d="M12 226h43m430 0h43M270 10v23m0 392v24" stroke-dasharray="2 4"/>
+    <circle cx="270" cy="230" r="213" stroke-dasharray="1 7"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M146 55Q172 30 210 30h120q38 0 64 25l77 74 32 75v52l-32 75-77 74q-26 25-64 25H210q-38 0-64-25l-77-74-32-75v-52l32-75Z" fill="url(#steel)" stroke="#71665a" stroke-width="2"/>
+    <path d="M155 70Q178 47 213 47h114q35 0 58 23l72 70 26 68v44l-26 68-72 70q-23 23-58 23H213q-35 0-58-23l-72-70-26-68v-44l26-68Z" fill="#19191b" stroke="#0c0c0d" stroke-width="6"/>
+    <path d="M48 212h44v37H48zm400 0h44v37h-44zM208 45h124v33H208zm0 337h124v33H208z" fill="url(#vents)" stroke="#6d5e50"/>
+    <g fill="url(#armor)" stroke="#fff8e8" stroke-width="1.1">
+      <use href="#plate"/><use href="#plate" transform="translate(540) scale(-1 1)"/><use href="#plate" transform="translate(0 460) scale(1 -1)"/><use href="#plate" transform="translate(540 460) scale(-1)"/>
+    </g>
+    <g fill="none" stroke="#70685f" stroke-width="1.3">
+      <path d="m59 191 19-53 80-75q12-11 32-14h48M481 191l-19-53-80-75q-12-11-32-14h-48M59 269l19 53 80 75q12 11 32 14h48m243-142-19 53-80 75q-12 11-32 14h-48"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="m83 190 35-61 67-57m272 118-35-61-67-57M83 270l35 61 67 57m272-118-35 61-67 57" stroke="#111113" stroke-width="10"/>
+      <path d="m83 190 35-61 67-57m272 118-35-61-67-57M83 270l35 61 67 57m272-118-35 61-67 57" stroke="#ff752a" stroke-width="2.5" filter="url(#hot)"/>
+    </g>
+    <g><use href="#fastener" x="97" y="125"/><use href="#fastener" x="443" y="125"/><use href="#fastener" x="97" y="335"/><use href="#fastener" x="443" y="335"/><use href="#fastener" x="183" y="52"/><use href="#fastener" x="357" y="52"/><use href="#fastener" x="183" y="408"/><use href="#fastener" x="357" y="408"/></g>
+    <circle cx="270" cy="230" r="151" fill="url(#steel)" stroke="#75675a" stroke-width="2"/>
+    <circle cx="270" cy="230" r="141" fill="#0e0f10" stroke="#101011" stroke-width="4"/>
+    <circle cx="270" cy="230" r="135" fill="none" stroke="#a99883" stroke-width="9" stroke-dasharray="40 9 8 14" transform="rotate(10 270 230)"/>
+    <circle cx="270" cy="230" r="125" fill="url(#glass)" stroke="#8e5235" stroke-width="2"/>
+    <circle cx="270" cy="230" r="113" fill="none" stroke="#fc7834" stroke-width="2" stroke-dasharray="221 15" transform="rotate(-45 270 230)" filter="url(#hot)"/>
+    <circle cx="270" cy="230" r="101" fill="none" stroke="#ba8462" stroke-dasharray="1 6"/>
+    <g fill="none" stroke="#a66340" opacity=".65">
+      <circle cx="270" cy="230" r="87"/><circle cx="270" cy="230" r="70"/>
+      <path d="M170 230h200M270 130v200m-67-167 134 134m0-134L203 297"/>
+      <path d="m270 162 59 34v68l-59 34-59-34v-68Z"/>
+    </g>
+    <circle cx="270" cy="230" r="64" fill="url(#heat)"/>
+    <path d="m270 194 31 18v36l-31 18-31-18v-36Z" fill="#30150d" stroke="#ff9b55" stroke-width="2" filter="url(#hot)"/>
+    <path d="m275 208-18 25h12l-4 19 18-26h-12Z" fill="#ffdfaa" filter="url(#hot)"/>
+  </g>
+</svg>
