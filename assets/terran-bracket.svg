@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 44">
+  <defs>
+    <linearGradient id="edge" x2=".65" y2="1">
+      <stop stop-color="#65747d"/>
+      <stop offset=".19" stop-color="#a1adb4"/>
+      <stop offset=".31" stop-color="#515f69"/>
+      <stop offset=".59" stop-color="#34424d"/>
+      <stop offset=".8" stop-color="#212931"/>
+      <stop offset="1" stop-color="#4b626b"/>
+    </linearGradient>
+    <linearGradient id="lamp" x2="0" y2="1">
+      <stop stop-color="#fff2c4"/>
+      <stop offset=".4" stop-color="#f9b64e"/>
+      <stop offset="1" stop-color="#a96427"/>
+    </linearGradient>
+  </defs>
+  <path d="M1 43V16L16 1h40l1 6-19 5h-9L11 29v13z" fill="#070b0f" stroke="#05080b" stroke-width="1.8"/>
+  <path d="M1 40V16L16 1h38l-3 6-17 2-6 5h-7L9 26v14z" fill="url(#edge)" stroke="#6a7880" stroke-width=".6"/>
+  <path d="M5 32V17L17 5h30" fill="none" stroke="#b8c2ca" stroke-width=".65" opacity=".78"/>
+  <path d="M13 17l6-6h8l-7 6z" fill="#121d23" stroke="#6b7d84" stroke-width=".65"/>
+  <path d="M15 15h5l3-2h-5z" fill="url(#lamp)"/>
+  <circle cx="5.4" cy="35" r="2.8" fill="#162128" stroke="#95a2a8" stroke-width=".55"/>
+  <path d="m4.4 36 2-2" stroke="#a4afb3" stroke-width=".55"/>
+</svg>

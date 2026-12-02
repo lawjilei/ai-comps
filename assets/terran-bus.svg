@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 32" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#5b6670"/>
+      <stop offset=".16" stop-color="#b6bec3"/>
+      <stop offset=".24" stop-color="#5d6b76"/>
+      <stop offset=".49" stop-color="#29343d"/>
+      <stop offset=".62" stop-color="#47535c"/>
+      <stop offset="1" stop-color="#121a21"/>
+    </linearGradient>
+    <linearGradient id="recess" x2="0" y2="1">
+      <stop stop-color="#060a0d"/>
+      <stop offset=".62" stop-color="#1b252b"/>
+      <stop offset="1" stop-color="#344349"/>
+    </linearGradient>
+    <linearGradient id="lamp" x2="0" y2="1">
+      <stop stop-color="#ffd0b7"/>
+      <stop offset=".27" stop-color="#ff7868"/>
+      <stop offset=".62" stop-color="#e64038"/>
+      <stop offset="1" stop-color="#581618"/>
+    </linearGradient>
+    <pattern id="hazard" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)">
+      <path d="M0 0h16v16H0z" fill="#171a1b"/>
+      <path d="M0 0h7v16H0z" fill="#ae8b35"/>
+      <path d="M1 3h5M0 12h5M10 7h3" stroke="#f0cf6e" opacity=".54" stroke-width=".5"/>
+    </pattern>
+    <pattern id="vents" width="6" height="9" patternUnits="userSpaceOnUse">
+      <path d="M1 1h2v6H1z" fill="#060a0d"/>
+      <path d="M3 1v6" stroke="#697880" stroke-width=".6" opacity=".8"/>
+    </pattern>
+    <g id="pin">
+      <circle r="3" fill="#111920" stroke="#79868d" stroke-width=".8"/>
+      <path d="m-1.25 1.25 2.5-2.5" stroke="#738086" stroke-width=".8"/>
+    </g>
+  </defs>
+  <path d="M0 6h110l12 6h116l10-6h109l11 5h224l11-5h109l10 6h116l12-6h110v20H833l-16-5h-93l-13 5H587l-10 5H383l-10-5H249l-13-5h-93l-16 5H0z"
+    fill="url(#steel)" stroke="#070d11" stroke-width="1.5"/>
+  <path d="M0 8h110l12 6h116l11-6h106l12 5h226l12-5h106l11 6h116l12-6h110" stroke="#c8d2d7" stroke-opacity=".58" stroke-width=".75" fill="none"/>
+  <path d="M0 21h122l19-5h96l14 5h111l17 5h202l17-5h111l14-5h96l19 5h122" fill="none" stroke="#080d12" stroke-width="1.4"/>
+  <path d="M20 9h69l12 10H20zm839 0h81v10h-93z" fill="url(#hazard)" stroke="#202627"/>
+  <path d="M160 14h52v6h-52zm589 0h52v6h-52z" fill="url(#vents)" opacity=".86"/>
+  <path d="M265 9h72l12 4-10 6h-75l-6-5zm358 0h72l7 5-7 5h-75l-9-6z" fill="url(#recess)" stroke="#6a7882" stroke-width=".65"/>
+  <path d="M378 14h204l-9 11H388z" fill="url(#recess)" stroke="#747e83" stroke-width=".75"/>
+  <path d="M399 18h65v4h-65zm81 0h22v4h-22zm38 0h43v4h-43z" fill="url(#vents)"/>
+  <path d="M270 12h9v4h-9zm14 0h9v4h-9zm383 0h9v4h-9zm14 0h9v4h-9z" fill="url(#lamp)"/>
+  <use href="#pin" x="115" y="18"/>
+  <use href="#pin" x="250" y="17"/>
+  <use href="#pin" x="360" y="19"/>
+  <use href="#pin" x="600" y="19"/>
+  <use href="#pin" x="711" y="17"/>
+  <use href="#pin" x="845" y="18"/>
+</svg>

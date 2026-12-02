@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="steel" x2=".75" y2="1">
+      <stop stop-color="#c8d3d6"/>
+      <stop offset=".24" stop-color="#47565e"/>
+      <stop offset=".63" stop-color="#24333a"/>
+      <stop offset="1" stop-color="#68787e"/>
+    </linearGradient>
+    <radialGradient id="glass" cy=".25">
+      <stop stop-color="#2a594a"/>
+      <stop offset="1" stop-color="#071814"/>
+    </radialGradient>
+  </defs>
+  <path d="M13 2h22l11 11v22L35 46H13L2 35V13z" fill="#10171b" stroke="#070a0c" stroke-width="2"/>
+  <path d="M14 3h20l11 11v20L34 45H14L3 34V14z" fill="url(#steel)" stroke="#77858a"/>
+  <path d="M16 9h16l7 7v16l-7 7H16l-7-7V16z" fill="url(#glass)" stroke="#071113" stroke-width="2"/>
+  <path d="M12 24h6l4-8 4 15 4-8h6" stroke="#7bf7b5" stroke-width="3" stroke-linejoin="round" fill="none" opacity=".26"/>
+  <path d="M12 24h6l4-8 4 15 4-8h6" stroke="#a2fed0" stroke-width="1.3" stroke-linejoin="round" fill="none"/>
+  <path d="M18 6h12m-9 36h6" stroke="#d3aa56" stroke-width="1.1" stroke-dasharray="2 2"/>
+  <path d="M6 19v10m36-10v10" stroke="#84979d" stroke-width=".9"/>
+</svg>

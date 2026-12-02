@@ -1,0 +1,780 @@
+html[data-skin="terran1"] {
+  color-scheme: dark;
+  --bg: #10191f;
+  --panel: #111c22;
+  --panel2: #243137;
+  --border: #4c6169;
+  --text: #e8f0f1;
+  --muted: #a0b4b9;
+  --accent: #8eebbd;
+  --accent2: #8dcfe1;
+  --card: #14282a;
+  --input: #0c191c;
+  --shadow: 0 4px 10px #03070aa8;
+  --radius: 5px;
+  --chrome: #27353d;
+  --chrome2: #151f26;
+  --canvas: #081218;
+  --divider: #40595f;
+  --grid: #263b43;
+  --edge: #adc078;
+  --btn: #94e2b7;
+  --btn-ink: #11281e;
+  --btn-icon: #f6c873;
+  --frame-shadow: #02070ccf;
+  --zebra: #97d2d909;
+  --map-bg: #0c1a1e;
+  --map-state: #182f34;
+  --map-stroke: #406069;
+  --map-hover: #24494a;
+  --map-border: #698f99;
+  --tip-bg: #102329f5;
+  --legend-bg: #101f24e8;
+  --chart-font: "SFMono-Regular", Consolas, monospace;
+  --terran-green: #9bf5bd;
+  --terran-amber: #f0c46d;
+  --terran-mono: var(--chart-font);
+  --terran-frame: linear-gradient(145deg, #88969e 0%, #44535f 15%, #202d35 43%, #53616a 68%, #23313a 88%, #566970 100%);
+  --terran-steel: linear-gradient(150deg, #4a5962, #2e3d47 30%, #1b262f 67%, #303e47);
+  --terran-key: linear-gradient(175deg, #35484d, #203236 42%, #0e1c20 90%);
+  --terran-glass: linear-gradient(131deg, #36595520, transparent 49%, #45869918 76%, transparent 92%),
+    linear-gradient(155deg, #142628f5, #0a151cef 67%, #101b23f2);
+  --terran-depth: inset 0 1px 0 #e1e9e932, inset 0 -2px 5px #04080abb, 0 3px 8px #02070bcf;
+  --terran-hazard: repeating-linear-gradient(122deg, #b28a40 0 5px, #211e17 5px 10px);
+  --rail-gap: 9px;
+  --rail-surface: url("./terran-hull.svg") 18% 24% / 252px 168px, #15232b;
+  --rail-rim: #576870;
+  --rail-radius: 5px 12px 5px 8px;
+  --rail-shadow: inset 0 0 0 2px #141c20, inset 0 0 0 3px #645c3c82, 2px 3px 9px #04080bcf;
+  --rail-accent: #ffda87;
+  --rail-rule: #7d6b48;
+  --rail-key: var(--terran-key);
+  --rail-key-rim: #50676b;
+  --rail-key-ink: #e0eee9;
+  --rail-key-edge: #a0dbb4;
+  --rail-deal-ink: #a1ebca;
+}
+
+html[data-skin="terran1"] body {
+  color: var(--text);
+  background:
+    linear-gradient(180deg, #060b0ea8, transparent 30%, #050c128c),
+    url("./terran-hull.svg") center / 288px 192px #121d24;
+}
+html[data-skin="terran1"] body:not(.forge2-landing) {
+  padding: 10px clamp(8px, 1.15vw, 20px) 10px;
+}
+html[data-skin="terran1"] :is(a, button, input, select):focus-visible {
+  outline: 2px solid #a8f7c8;
+  outline-offset: 2px;
+}
+html[data-skin="terran1"] body[data-dashboard-controls] {
+  --mobile-plate: var(--terran-steel);
+  --mobile-panel: var(--terran-glass);
+  --mobile-key: var(--terran-key);
+  --mobile-accent: var(--terran-green);
+  --mobile-accent-ink: #0b2117;
+  --mobile-border: #5a6f76;
+  --mobile-mono: var(--terran-mono);
+}
+
+/* Control deck and filter wells */
+html[data-skin="terran1"] :is(.top, .bottom) {
+  position: relative;
+  border: 1px solid #718189;
+  background:
+    linear-gradient(113deg, #80939e20, #10192021 42%, #78929c12),
+    var(--terran-steel);
+  box-shadow: var(--terran-depth), 0 0 0 2px #090e12;
+}
+html[data-skin="terran1"] .top {
+  z-index: 22;
+  margin-bottom: 12px;
+  padding-bottom: 14px;
+  border-radius: 13px 4px 10px 4px;
+}
+html[data-skin="terran1"] .top::after,
+html[data-skin="terran1"] .bottom::after,
+html[data-skin="terran1"] .forge2-index-chassis::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 22px;
+  background: url("./terran-bus.svg") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 3px #020609c9);
+  pointer-events: none;
+}
+html[data-skin="terran1"] .top header {
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px 7px;
+  margin: 2px 3px 3px;
+  border: 1px solid #63737a;
+  border-radius: 10px 3px 4px 3px;
+  background:
+    linear-gradient(90deg, #111f26eb, #17262bbd 62%, #10181dd9),
+    url("./terran-hull.svg") 0 25% / 264px 176px;
+  box-shadow: inset 0 1px 0 #b4c8cc23, 0 2px 5px #0a1117c4;
+}
+html[data-skin="terran1"] .skin-emblem {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  background: url("./terran-mark.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px #000c);
+}
+html[data-skin="terran1"] .skin-emblem svg { display: none; }
+html[data-skin="terran1"] .nav { min-width: 0; }
+html[data-skin="terran1"] .nav > button {
+  margin: 0;
+  padding: 5px 9px;
+  color: #f3f6ef;
+  background: var(--terran-key);
+  border: 1px solid #546d73;
+  border-radius: 5px 2px;
+  box-shadow: var(--terran-depth);
+  font: 700 clamp(.94rem, 1.18vw, 1.2rem)/1.22 "Exo 2", system-ui, sans-serif;
+}
+html[data-skin="terran1"] .nav > button .caret { color: var(--terran-amber); }
+html[data-skin="terran1"] .dashboard-sector { color: #d7ffd7; opacity: .87; }
+html[data-skin="terran1"] .top header .sub:not(#meta) { display: none; }
+html[data-skin="terran1"] #meta {
+  max-width: 38ch;
+  color: #bad2ce;
+  font: .65rem/1.4 var(--terran-mono);
+}
+html[data-skin="terran1"] .nav-menu {
+  background: #102127f7;
+  border-color: #627f86;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 18px #020709df;
+}
+html[data-skin="terran1"] .nav-menu a.current {
+  color: #aaf6cb;
+  background: #43846d32;
+  box-shadow: inset 2px 0 #a2dbb8;
+}
+html[data-skin="terran1"] .top .wrap {
+  display: grid;
+  gap: 6px;
+  padding: 3px 10px 4px;
+}
+html[data-skin="terran1"] .top .filters,
+html[data-skin="terran1"] .forge2-sheet-controls .filters {
+  gap: 7px;
+  margin: 0;
+  padding: 8px 9px;
+  border: 1px solid #5e7379;
+  border-radius: 5px 3px;
+  background: var(--terran-glass);
+  box-shadow: inset 0 2px 7px #000c, 0 1px 0 #afc3ca27;
+}
+html[data-skin="terran1"] .top .filters { grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); }
+html[data-skin="terran1"] :is(label.f, #densLbl, #skinLbl) {
+  color: #b8cecd;
+  font: 650 .63rem/1.3 var(--terran-mono);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+html[data-skin="terran1"] :is(input, select) {
+  color: #ddf3e9;
+  border-color: #526b70;
+  border-radius: 3px 1px;
+  padding: 6px 7px;
+  font-family: var(--terran-mono);
+  font-size: .76rem;
+  background: linear-gradient(180deg, #102024, #142529);
+  box-shadow: inset 0 2px 4px #02080bae, 0 1px 0 #9eb7bb29;
+}
+html[data-skin="terran1"] input::placeholder { color: #a2b9ba; opacity: 1; }
+html[data-skin="terran1"] :is(input, select):focus {
+  border-color: #88d8ae;
+  background: #172f30;
+  box-shadow: inset 0 1px 4px #081514, 0 0 8px #73efa735;
+}
+html[data-skin="terran1"] .kpis {
+  gap: 5px;
+  padding: 4px;
+  border: 1px solid #57696e;
+  border-radius: 4px;
+  background: #0b151bf0;
+  box-shadow: inset 0 2px 5px #000b, 0 1px 0 #b2c0c938;
+}
+html[data-skin="terran1"] .kpi {
+  position: relative;
+  overflow: hidden;
+  padding: 7px 8px 6px;
+  border-color: #4a686b;
+  border-radius: 3px;
+  background:
+    linear-gradient(121deg, #85b4bd21 0 32%, transparent 33%),
+    linear-gradient(175deg, #243c3b, #102124 68%);
+  box-shadow: inset 0 1px 0 #bedccd30, inset 0 -3px 5px #03080a80;
+}
+html[data-skin="terran1"] .kpi::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 10px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #7fce9b 0 2px, transparent 2px 4px);
+  opacity: .65;
+  pointer-events: none;
+}
+html[data-skin="terran1"] .kpi:first-child {
+  border-color: #9a8651;
+  background: linear-gradient(155deg, #58492e, #2d281c 42%, #181d1c);
+}
+html[data-skin="terran1"] .kpi:first-child::after { background: var(--terran-amber); box-shadow: 0 0 6px #f6b449b0; }
+html[data-skin="terran1"] .kpi .lbl {
+  color: #b7cdca;
+  font: 650 .59rem/1.18 var(--terran-mono);
+  letter-spacing: .025em;
+  margin-bottom: 3px;
+}
+html[data-skin="terran1"] .kpi .val {
+  color: #e2fff0;
+  font: 700 clamp(.93rem, 1.32vw, 1.34rem)/1.2 var(--terran-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+  text-shadow: 0 0 10px #9defc23b;
+}
+html[data-skin="terran1"] .kpi:first-child .val { color: #ffe0a1; }
+
+/* Instrument panels and navigation rail */
+html[data-skin="terran1"] .scroll {
+  border: 1px solid #4d616a;
+  border-radius: 4px 8px 4px 7px;
+  background:
+    linear-gradient(140deg, #04202530, #060f16a6 73%),
+    url("./terran-hull.svg") 38% 0 / 288px 192px #18252e;
+  box-shadow: inset 0 0 0 2px #0b1116, inset 0 5px 10px #01060977;
+  scrollbar-color: #657c7f #172328;
+}
+html[data-skin="terran1"] .scroll > .wrap { padding: 9px 10px 28px; }
+html[data-skin="terran1"] body .charts { gap: 11px; margin-bottom: 11px; }
+html[data-skin="terran1"] body[data-density="compact"] .charts { gap: 8px; }
+html[data-skin="terran1"] body[data-density="expanded"] .charts { gap: 16px; }
+html[data-skin="terran1"] .chart-box canvas { max-width: 100%; }
+html[data-skin="terran1"] .panel {
+  min-width: 0;
+  border: 4px solid transparent;
+  border-radius: 6px 3px 9px 3px;
+  background: var(--terran-glass) padding-box, var(--terran-frame) border-box;
+  box-shadow: 0 0 0 1px #070e13, 0 4px 9px #000a,
+    inset 0 0 0 1px #091214, inset 0 0 0 2px #6e90952f;
+}
+html[data-skin="terran1"] .panel:not(.panel-max) {
+  position: relative;
+  padding: 0 8px 8px;
+}
+html[data-skin="terran1"] .panel:not(.panel-max)::before,
+html[data-skin="terran1"] .panel:not(.panel-max)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 50px;
+  height: 38px;
+  background: url("./terran-bracket.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+html[data-skin="terran1"] .panel:not(.panel-max)::before { top: -4px; left: -4px; }
+html[data-skin="terran1"] .panel:not(.panel-max)::after {
+  bottom: -4px;
+  right: -4px;
+  transform: rotate(180deg);
+  opacity: .8;
+}
+html[data-skin="terran1"] .panel h2 {
+  position: relative;
+  min-height: 36px;
+  margin: 0 -8px 8px;
+  padding: 6px 8px 6px 32px;
+  border-bottom: 1px solid #57716f;
+  background: linear-gradient(170deg, #38474e, #17282b 63%, #132226);
+  box-shadow: inset 0 -3px 5px #03090b65, 0 2px 5px #040809b0;
+  color: #dcf8e4;
+  font: 700 .88rem/1.2 "Exo 2", system-ui, sans-serif;
+  letter-spacing: .022em;
+}
+html[data-skin="terran1"] .panel.panel-max h2 { margin-inline: 0; padding-left: 8px; }
+html[data-skin="terran1"] .panel h2 .hint {
+  color: #b0c8c9;
+  font: 500 .62rem/1.28 var(--terran-mono);
+  letter-spacing: 0;
+}
+html[data-skin="terran1"] .panel h2::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: -1px;
+  width: 57px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #a0ffd4, transparent);
+  box-shadow: 0 1px 7px #6ae7b980;
+  opacity: .6;
+}
+html[data-skin="terran1"] .panel:not(.panel-max) .chart-box:not(.tall) { height: clamp(245px, 30vh, 335px); }
+html[data-skin="terran1"] body[data-density="compact"] .panel:not(.panel-max) .chart-box:not(.tall) { height: 235px; }
+html[data-skin="terran1"] body[data-density="expanded"] .panel:not(.panel-max) .chart-box:not(.tall) { height: 454px; }
+html[data-skin="terran1"] .chart-box:not(.tall) {
+  background: linear-gradient(125deg, #6aab9a0d, transparent 54%);
+}
+html[data-skin="terran1"] .map-box {
+  border-color: #607f84;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px #071014, inset 0 5px 13px #020609a0;
+}
+html[data-skin="terran1"] :is(.map-tip, .map-legend) { backdrop-filter: blur(9px); }
+html[data-skin="terran1"] .dashboard-rail::before {
+  content: "";
+  flex: 0 0 19px;
+  background: url("./terran-bus.svg") center / 530px 21px;
+}
+html[data-skin="terran1"] .dashboard-rail {
+  padding-inline: 10px;
+}
+html[data-skin="terran1"] .dashboard-rail-jump {
+  box-shadow: inset 0 1px 0 #dafff017, 0 2px 4px #05080aa0;
+}
+
+html[data-skin="terran1"] :is(.dashboard-desktop-controls :is(a,button), .pmax, .map-ctl button, .sharebtn, .skin button, :where(#uxInsp) .ih button) {
+  color: #d9f3e9;
+  border-color: #55737a;
+  border-radius: 4px 2px;
+  background: var(--terran-key);
+  box-shadow: var(--terran-depth);
+}
+html[data-skin="terran1"] :is(.dashboard-desktop-controls :is(a,button), .pmax, .map-ctl button, .sharebtn, .skin button, :where(#uxInsp) .ih button):is(:hover, :focus-visible) {
+  color: #f1fff6;
+  border-color: #a4ddb7;
+  box-shadow: inset 0 0 8px #8fe8ae15, 0 0 8px #47856c83;
+}
+html[data-skin="terran1"] :is(.dashboard-desktop-controls, .bottom-bar .seg, .heatbtn) { font-family: var(--terran-mono); }
+/* Fixed deal tray and glass overlays */
+html[data-skin="terran1"] .bottom {
+  margin-top: 10px;
+  padding: 0 0 14px;
+  border-radius: 5px 11px 4px 8px;
+}
+html[data-skin="terran1"] .bottom::before {
+  content: "";
+  position: absolute;
+  inset: -2px 15px auto;
+  height: 2px;
+  background: linear-gradient(90deg, #3b2119, #d07c3b 21%, #edc870 42%, #a4a062 61%, #344448);
+  box-shadow: 0 -1px 8px #ffa0443b;
+  pointer-events: none;
+}
+html[data-skin="terran1"] .bottom > .wrap { padding: 6px 10px 5px; }
+html[data-skin="terran1"] .bottom-bar {
+  margin-bottom: 5px;
+  padding: 5px 7px;
+  border: 1px solid #829090;
+  border-radius: 4px 2px;
+  background:
+    linear-gradient(90deg, #4b412bcc, #19272df5 22%, #121e24f2),
+    url("./terran-hull.svg") 64% 22% / 288px 192px;
+  box-shadow: inset 0 1px 0 #f5da9457, inset 0 -2px 5px #050b0d, 0 2px 5px #05090b;
+}
+html[data-skin="terran1"] .bottom-bar h2 {
+  color: #ffdfa0;
+  font: 700 .76rem/1.25 var(--terran-mono);
+  text-transform: uppercase;
+  letter-spacing: .055em;
+}
+html[data-skin="terran1"] .bottom-bar .qleg { color: #c3d5d6; }
+html[data-skin="terran1"] .bottom-bar :is(.seg, .heatbtn) {
+  background-color: #101d21;
+  box-shadow: inset 0 2px 4px #03080bcf, 0 1px 0 #d0e1dc2e;
+}
+html[data-skin="terran1"] .bottom-bar .seg button.on {
+  background: linear-gradient(175deg, #bfedb3, #7cbe8c);
+  color: #12241d;
+}
+html[data-skin="terran1"] .bottom-bar .heatbtn.on {
+  background: linear-gradient(175deg, #50412a, #2c241c);
+  border-color: #bc9b55;
+  color: #ffe6b2;
+}
+html[data-skin="terran1"] .table-wrap {
+  background: #09161b;
+  border-color: #7a8d8e;
+  border-radius: 3px;
+  box-shadow: inset 0 2px 7px #000b;
+}
+html[data-skin="terran1"] #dealTable th {
+  color: #c9eadb;
+  background: linear-gradient(177deg, #344b50, #1a2c30 91%);
+}
+html[data-skin="terran1"] #dealTable td.num { font-family: var(--terran-mono); }
+html[data-skin="terran1"] :is(a.deal-link, #uxInsp a) { color: #9addde; }
+
+html[data-skin="terran1"] :is(#uxInsp, .forge2-mobile-sheet, .sharepop) {
+  background: var(--terran-glass);
+  border-color: #78908f;
+  box-shadow: -12px 6px 33px #010608d9, inset 0 1px 0 #9de5bc36;
+}
+html[data-skin="terran1"] :is(#uxInsp.open, .forge2-mobile-sheet[open], .sharepop:not([hidden])) {
+  backdrop-filter: blur(15px) saturate(1.2);
+}
+html[data-skin="terran1"] :is(#uxInsp .ih, .forge2-sheet-heading) {
+  background:
+    linear-gradient(120deg, #1d3137aa, #152125e8 68%),
+    url("./terran-hull.svg") 15% 22% / 264px 176px;
+  border-bottom: 1px solid #6c8788;
+  box-shadow: inset 0 1px 0 #d5e7df33, 0 2px 6px #0207078f;
+}
+html[data-skin="terran1"] #uxInsp { border-left: 4px solid #6b7f83; }
+html[data-skin="terran1"] #uxInsp .ih { position: relative; }
+html[data-skin="terran1"] #uxInsp .ih::after {
+  content: "";
+  position: absolute;
+  inset: auto 9px -4px;
+  height: 6px;
+  background: url("./terran-bus.svg") center / 100% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px #03080bdd);
+}
+html[data-skin="terran1"] :is(#uxInsp h4, .forge2-sheet-heading h2) { color: #cff1dc; }
+html[data-skin="terran1"] #uxInsp h4 {
+  padding-bottom: 4px;
+  border-bottom: 1px solid #688779;
+  font-family: var(--terran-mono);
+  letter-spacing: .06em;
+}
+html[data-skin="terran1"] #uxInsp .mini { border-color: #6f9694; }
+
+@media (min-width: 1230px) and (hover: hover) {
+  html[data-skin="terran1"] .top .wrap {
+    grid-template-columns: minmax(0, 1fr) 132px;
+    gap: 5px 9px;
+  }
+  html[data-skin="terran1"] .top .wrap > :is(.filters, .kpis, .err-banner) { grid-column: 1; }
+  html[data-skin="terran1"] .dashboard-index-link { display: none; }
+  html[data-skin="terran1"] .forge2-dock {
+    grid-area: 1 / 2 / span 3 / 3;
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    place-items: center;
+    min-height: 113px;
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: 4px 10px 4px 4px;
+    color: #c6edd0;
+    background: radial-gradient(ellipse 75% 72% at 50% 34%, #2b5144, #111c24 67%, #030a10) padding-box,
+      var(--terran-frame) border-box;
+    box-shadow: inset 0 0 0 1px #080e13, inset 0 2px 5px #000a, 0 2px 5px #04080bd1;
+    text-decoration: none;
+  }
+  html[data-skin="terran1"] .forge2-dock img {
+    content: url("./terran-array.svg");
+    width: 100px;
+    height: 87px;
+    filter: drop-shadow(0 4px 5px #000c);
+  }
+  html[data-skin="terran1"] .forge2-dock .forge-dock-label {
+    display: block;
+    width: 100%;
+    padding: 4px 5px;
+    font: 700 .62rem/1.15 var(--terran-mono);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    border-top: 1px solid #53736c;
+    background: var(--terran-key);
+  }
+  html[data-skin="terran1"] .forge2-dock:is(:hover, :focus-visible) .forge-dock-label {
+    color: #edfff0;
+    background: linear-gradient(180deg, #38564b, #233b34);
+  }
+}
+
+/* Sector index */
+html[data-skin="terran1"] .forge2-landing {
+  box-sizing: border-box;
+  padding: clamp(15px, 5vw, 64px);
+  background:
+    radial-gradient(ellipse at 62% 23%, #52717830, #050b10bd 77%),
+    url("./terran-hull.svg") center / 345px 230px #101a22;
+}
+html[data-skin="terran1"] .forge2-landing * { box-sizing: border-box; }
+html[data-skin="terran1"] .forge2-landing .card { display: none; }
+html[data-skin="terran1"] .forge2-home { display: block; width: min(1100px, 100%); }
+html[data-skin="terran1"] .forge2-index-chassis {
+  padding: 9px 11px 21px;
+  border: 1px solid #7e9098;
+  border-radius: 13px 4px 12px 4px;
+  background: var(--terran-frame);
+  box-shadow: inset 0 1px 0 #e3edf459, inset 0 -4px 8px #000a, 0 16px 40px #020608dc,
+    0 0 0 3px #070d13;
+}
+html[data-skin="terran1"] .forge2-index-chassis::after { height: 28px; }
+html[data-skin="terran1"] .forge2-index-brow {
+  padding: 3px 4px 11px;
+  color: #e8eedc;
+  text-shadow: 0 1px 2px #000c;
+}
+html[data-skin="terran1"] .forge2-index-brow a {
+  color: #e6f6e8;
+  border-color: #5b7b7a;
+  background: var(--terran-key);
+  box-shadow: var(--terran-depth);
+}
+html[data-skin="terran1"] .forge2-index-brow a:hover { border-color: var(--terran-green); }
+html[data-skin="terran1"] .forge2-index-deck {
+  border-radius: 6px 3px 9px 3px;
+  border: 1px solid #758689;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr);
+  box-shadow: 0 2px 4px #03090bb9;
+}
+html[data-skin="terran1"] .forge2-index-screen {
+  background: var(--terran-glass), url("./terran-hull.svg") 0 0 / 260px 173px;
+  box-shadow: inset 0 0 0 3px #162c31, inset 0 0 34px #000c;
+  padding: clamp(19px, 4.2vw, 52px);
+}
+html[data-skin="terran1"] .forge2-index-copy {
+  border-left-color: #a4d6ae;
+  box-shadow: -4px 0 8px -7px #8affe0b8;
+}
+html[data-skin="terran1"] .forge2-index-label { color: var(--terran-amber); }
+html[data-skin="terran1"] .forge2-index-copy h1 { color: #edf8eb; }
+html[data-skin="terran1"] .forge2-index-copy p { color: #b8cfce; }
+html[data-skin="terran1"] .forge2-index-sectors a {
+  border-color: #557775;
+  border-left: 2px solid #8ebf9c;
+  border-radius: 4px 2px;
+  color: #eaf7eb;
+  background: var(--terran-key);
+  box-shadow: var(--terran-depth);
+}
+html[data-skin="terran1"] .forge2-index-sectors a:is(:hover, :focus-visible) {
+  background: linear-gradient(175deg, #406052, #18312e);
+  border-color: #a2e9b3;
+}
+html[data-skin="terran1"] .forge2-index-sectors svg { color: var(--terran-green); }
+html[data-skin="terran1"] .forge2-sector-arrow { border-color: var(--terran-amber); }
+html[data-skin="terran1"] .forge2-index-mechanics {
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template: 1fr / 1fr;
+  padding: 12px;
+  border-left: 3px solid #63777e;
+  background:
+    radial-gradient(ellipse at center, #36655c78, #071015c9 75%),
+    url("./terran-hull.svg") center / 245px 164px #11212a;
+  box-shadow: inset 0 0 19px #000e;
+}
+html[data-skin="terran1"] .forge2-index-mechanics img {
+  content: url("./terran-array.svg");
+  width: min(100%, 360px);
+  height: auto;
+  aspect-ratio: 12 / 11;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 11px #020608e0) drop-shadow(0 0 10px #6eefb32c);
+}
+html[data-skin="terran1"] .forge2-index-mechanics :is(.forge2-index-channel, .forge2-index-vents) { display: none; }
+html[data-skin="terran1"] .forge2-home footer { color: #b3c4c7; }
+
+/* Pocket console */
+@media (max-width: 680px) {
+  html[data-skin="terran1"] body[data-forge2-mobile] {
+    padding: 6px max(6px, env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom))
+      max(6px, env(safe-area-inset-left));
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .top { margin-bottom: 9px; padding-bottom: 12px; }
+  html[data-skin="terran1"] [data-forge2-mobile] .top header {
+    gap: 5px;
+    margin: 2px 2px 0;
+    padding: 5px 5px 2px;
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .skin-emblem { width: 30px; height: 30px; }
+  html[data-skin="terran1"] [data-forge2-mobile] .nav { position: static; }
+  html[data-skin="terran1"] [data-forge2-mobile] #nav > button {
+    min-height: 34px;
+    padding: 3px 5px;
+    font-size: .82rem;
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .nav-menu {
+    inset: calc(100% - 2px) 4px auto auto;
+    width: min(278px, calc(100vw - 24px));
+    min-width: 0;
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] #meta {
+    order: 2;
+    flex-basis: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 3px 2px;
+    border-top: 1px solid #526d70;
+    font-size: .59rem;
+    overflow-wrap: anywhere;
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .dashboard-desktop-controls {
+    display: flex;
+    margin-left: auto;
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .dashboard-desktop-controls button { display: none; }
+  html[data-skin="terran1"] [data-forge2-mobile] .dashboard-index-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 34px;
+    padding: 4px 6px;
+    text-decoration: none;
+    border: 1px solid #617979;
+    font: 700 .66rem var(--terran-mono);
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .dashboard-index-link svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: var(--terran-green);
+    stroke-width: 1.8;
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .top .wrap { margin-inline: 3px; padding: 4px 2px; }
+  html[data-skin="terran1"] [data-forge2-mobile] .top::after,
+  html[data-skin="terran1"] [data-forge2-mobile] .bottom::after {
+    inset-block-end: -3px;
+    height: 17px;
+    background-size: max(500px, 100%) 17px;
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .kpis { gap: 4px; }
+  html[data-skin="terran1"] [data-forge2-mobile] .kpi .val { font-size: .94rem; }
+  html[data-skin="terran1"] [data-forge2-mobile] .scroll .wrap { padding: 6px; }
+  html[data-skin="terran1"] [data-forge2-mobile] .panel h2 {
+    min-height: 44px;
+    padding-left: 29px;
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .panel:not(.panel-max) .chart-box:not(.tall) { height: 294px; }
+  html[data-skin="terran1"] [data-forge2-mobile][data-density="compact"] .panel:not(.panel-max) .chart-box:not(.tall) { height: 234px; }
+  html[data-skin="terran1"] [data-forge2-mobile][data-density="expanded"] .panel:not(.panel-max) .chart-box:not(.tall) { height: 375px; }
+  html[data-skin="terran1"] [data-forge2-mobile] .forge2-mobile-toolbar {
+    min-height: 62px;
+    padding-top: 10px;
+    border-top: 1px solid #96a09b;
+    background: var(--terran-steel);
+    box-shadow: 0 -5px 18px #000b;
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .forge2-mobile-toolbar::before {
+    content: "";
+    position: absolute;
+    inset: -7px 0 auto;
+    height: 16px;
+    pointer-events: none;
+    background: url("./terran-bus.svg") center / max(528px, 100%) 16px no-repeat;
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .forge2-mobile-toolbar button {
+    box-shadow: var(--terran-depth);
+    font-family: var(--terran-mono);
+  }
+  html[data-skin="terran1"] [data-forge2-mobile] .forge2-mobile-toolbar button:active {
+    background: linear-gradient(175deg, #3d6954, #1a3e36);
+  }
+  html[data-skin="terran1"] .forge2-sheet-controls .filters :is(input, select),
+  html[data-skin="terran1"] .forge2-sheet-controls .skin :is(input, select) { font-size: 16px; }
+  html[data-skin="terran1"] .forge2-index-deck { grid-template-columns: minmax(0, 1fr); }
+  html[data-skin="terran1"] .forge2-index-mechanics {
+    border-left: 0;
+    border-top: 2px solid #758b83;
+    padding-block: 6px;
+  }
+  html[data-skin="terran1"] .forge2-index-mechanics img { width: min(43vw, 174px); }
+}
+
+html[data-skin="terran1"] .top::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 7.25% 5px auto;
+  width: min(6%, 62px);
+  height: 3px;
+  border: 1px solid #332e1d;
+  border-radius: 1px;
+  background: var(--terran-hazard);
+  filter: drop-shadow(0 0 2px #f4bf553b);
+  pointer-events: none;
+}
+html[data-skin="terran1"] :is(.forge2-dock, .forge2-index-mechanics)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 49.3%;
+  width: min(40%, 154px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: conic-gradient(from 50deg, #8fffd56e, #53eea936 27deg, transparent 64deg);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: .45;
+}
+html[data-skin="terran1"] .forge2-dock::after { top: calc((100% - 21px) / 2); width: 35px; }
+@media (max-width: 680px) {
+  html[data-skin="terran1"] .forge2-index-mechanics::after { width: min(18vw, 74px); }
+}
+@media (min-width: 1230px) and (hover: hover) {
+  html[data-skin="terran1"] .top header {
+    --terran-spine-width: clamp(188px, calc(46vw - 404px), 410px);
+  }
+  html[data-skin="terran1"] .top header::before {
+    content: "";
+    position: absolute;
+    right: 21%;
+    width: var(--terran-spine-width);
+    height: 35px;
+    background: url("./terran-spine.svg") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 3px 3px #01050ac9);
+    pointer-events: none;
+  }
+  html[data-skin="terran1"] .top header::after {
+    content: "";
+    position: absolute;
+    right: calc(21% + var(--terran-spine-width) / 2);
+    translate: 50% 0;
+    width: calc(var(--terran-spine-width) * .112);
+    height: 2px;
+    border-radius: 2px;
+    background: #9bedb08f;
+    box-shadow: 0 0 9px 3px #81e7a86b;
+    pointer-events: none;
+    opacity: .48;
+  }
+  html[data-skin="terran1"] .dashboard-rail::after {
+    content: "";
+    flex: 0 0 21px;
+    margin-top: auto;
+    background: url("./terran-spine.svg") center / 100% 100% no-repeat;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px #04090c);
+  }
+}
+
+@keyframes terran-illumination {
+  0%, 100% { opacity: .48; }
+  45% { opacity: .93; }
+}
+@keyframes terran-sweep { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="terran1"] :is(.panel h2, .kpi:first-child, .top header)::after {
+    animation: terran-illumination 6.8s ease-in-out -2s infinite;
+  }
+  html[data-skin="terran1"] .panel:nth-child(even) h2::after { animation-delay: -4.8s; }
+  html[data-skin="terran1"] :is(.forge2-dock, .forge2-index-mechanics)::after {
+    animation: terran-sweep 13s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  html[data-skin="terran1"] :is(.dashboard-rail-jump, .pmax, .forge2-index-sectors a, .forge-dock-label) {
+    transition: color .18s ease, border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  }
+  html[data-skin="terran1"] .forge2-dock:is(:hover, :focus-visible)::after { animation-duration: 4.4s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="terran1"] :is(.nav-menu, #uxInsp) { transition: none; }
+}

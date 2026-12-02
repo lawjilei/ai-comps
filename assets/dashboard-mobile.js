@@ -21,7 +21,7 @@
   const index = desktop.querySelector("a");
   function updateIndex() {
     const skin = document.documentElement.dataset.skin;
-    index.href = ["ember2", "ember3", "term1"].includes(skin) ? "../#v-" + skin + "-standard" : "../";
+    index.href = ["ember2", "ember3", "term1", "terran1"].includes(skin) ? "../#v-" + skin + "-standard" : "../";
   }
 
   const toolbar = document.createElement("nav");
