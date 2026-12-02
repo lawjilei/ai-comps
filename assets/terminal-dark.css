@@ -143,14 +143,20 @@ html[data-skin="term1"] label.f {
   letter-spacing: .035em;
 }
 html[data-skin="term1"] :is(input,select) {
+  color-scheme: light;
+  background: #ffab47;
+  color: var(--btn-ink);
   padding: 5px 7px;
   border-radius: 2px;
-  border-color: #3e5060;
+  border-color: #ec902c;
   font-family: var(--term-mono);
   font-size: .76rem;
 }
-html[data-skin="term1"] :is(input,select):focus { border-color: #84b7d7; }
-html[data-skin="term1"] #q { border-color: #59819b; }
+html[data-skin="term1"] input::placeholder { color: #5b350f; opacity: 1; }
+html[data-skin="term1"] :is(input,select):focus {
+  background: #ffc375;
+  border-color: #ffdfab;
+}
 
 html[data-skin="term1"] body .kpis { gap: 5px; }
 html[data-skin="term1"] .kpi {
@@ -341,20 +347,20 @@ html[data-skin="term1"] #uxInsp dd { font-family: var(--term-mono); }
   }
   html[data-skin="term1"] .top .filters { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
   html[data-skin="term1"] .top label:has(#q) { position: relative; }
-  html[data-skin="term1"] .top label:has(#q)::after {
+  html[data-skin="term1"] .top label:has(#q:placeholder-shown)::after {
     content: "/";
     position: absolute;
     right: 4px;
     bottom: 3px;
     min-width: 13px;
     padding: 1px 2px;
-    color: #99bdd1;
-    border: 1px solid #3e6176;
+    color: #5b350f;
+    border: 1px solid #723b1380;
     border-radius: 2px;
     text-align: center;
     pointer-events: none;
   }
-  html[data-skin="term1"] #q { padding-right: 23px; }
+  html[data-skin="term1"] #q:placeholder-shown { padding-right: 23px; }
 }
 
 @media (min-width: 1230px) and (hover: hover) {
