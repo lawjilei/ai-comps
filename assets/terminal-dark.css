@@ -37,6 +37,8 @@ html[data-skin="term1"] {
   --term-mono: var(--chart-font);
   --term-glass: linear-gradient(152deg, #1d2a36ec, #0c151ee8 70%);
   --term-header: linear-gradient(178deg, #29333d 0%, #19222b 58%, #131b23);
+  --term-red-bar: linear-gradient(180deg, #ff6b752b, transparent 46%, #38000c38 100%),
+    linear-gradient(100deg, #c51225, #b30d1e 41%, #8b0818 100%);
 }
 
 html[data-skin="term1"] body {
@@ -92,15 +94,25 @@ html[data-skin="term1"] .terminal-brand small {
   letter-spacing: .03em;
 }
 html[data-skin="term1"] .top header .sub:not(#meta) { display: none; }
+html[data-skin="term1"] :is(header #meta, .bottom-bar, .forge2-index-brow) {
+  background: var(--term-red-bar);
+  border: 1px solid #c31b30;
+  border-top-color: #ff6a72;
+  border-bottom-color: #6d0514;
+  box-shadow:
+    inset 0 1px 0 #ffb2b447,
+    inset 0 -2px 3px #38000e70,
+    0 0 10px #f3153652,
+    0 3px 7px #40000f6b;
+  color: #fff5f4;
+}
 html[data-skin="term1"] header #meta {
   order: 5;
   flex-basis: calc(100% + 28px);
   margin: 0 -14px;
   padding: 5px 14px;
   min-width: 0;
-  background: linear-gradient(90deg, #593032, #322830 50%, #25303a 100%);
-  border-block: 1px solid #86504b6b;
-  color: #f4d9c5;
+  border-inline: 0;
   font: .67rem/1.25 var(--term-mono);
 }
 html[data-skin="term1"] .nav > button {
@@ -252,18 +264,21 @@ html[data-skin="term1"] .bottom > .wrap { padding: 6px 12px 8px; }
 html[data-skin="term1"] .bottom-bar {
   padding: 4px 7px;
   margin-bottom: 5px;
-  background: linear-gradient(90deg, #593438, #2f2a32 58%, #26303a);
-  border: 1px solid #73535680;
   border-radius: 3px;
 }
 html[data-skin="term1"] .bottom-bar h2 {
-  color: #ffd2a5;
+  color: inherit;
   font: 700 .77rem/1.2 var(--term-mono);
   letter-spacing: .03em;
   text-transform: uppercase;
 }
-html[data-skin="term1"] #tableCount { --muted: #eedaca; }
-html[data-skin="term1"] .bottom-bar .qleg { color: #c7d5df; }
+html[data-skin="term1"] #tableCount { --muted: #ffe5e7; }
+html[data-skin="term1"] .bottom-bar .qleg { color: #fff0f1; }
+html[data-skin="term1"] .bottom-bar :is(.seg, .heatbtn) { background: #160d16; }
+html[data-skin="term1"] .bottom-bar .heatbtn.on {
+  background: linear-gradient(180deg, #463324, #2d211a);
+  color: #ffe2bd;
+}
 html[data-skin="term1"] .table-wrap { border-radius: 3px; }
 html[data-skin="term1"] #dealTable { font-size: .71rem; }
 html[data-skin="term1"] #dealTable th {
@@ -427,11 +442,14 @@ html[data-skin="term1"] .forge2-index-chassis::after {
 }
 html[data-skin="term1"] .forge2-index-brow {
   padding: 5px 13px;
-  color: #ffd7bb;
-  border-bottom: 1px solid #795656;
-  background: linear-gradient(90deg, #593032, #263442);
+  border-radius: 4px 4px 0 0;
 }
-html[data-skin="term1"] .forge2-index-brow a { border-color: #9a8273; color: #f6dfcf; }
+html[data-skin="term1"] .forge2-index-brow a {
+  background: #360914;
+  border-color: #f87883;
+  color: #fff1ef;
+}
+html[data-skin="term1"] .forge2-index-brow a:hover { background: #590d20; }
 html[data-skin="term1"] .forge2-index-deck { display: block; border: 0; border-radius: 0; box-shadow: none; }
 html[data-skin="term1"] .forge2-index-screen {
   padding: clamp(18px, 5vw, 46px);
