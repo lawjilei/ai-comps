@@ -673,6 +673,8 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <link rel="stylesheet" href="../assets/sc-terran.css">
 <link rel="stylesheet" href="../assets/hookem-horns.css">
 <script src="../assets/dashboard-mobile.js" defer></script>
+<link rel="stylesheet" href="../assets/terminal-deal-rail.css">
+<script src="../assets/terminal-deal-rail.js" defer></script>
 <script src="../assets/dashboard-navigation.js" defer></script>
 </head>
 <body>
@@ -1793,6 +1795,14 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
       .forEach(el => el.addEventListener(ev, render));
   });
 
+  window.DEAL_RAIL = {
+    category: typeMeta,
+    groups: {
+      "Customer type": d => typeMeta(d).label, "Platform": platformGroup, "Tier": d => d.tier,
+      "State": d => d.state, "Power": d => d.power, "Announce year": d => (d.announced || "").slice(0, 4)
+    }
+  };
+
   render();
 })();
 </script>
@@ -1977,6 +1987,7 @@ const uxJoin = a => a.filter(x => x != null && x !== "").join(" + ") || null;
     sel = k; eachChart(c => c.draw()); markTable(true); markMap();
     const d = dealByName(k); if (d) openInspector(d);
   }
+  P.selectDeal = select;
   function clearSel() { sel = null; eachChart(c => c.draw()); markTable(false); markMap(); }
   const table = document.getElementById("dealTable");
   if (table) table.addEventListener("click", e => {
