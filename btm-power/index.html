@@ -604,6 +604,15 @@ body[data-density="expanded"] .charts { gap: 16px; margin-bottom: 16px; }
 body[data-density="expanded"] th, body[data-density="expanded"] td { padding: 9px 10px; }
 body[data-density="expanded"] table { font-size: .8rem; }
 body[data-density="expanded"] .kpi .val { font-size: 1.45rem; }
+/* Middle panels follow density as well: titles, notes, legends, the tall bar charts and the map */
+html body[data-density="compact"] .panel h2 { font-size: .8rem; margin-bottom: 5px; }
+html body[data-density="compact"] .panel h2 .hint { font-size: .7rem; }
+html body[data-density="compact"] .panel .note, html body[data-density="compact"] .map-legend { font-size: .64rem; }
+html body[data-density="compact"] .panel:not(.panel-max) .map-box { max-height: 460px; }
+html body[data-density="expanded"] .panel h2 { font-size: 1.1rem; margin-bottom: 12px; }
+html body[data-density="expanded"] .panel h2 .hint { font-size: .9rem; }
+html body[data-density="expanded"] .panel .note, html body[data-density="expanded"] .map-legend { font-size: .84rem; }
+html body[data-density="expanded"] .panel:not(.panel-max) .map-box { max-height: 860px; }
 /* expand a chart panel to the whole window */
 .panel h2 { display: flex; align-items: baseline; gap: 8px; }
 .panel h2 .hint { flex: 1 1 auto; }
@@ -1018,7 +1027,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   if (chartsEnabled) {
     Chart.defaults.color = MUTED; Chart.defaults.borderColor = GRID;
     Chart.defaults.font.family = skinVar("--chart-font", 'Inter, "Segoe UI", system-ui, -apple-system, sans-serif');
-    Chart.defaults.font.size = 11;
+    Chart.defaults.font.size = window.__chartFont || 11;
   } else {
     const b = $("chartError"); b.textContent = "Charts could not load (Chart.js unavailable). The deals table below still works."; b.classList.add("show");
   }
@@ -1128,7 +1137,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   function renderBars(rows) {
     const use = barItems(rows.filter(d => num(d.mw) != null && !isPort(d)), d => num(d.mw));
     const firmish = d => d.firm === "Binding" || d.firm === "Conditional";
-    const box = $("barBox"); if (box) box.style.height = Math.max(320, use.length * 19 + 70) + "px";
+    const box = $("barBox"); if (box) box.style.height = Math.max(320, Math.round(use.length * 19 * (window.__rowK || 1)) + 70) + "px";
     if (chartsEnabled) replaceChart("barChart", {
       type: "bar",
       data: { labels: use.map(d => barLbl(d, 58)), datasets: [{
@@ -1164,7 +1173,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   function renderCompare() {
     const withV = filtered("__all").filter(d => allIn(d));
     const use = barItems(withV, d => allIn(d).total).map(d => d._hdr ? { d: d, v: { cap: null, fuel: null, total: null } } : { d: d, v: allIn(d) });
-    const box = $("cmpBox"); if (box) box.style.height = Math.max(260, use.length * 30 + 90) + "px";
+    const box = $("cmpBox"); if (box) box.style.height = Math.max(260, Math.round(use.length * 30 * (window.__rowK || 1)) + 90) + "px";
     const colOf = x => x.d._hdr ? "#000000" : (x.d.cat === "Grid" ? skinColor("#B9A2F0") : skinColor("#5B8CFF"));
     if (chartsEnabled) replaceChart("cmpChart", {
       type: "bar",
@@ -1400,6 +1409,18 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     document.body.setAttribute("data-density", d);
     dens.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.getAttribute("data-d") === d));
     if (save) put("aiComps:density", d);
+    // Chart text follows density too
+    const fs = d === "compact" ? 10 : d === "expanded" ? 13 : 11, was = window.__chartFont || 11; window.__chartFont = fs;
+    if (typeof Chart !== "undefined") {
+      Chart.defaults.font.size = fs;
+      if (was !== fs) Object.keys(Chart.instances).forEach(k => {
+        const c = Chart.instances[k], lg = c.options && c.options.plugins && c.options.plugins.legend && c.options.plugins.legend.labels;
+        if (lg && lg.font && typeof lg.font.size === "number") lg.font.size = fs;
+        c.update("none");
+      });
+    }
+    window.__rowK = d === "compact" ? 0.8 : d === "expanded" ? 1.3 : 1;
+    if (was !== fs) window.dispatchEvent(new Event("skinchange"));
     window.dispatchEvent(new Event("resize"));
   }
   dens.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setDensity(b.getAttribute("data-d"), true)));
