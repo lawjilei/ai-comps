@@ -1,0 +1,318 @@
+/* Pocket console. The original controls move into a sheet so their state and handlers stay with them. */
+.forge2-mobile-toolbar { display: none; }
+
+html[data-skin] body[data-forge2-mobile] {
+  --forge2-toolbar-height: 57px;
+  --mobile-plate: var(--panel2);
+  --mobile-plate-ink: var(--text);
+  --mobile-panel: var(--panel);
+  --mobile-key: var(--input);
+  --mobile-key-ink: var(--text);
+  --mobile-accent: var(--btn, var(--accent));
+  --mobile-accent-ink: var(--btn-ink, #10141b);
+  --mobile-border: var(--border);
+  --mobile-radius: min(7px, var(--radius, 7px));
+  --mobile-title: var(--accent);
+  --mobile-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right))
+    calc(var(--forge2-toolbar-height) + env(safe-area-inset-bottom) + 14px) max(6px, env(safe-area-inset-left));
+}
+html:is([data-skin="ember2"], [data-skin="ember3"]) body[data-forge2-mobile] {
+  --mobile-plate: var(--forge-plate);
+  --mobile-plate-ink: #2f2620;
+  --mobile-panel: var(--forge-glass);
+  --mobile-key: var(--forge-recess);
+  --mobile-key-ink: #f7e3cb;
+  --mobile-accent: #ffac69;
+  --mobile-accent-ink: #21150d;
+  --mobile-border: #796652;
+  --mobile-title: #ffd2a6;
+  --mobile-mono: var(--forge-mono);
+  background: radial-gradient(ellipse at top, #3c3a36, #14191b 55%, #0f1316) fixed;
+}
+html[data-skin] body[data-forge2-mobile]:has(.forge2-mobile-sheet[open]) { overflow: hidden; }
+
+[data-forge2-mobile] .top .filters,
+[data-forge2-mobile] .top .hdr-tools { display: none; }
+
+html[data-skin] [data-forge2-mobile] .top {
+  border-radius: var(--mobile-radius);
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+}
+html[data-skin] [data-forge2-mobile] .top::after { height: 16px; bottom: -4px; }
+html[data-skin] [data-forge2-mobile] .top header {
+  padding: 5px 8px;
+  min-height: auto;
+  gap: 4px 8px;
+  border-radius: var(--mobile-radius) var(--mobile-radius) 0 0;
+}
+html[data-skin] [data-forge2-mobile] .top header .sub:not(#meta) { display: none; }
+html[data-skin] [data-forge2-mobile] .top .skin-emblem { width: 32px; height: 32px; }
+html[data-skin] [data-forge2-mobile] #nav > button {
+  min-height: 40px;
+  max-width: calc(100vw - 78px);
+  font-size: .91rem;
+  padding-block: 3px;
+  box-sizing: border-box;
+}
+html[data-skin] [data-forge2-mobile] .nav-menu { min-width: min(280px, calc(100vw - 62px)); }
+html[data-skin] [data-forge2-mobile] #meta {
+  flex-basis: 100%;
+  max-width: none;
+  padding-inline: 2px;
+  color: var(--muted);
+  font-size: .62rem;
+  line-height: 1.3;
+}
+
+html[data-skin] [data-forge2-mobile] .top .wrap { margin-inline: 6px; padding: 6px 0 2px; }
+html[data-skin] [data-forge2-mobile] .kpis {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--mobile-radius);
+}
+html[data-skin] [data-forge2-mobile] .kpis .kpi { padding: 5px 6px; }
+html[data-skin] [data-forge2-mobile] .kpis .kpi::before { margin-bottom: 3px; }
+html[data-skin] [data-forge2-mobile] .kpi .lbl { font-size: .57rem; }
+html[data-skin] [data-forge2-mobile] .kpi .val { font-size: .97rem; overflow-wrap: anywhere; }
+html:is([data-skin="ember2"], [data-skin="ember3"]) [data-forge2-mobile] .kpis .kpi:first-child {
+  background: linear-gradient(150deg, #54321f, #241d18 78%);
+}
+html:is([data-skin="ember2"], [data-skin="ember3"]) [data-forge2-mobile] .kpis .kpi:first-child .val { color: #ffd096; }
+html[data-skin] [data-forge2-mobile] .kpis .kpi:last-child:nth-child(3n+1) {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+html[data-skin] [data-forge2-mobile] .kpis .kpi:last-child:nth-child(3n+1)::before { margin: 0; }
+html[data-skin] [data-forge2-mobile] .kpis .kpi:last-child:nth-child(3n+1) .val { margin: 0 0 0 auto; }
+
+html[data-skin] [data-forge2-mobile] .scroll {
+  border-radius: var(--mobile-radius);
+  scroll-margin-top: 6px;
+}
+html[data-skin] [data-forge2-mobile] .scroll .wrap { padding: 6px; }
+html[data-skin] body[data-forge2-mobile] .charts,
+html[data-skin] body[data-forge2-mobile][data-density] .charts { gap: 8px; margin-bottom: 10px; }
+html[data-skin] [data-forge2-mobile] .panel:not(.panel-max) .chart-box:not(.tall) { height: 280px; }
+html[data-skin] [data-forge2-mobile][data-density="compact"] .panel:not(.panel-max) .chart-box:not(.tall) { height: 234px; }
+html[data-skin] [data-forge2-mobile][data-density="expanded"] .panel:not(.panel-max) .chart-box:not(.tall) { height: 375px; }
+html[data-skin] [data-forge2-mobile] .panel h2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  gap: 2px 8px;
+  align-items: start;
+}
+html[data-skin] [data-forge2-mobile] .panel h2 .hint { grid-area: 2 / 1; }
+html[data-skin] [data-forge2-mobile] .panel h2 .pmax {
+  grid-area: 1 / 2 / span 2;
+  width: 38px;
+  height: 38px;
+}
+html[data-skin] [data-forge2-mobile] .bottom { scroll-margin-top: 10px; }
+html[data-skin] [data-forge2-mobile] .bottom-bar .seg button[data-state="expanded"]::after { content: none; }
+html[data-skin] [data-forge2-mobile] .bottom-bar .seg button[data-state="expanded"] { font-size: .7rem; }
+html[data-skin] [data-forge2-mobile] .bottom .table-wrap {
+  max-height: 64dvh;
+  overflow: auto;
+}
+html[data-skin] [data-forge2-mobile] #dealTable :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  max-width: 145px;
+  border-right: 1px solid var(--mobile-border);
+  background: var(--panel);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-skin] [data-forge2-mobile] #dealTable th:first-child { z-index: 2; }
+html[data-skin] [data-forge2-mobile] #dealTable tr.ux-sel td:first-child { background: color-mix(in srgb, var(--panel) 77%, var(--accent)); }
+html[data-skin] [data-forge2-mobile] #uxInsp { width: min(100%, 470px); }
+html[data-skin] [data-forge2-mobile] #uxInsp.wide .secs { display: block; }
+html[data-skin] [data-forge2-mobile] #uxInsp .ih {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 8px;
+  background: var(--mobile-plate);
+}
+html[data-skin] [data-forge2-mobile] #uxInsp .ih h3 {
+  color: var(--mobile-title);
+  font-size: .96rem;
+  text-transform: none;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+html[data-skin] [data-forge2-mobile] #uxInsp .ibtns {
+  grid-column: 1 / -1;
+  justify-self: end;
+  gap: 6px;
+  filter: none;
+}
+html[data-skin] [data-forge2-mobile] #uxInsp .ih button {
+  min-height: 40px;
+  margin: 0;
+  border: 1px solid var(--mobile-border);
+  border-radius: var(--mobile-radius);
+  background: var(--mobile-key);
+  color: var(--mobile-key-ink);
+  box-shadow: inset 0 1px 0 #fff2;
+  clip-path: none;
+  text-shadow: none;
+}
+html[data-skin] [data-forge2-mobile] #uxInsp .ih button svg { stroke: var(--mobile-accent); }
+html[data-skin] [data-forge2-mobile] #uxInsp .ih::before { display: none; }
+html[data-skin] [data-forge2-mobile] #uxInsp .ih::after { display: none; }
+html[data-skin] [data-forge2-mobile] #uxInsp .ib { padding-top: 12px; }
+html[data-skin] [data-forge2-mobile] #uxInsp .mini {
+  border: 1px solid var(--mobile-border);
+  border-radius: var(--mobile-radius);
+  box-shadow: var(--shadow);
+}
+
+[data-forge2-mobile] .forge2-mobile-toolbar {
+  position: fixed;
+  z-index: 60;
+  inset: auto max(0px, env(safe-area-inset-right)) 0 max(0px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+  min-height: var(--forge2-toolbar-height);
+  background: var(--mobile-plate);
+  border-top: 1px solid var(--mobile-accent);
+  box-shadow: 0 -2px 8px var(--frame-shadow, #0005);
+}
+[data-forge2-mobile]:has(.panel-max, #uxInsp.open) .forge2-mobile-toolbar { display: none; }
+[data-forge2-mobile] .forge2-mobile-toolbar button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 4px 2px;
+  border: 1px solid var(--mobile-border);
+  border-radius: var(--mobile-radius);
+  background: var(--mobile-key);
+  color: var(--mobile-key-ink);
+  font: 700 .64rem var(--mobile-mono);
+  cursor: pointer;
+}
+[data-forge2-mobile] .forge2-mobile-toolbar button:active { background: color-mix(in srgb, var(--input) 83%, var(--mobile-accent)); }
+[data-forge2-mobile] :is(button, a, input, select) { -webkit-tap-highlight-color: color-mix(in srgb, var(--mobile-accent) 24%, transparent); }
+[data-forge2-mobile] .forge2-mobile-toolbar svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: var(--mobile-accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-forge2-mobile] .forge2-mobile-sheet {
+  inset: auto 0 0;
+  margin: 0 auto;
+  padding: 0;
+  width: min(100%, 680px);
+  max-width: none;
+  max-height: 85dvh;
+  overflow: auto;
+  border: 1px solid var(--mobile-border);
+  border-top: 2px solid var(--mobile-accent);
+  border-radius: var(--mobile-radius) var(--mobile-radius) 0 0;
+  color: var(--text);
+  background: var(--mobile-panel);
+  box-shadow: 0 -12px 35px #000c;
+}
+.forge2-mobile-sheet::backdrop { background: #080b0cb8; }
+.forge2-sheet-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--mobile-plate);
+  color: var(--mobile-plate-ink);
+  box-shadow: 0 1px 0 var(--mobile-border);
+}
+.forge2-sheet-heading h2 { margin: 0; font-size: 1rem; }
+.forge2-sheet-heading button {
+  min-height: 40px;
+  padding: 0 13px;
+  color: var(--mobile-accent-ink);
+  border: 1px solid var(--mobile-border);
+  border-radius: var(--mobile-radius);
+  background: var(--mobile-accent);
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.forge2-sheet-controls {
+  padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
+}
+html[data-skin] .forge2-sheet-controls .filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  gap: 10px 8px;
+}
+.forge2-sheet-controls .filters label:first-child { grid-column: 1 / -1; }
+html[data-skin] .forge2-sheet-controls .filters :is(input, select),
+html[data-skin] .forge2-sheet-controls .skin :is(input, select) {
+  min-height: 42px;
+  font-size: 16px;
+}
+html[data-skin] .forge2-sheet-controls .hdr-tools {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 13px;
+}
+html[data-skin] .forge2-sheet-controls :is(.dens, .skin) { flex-wrap: wrap; }
+html[data-skin] .forge2-sheet-controls :is(#densLbl, #skinLbl) { display: block; min-width: 62px; }
+html[data-skin] .forge2-sheet-controls .skin :is(input, select) { width: 157px; }
+html[data-skin] .forge2-sheet-controls :is(.dens button, .skin button, .sharebtn) { min-height: 42px; }
+html[data-skin] .forge2-sheet-controls .sharewrap { display: grid; justify-items: start; gap: 5px; }
+html[data-skin] .forge2-sheet-controls .sharebtn { width: auto; gap: 8px; padding: 0 10px; }
+html[data-skin] .forge2-sheet-controls .sharebtn::after { content: "Share this view"; }
+html[data-skin] .forge2-sheet-controls .sharepop { position: static; max-width: 100%; }
+
+@media (max-width: 350px) {
+  html[data-skin] [data-forge2-mobile] .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Fixed Forge 1 rails dock to their panels when the shared toolbar is present. */
+html[data-skin="ember1"] [data-forge2-mobile] .top { margin-bottom: 18px; }
+html[data-skin="ember1"] [data-forge2-mobile] .bottom { margin-top: 12px; padding-top: 8px; }
+html[data-skin="ember1"] [data-forge2-mobile] :is(.top, .bottom) > .con-rail {
+  position: absolute;
+  height: 20px;
+  z-index: 0;
+}
+html[data-skin="ember1"] [data-forge2-mobile] .top > .con-rail { top: calc(100% - 3px); }
+html[data-skin="ember1"] [data-forge2-mobile] .bottom > .con-rail { inset: -13px 0 auto; }
+html[data-skin="ember1"] [data-forge2-mobile] .kpis :is(.kpi, .kpi:nth-child(even)) { border-width: 4px; }
+html[data-skin="ember1"] [data-forge2-mobile] .kpis .kpi::after { inset: -4px; }
+html[data-skin="ember1"] [data-forge2-mobile] .kpis .kpi > .lbl::before { display: none; }
+html[data-skin="ember1"] [data-forge2-mobile] .charts .panel:not(.panel-max)::before { display: none; }
+
+html:is([data-skin="ember2"], [data-skin="ember3"]) [data-forge2-mobile] .top .wrap { padding: 0; }
+html:is([data-skin="ember2"], [data-skin="ember3"]) [data-forge2-mobile] #meta { color: #54483f; }
+html:is([data-skin="ember2"], [data-skin="ember3"]) [data-forge2-mobile] .kpis { gap: 1px; }
+html:is([data-skin="ember2"], [data-skin="ember3"]) [data-forge2-mobile] #uxInsp .ih {
+  background: linear-gradient(170deg, #313736, #1c2427);
+}
+html:is([data-skin="ember2"], [data-skin="ember3"]) [data-forge2-mobile] #uxInsp .ih::after {
+  display: block;
+  height: 14px;
+  background: url("./forge2-bus.svg") center / 100% 100% no-repeat;
+  filter: none;
+}
+html:is([data-skin="ember2"], [data-skin="ember3"]) [data-forge2-mobile] #uxInsp .ib { padding-top: 25px; }

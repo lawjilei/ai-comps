@@ -1,5 +1,4 @@
 (() => {
-  const forge = document.documentElement;
   const width = matchMedia("(max-width: 680px)");
   const filters = document.querySelector(".top .filters");
   const display = document.querySelector(".top .hdr-tools");
@@ -47,7 +46,7 @@
   }
 
   function sync() {
-    const active = width.matches && forge.dataset.skin === "ember2";
+    const active = width.matches;
     document.body.toggleAttribute("data-forge2-mobile", active);
     if (!active && sheet.open) {
       sheet.close();
@@ -68,7 +67,7 @@
       case "filters":
       case "display":
         mounted = action === "filters" ? filters : display;
-        placeholder = document.createComment("Forge 2 controls");
+        placeholder = document.createComment("Mobile control position");
         mounted.before(placeholder);
         slot.append(mounted);
         title.textContent = action === "filters" ? "Deal filters" : "Display settings";
@@ -80,6 +79,5 @@
   sheet.addEventListener("close", restoreControls);
   document.body.append(toolbar, sheet);
   width.addEventListener("change", sync);
-  window.addEventListener("skinchange", sync);
   sync();
 })();
