@@ -277,7 +277,10 @@ html[data-skin] .forge2-sheet-controls .hdr-tools {
 }
 html[data-skin] .forge2-sheet-controls :is(.dens, .skin) { flex-wrap: wrap; }
 html[data-skin] .forge2-sheet-controls :is(#densLbl, #skinLbl) { display: block; min-width: 62px; }
-html[data-skin] .forge2-sheet-controls .skin :is(input, select) { width: 157px; }
+html[data-skin] .forge2-sheet-controls .skin :is(input, select) {
+  width: min(195px, calc(100% - 108px));
+  min-width: 0;
+}
 html[data-skin] .forge2-sheet-controls :is(.dens button, .skin button, .sharebtn) { min-height: 42px; }
 html[data-skin] .forge2-sheet-controls .sharewrap { display: grid; justify-items: start; gap: 5px; }
 html[data-skin] .forge2-sheet-controls .sharebtn { width: auto; gap: 8px; padding: 0 10px; }
