@@ -37,8 +37,7 @@ html[data-skin="term1"] {
   --term-mono: var(--chart-font);
   --term-glass: linear-gradient(152deg, #1d2a36ec, #0c151ee8 70%);
   --term-header: linear-gradient(178deg, #29333d 0%, #19222b 58%, #131b23);
-  --term-red-bar: linear-gradient(180deg, #ff6b752b, transparent 46%, #38000c38 100%),
-    linear-gradient(100deg, #c51225, #b30d1e 41%, #8b0818 100%);
+  --term-red-bar: #b51123;
 }
 
 html[data-skin="term1"] body {
@@ -65,7 +64,7 @@ html[data-skin="term1"] .top header {
 html[data-skin="term1"] .top header::after {
   content: "";
   position: absolute;
-  inset: auto 16px 0 auto;
+  inset: 0 16px auto auto;
   width: clamp(26px, 9vw, 150px);
   height: 1px;
   background: linear-gradient(90deg, transparent, #e28e47, #ffe3ad, transparent);
@@ -95,16 +94,12 @@ html[data-skin="term1"] .terminal-brand small {
 }
 html[data-skin="term1"] .top header .sub:not(#meta) { display: none; }
 html[data-skin="term1"] :is(header #meta, .bottom-bar, .forge2-index-brow) {
+  border: 1px solid transparent;
+  box-shadow: 0 0 7px #ff25432e, 0 0 14px #e817331f;
+  color: #fbf8f8;
+}
+html[data-skin="term1"] :is(header #meta, .forge2-index-brow) {
   background: var(--term-red-bar);
-  border: 1px solid #c31b30;
-  border-top-color: #ff6a72;
-  border-bottom-color: #6d0514;
-  box-shadow:
-    inset 0 1px 0 #ffb2b447,
-    inset 0 -2px 3px #38000e70,
-    0 0 10px #f3153652,
-    0 3px 7px #40000f6b;
-  color: #fff5f4;
 }
 html[data-skin="term1"] header #meta {
   order: 5;
@@ -265,6 +260,8 @@ html[data-skin="term1"] .bottom-bar {
   padding: 4px 7px;
   margin-bottom: 5px;
   border-radius: 3px;
+  border-color: #57595e;
+  background: #37393d;
 }
 html[data-skin="term1"] .bottom-bar h2 {
   color: inherit;
@@ -272,9 +269,9 @@ html[data-skin="term1"] .bottom-bar h2 {
   letter-spacing: .03em;
   text-transform: uppercase;
 }
-html[data-skin="term1"] #tableCount { --muted: #ffe5e7; }
-html[data-skin="term1"] .bottom-bar .qleg { color: #fff0f1; }
-html[data-skin="term1"] .bottom-bar :is(.seg, .heatbtn) { background: #160d16; }
+html[data-skin="term1"] #tableCount { --muted: #d7d8da; }
+html[data-skin="term1"] .bottom-bar .qleg { color: #e7e8ea; }
+html[data-skin="term1"] .bottom-bar :is(.seg, .heatbtn) { background: #14171c; }
 html[data-skin="term1"] .bottom-bar .heatbtn.on {
   background: linear-gradient(180deg, #463324, #2d211a);
   color: #ffe2bd;
@@ -482,6 +479,16 @@ html[data-skin="term1"] .forge2-home footer { color: #a7bdcb; }
 @keyframes terminal-lamp {
   0%, 100% { opacity: .42; transform: translateX(0); }
   43% { opacity: 1; transform: translateX(-10px); }
+}
+@keyframes terminal-red-glow {
+  0%, 100% { box-shadow: 0 0 7px #ff25432e, 0 0 14px #e817331f; }
+  50% { box-shadow: 0 0 9px #ff25434d, 0 0 18px #e8173333; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="term1"] :is(header #meta, .bottom-bar, .forge2-index-brow) {
+    animation: terminal-red-glow 7.6s ease-in-out infinite;
+  }
+  html[data-skin="term1"] .bottom-bar { animation-delay: -3.8s; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   html[data-skin="term1"] :is(.terminal-jump,.terminal-sectors a,.pmax,.forge2-index-sectors a) {
