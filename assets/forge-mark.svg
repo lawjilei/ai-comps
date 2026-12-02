@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="ceramic" x2="0" y2="1">
+      <stop stop-color="#fff6e9"/><stop offset="1" stop-color="#a89e8d"/>
+    </linearGradient>
+  </defs>
+  <path d="m14 2 20 0 12 12v20L34 46H14L2 34V14Z" fill="url(#ceramic)" stroke="#7d7162"/>
+  <path d="M16 7h16l9 9v16l-9 9H16l-9-9V16Z" fill="#221d1b" stroke="#4c3c32"/>
+  <circle cx="24" cy="24" r="12" fill="none" stroke="#ff883d" stroke-dasharray="15 4" stroke-width="1.3"/>
+  <path d="m26 13-9 13h7l-2 9 9-13h-7Z" fill="#ffd19c"/>
+</svg>
