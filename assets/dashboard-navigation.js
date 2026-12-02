@@ -10,7 +10,7 @@
   const brand = document.createElement("div");
   brand.className = "terminal-brand";
   brand.innerHTML = '<img src="../assets/terminal-mark.svg" alt="" width="31" height="31">' +
-    '<span><strong>HLJ</strong><small>Infrastructure Research</small></span>';
+    '<strong>HLJ Capital Advisors</strong>';
 
   const modules = document.createElement("nav");
   modules.className = "terminal-sectors";
@@ -34,12 +34,12 @@
   header.querySelector(".nav").after(modules);
 
   const rail = document.createElement("nav");
-  rail.className = "terminal-rail";
+  rail.className = "dashboard-rail";
   rail.setAttribute("aria-label", "Dashboard sections");
 
   function addHeading(label) {
     const heading = document.createElement("div");
-    heading.className = "terminal-rail-heading";
+    heading.className = "dashboard-rail-heading";
     heading.textContent = label;
     rail.append(heading);
   }
@@ -48,7 +48,7 @@
     if (!target) return;
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "terminal-jump";
+    button.className = "dashboard-rail-jump";
     button.textContent = label;
     button.addEventListener("click", () => {
       if (prepare) prepare();
@@ -73,17 +73,16 @@
   if (dealRows) {
     addHeading("Deals in view");
     const shortcuts = document.createElement("div");
-    shortcuts.className = "terminal-deal-shortcuts";
+    shortcuts.className = "dashboard-deal-shortcuts";
     rail.append(shortcuts);
 
     function updateDeals() {
-      if (document.documentElement.dataset.skin !== "term1") return;
       const buttons = Array.from(dealRows.rows).slice(0, 3).flatMap(row => {
         const name = row.querySelector(".deal-link")?.textContent.trim() || row.cells[0]?.textContent.trim();
         if (!name || row.classList.contains("empty") || row.cells.length < 2) return [];
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "terminal-jump terminal-deal";
+        button.className = "dashboard-rail-jump dashboard-rail-deal";
         button.textContent = name;
         button.title = name;
         button.addEventListener("click", () => row.click());
@@ -93,10 +92,12 @@
       else shortcuts.textContent = "No matching deals";
     }
     new MutationObserver(updateDeals).observe(dealRows, { childList: true });
-    window.addEventListener("skinchange", updateDeals);
     updateDeals();
   }
-  workspace.prepend(rail);
+  const frame = document.createElement("div");
+  frame.className = "dashboard-workspace";
+  workspace.before(frame);
+  frame.append(rail, workspace);
 
   document.addEventListener("keydown", event => {
     if (document.documentElement.dataset.skin !== "term1" || event.key !== "/" ||

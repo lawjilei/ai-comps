@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Neocloud Comps KPI Visualizer</title>
+<title>HLJ Capital Advisors | Neocloud</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -456,7 +456,7 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
   var PAL = {
     dark2: ["#8E9BF5", "#F2B84B", "#E8743B", "#4FCF98", "#C9A0E8", "#6DB8F0", "#F2A0D0", "#6470E0", "#D96BA8", "#A3D16B", "#A8A8A0", "#77776F", "#E5534B"],
     light1: ["#2F5FD0", "#D1A21C", "#C8501A", "#0E8F6E", "#7C5CC4", "#2A9BD8", "#C45FC0", "#2450B8", "#B8307A", "#3F9142", "#6B7688", "#4A5364", "#C8322F"],
-    term1: ["#479EFF", "#FFD15C", "#FF9A37", "#24BE78", "#B5DF5F", "#88DBFB", "#FC8D78", "#367BD9", "#FA545D", "#67DF9C", "#A9B5BF", "#738597", "#E63A3F"],
+    term1: ["#479EFF", "#FFD15C", "#FF9A37", "#24BE78", "#B5DF5F", "#3ADE5B", "#FC8D78", "#367BD9", "#FA545D", "#88DBFB", "#A9B5BF", "#738597", "#E63A3F"],
     ember1: ["#2FA8E0", "#F7DC8C", "#FF8A1F", "#35E08C", "#A885FF", "#8AD4FF", "#F58DC4", "#2B8FD8", "#E85FA8", "#A6E35A", "#C3CAD2", "#8B949F", "#FF5247"],
     ember2: ["#55AEC2", "#FFCD75", "#F68337", "#56CBB0", "#B6A0DE", "#A7CCD6", "#DE91A8", "#4FAEC9", "#FFD18B", "#88C487", "#C1C8CA", "#77838D", "#F27169"],
     ember3: ["#5FC2D4", "#FFD597", "#FF8438", "#67D4BD", "#BCA9E5", "#A9D0DD", "#E8A5BC", "#4FB3CE", "#FFBD70", "#9DD29F", "#D0D8DC", "#8798A2", "#F67E74"]
@@ -669,13 +669,13 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <link rel="stylesheet" href="../assets/ember-forge-3.css">
 <link rel="stylesheet" href="../assets/terminal-dark.css">
 <script src="../assets/dashboard-mobile.js" defer></script>
-<script src="../assets/terminal-console.js" defer></script>
+<script src="../assets/dashboard-navigation.js" defer></script>
 </head>
 <body>
 
 <div class="top">
 <header>
-  <div class="nav" id="nav"><button type="button" aria-haspopup="true" aria-expanded="false"><span>Neocloud Comps KPI Visualizer</span><span class="caret">&#9660;</span></button><div class="nav-menu" role="menu"></div></div>
+  <div class="nav" id="nav"><button type="button" aria-haspopup="true" aria-expanded="false"><span class="dashboard-name">HLJ Capital Advisors<small class="dashboard-sector">Neocloud</small></span><span class="caret">&#9660;</span></button><div class="nav-menu" role="menu"></div></div>
   <div class="sub">GPU cloud contract comps</div>
   <div class="sub" id="meta"></div>
   <div class="skin" id="skinBox"></div>
@@ -799,7 +799,7 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
       <div class="note" id="barLegend2"></div>
     </div>
   </div>
-  <p class="foot">Data compiled from public filings and press releases. $/GPU-hr (Adj) normalizes rack-scale (GB/VR) pricing per GPU. Customer type is inferred from the deal name; "Undisclosed" where the counterparty is not named. Deals without a date on the selected axis are omitted from the time-series charts. XIRR values above 300% or effectively 0% (solver artifacts) are left off the XIRR chart but kept in the table. © @HLJ Capital Advisors LLC</p>
+  <p class="foot">Data compiled from public filings and press releases. $/GPU-hr (Adj) normalizes rack-scale (GB/VR) pricing per GPU. Customer type is inferred from the deal name; "Undisclosed" where the counterparty is not named. Deals without a date on the selected axis are omitted from the time-series charts. XIRR values above 300% or effectively 0% (solver artifacts) are left off the XIRR chart but kept in the table. © HLJ Capital Advisors LLC</p>
 </div></div>
 <div class="bottom" id="bottom" data-state="partial"><div class="wrap">
   <div class="bottom-bar"><h2>Deals <span id="tableCount" style="color:var(--muted);font-weight:500"></span></h2><span class="seg" role="group" aria-label="Deals table size"><button type="button" data-state="collapsed"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4l5 5 5-5"/><path d="M3 13h10"/></svg>Hide</button><button type="button" data-state="partial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h10"/></svg>3 Rows</button><button type="button" data-state="expanded"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 12l5-5 5 5"/><path d="M3 3h10"/></svg>Expand</button></span></div>

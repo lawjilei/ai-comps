@@ -1,5 +1,5 @@
 /* Terminal Dark 1 */
-.terminal-brand, .terminal-sectors, .terminal-rail { display: none; }
+.terminal-brand, .terminal-sectors { display: none; }
 
 html[data-skin="term1"] {
   color-scheme: dark;
@@ -38,6 +38,8 @@ html[data-skin="term1"] {
   --term-glass: linear-gradient(152deg, #1d2a36ec, #0c151ee8 70%);
   --term-header: linear-gradient(178deg, #29333d 0%, #19222b 58%, #131b23);
   --term-red-bar: #b51123;
+  --term-key: linear-gradient(176deg, #263746, #16212c 62%, #101822);
+  --term-key-depth: inset 0 1px 0 #ddefff18, 0 2px 5px #03050970;
 }
 
 html[data-skin="term1"] body {
@@ -80,17 +82,11 @@ html[data-skin="term1"] .terminal-brand {
 }
 html[data-skin="term1"] .terminal-brand img { filter: drop-shadow(0 2px 3px #0008); }
 html[data-skin="term1"] .terminal-brand strong {
-  display: inline-block;
-  font-size: 1.03rem;
+  display: none;
+  font-size: .98rem;
   line-height: 1.05;
   font-weight: 760;
   letter-spacing: .045em;
-}
-html[data-skin="term1"] .terminal-brand small {
-  display: block;
-  color: #aabcca;
-  font: 600 .61rem/1.15 var(--term-mono);
-  letter-spacing: .03em;
 }
 html[data-skin="term1"] .top header .sub:not(#meta) { display: none; }
 html[data-skin="term1"] :is(header #meta, .bottom-bar, .forge2-index-brow) {
@@ -126,6 +122,18 @@ html[data-skin="term1"] .nav-menu {
 html[data-skin="term1"] .nav-menu a.current { color: #ffcb90; background: #69463366; }
 html[data-skin="term1"] .dashboard-desktop-controls :is(a,button) { font-family: var(--term-mono); }
 html[data-skin="term1"] .dashboard-desktop-controls a { color: #bbcfdb; }
+html[data-skin="term1"] :is(.dashboard-desktop-controls :is(a,button), .pmax, .map-ctl button, .sharebtn, .skin button, :where(#uxInsp) .ih button) {
+  background: var(--term-key);
+  border-color: #465867;
+  box-shadow: var(--term-key-depth);
+}
+html[data-skin="term1"] :is(.dashboard-desktop-controls :is(a,button), .pmax, .map-ctl button, .sharebtn, .skin button, :where(#uxInsp) .ih button):is(:hover, :focus-visible) {
+  border-color: #cc9a6c;
+}
+html[data-skin="term1"] :is(.forge2-mobile-toolbar button, .forge2-sheet-heading button, .seg button.on, .seg2 button.on) {
+  background-image: linear-gradient(180deg, #ffffff20, transparent 50%, #00000015);
+  box-shadow: var(--term-key-depth);
+}
 
 html[data-skin="term1"] .top .wrap { padding: 7px 14px 9px; }
 html[data-skin="term1"] .top .filters {
@@ -144,11 +152,12 @@ html[data-skin="term1"] label.f {
 }
 html[data-skin="term1"] :is(input,select) {
   color-scheme: light;
-  background: #ffab47;
+  background: linear-gradient(180deg, #ffe3ac3d, transparent 55%, #a947081c) #ffab47;
   color: var(--btn-ink);
   padding: 5px 7px;
   border-radius: 2px;
   border-color: #ec902c;
+  box-shadow: inset 0 1px 0 #fff0ca3d, 0 2px 4px #03060a66;
   font-family: var(--term-mono);
   font-size: .76rem;
 }
@@ -213,8 +222,9 @@ html[data-skin="term1"] .panel {
     linear-gradient(113deg, #7da2bd09, transparent 36%, #83bad008 65%, transparent 83%),
     radial-gradient(ellipse at 7% 10%, #30415746, transparent 65%),
     linear-gradient(165deg, #141e28, #0a1118 70%);
-  box-shadow: inset 0 1px 0 #bccbcc16, 0 3px 8px #030609b3;
+  box-shadow: inset 0 1px 0 #bccbcc16, inset 0 0 0 1px #14232e, 0 4px 10px #030609b3;
   border-color: #344752;
+  border-top-color: #435564;
   border-radius: 4px;
 }
 html[data-skin="term1"] .panel:not(.panel-max) { padding: 0 9px 8px; }
@@ -326,6 +336,7 @@ html[data-skin="term1"] #uxInsp dd { font-family: var(--term-mono); }
     align-items: center;
     gap: 4px;
   }
+  html[data-skin="term1"] .terminal-brand strong { display: inline-block; }
   html[data-skin="term1"] header:has(.terminal-sectors) #nav { display: none; }
   html[data-skin="term1"] .terminal-sectors a {
     position: relative;
@@ -361,64 +372,6 @@ html[data-skin="term1"] #uxInsp dd { font-family: var(--term-mono); }
     pointer-events: none;
   }
   html[data-skin="term1"] #q:placeholder-shown { padding-right: 23px; }
-}
-
-@media (min-width: 1230px) and (hover: hover) {
-  html[data-skin="term1"] .scroll:has(> .terminal-rail) {
-    display: grid;
-    grid-template-columns: clamp(142px, 12.4vw, 189px) minmax(0, 1fr);
-  }
-  html[data-skin="term1"] .terminal-rail {
-    position: sticky;
-    top: 0;
-    align-self: start;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    max-height: 100%;
-    overflow-y: auto;
-    padding: 8px 7px 12px;
-    background: linear-gradient(156deg, #202e3b, #101922 64%);
-    border-right: 1px solid #3d5060;
-    box-shadow: inset -3px 0 6px #03060b65;
-    scrollbar-width: thin;
-  }
-  html[data-skin="term1"] .terminal-rail-heading {
-    margin: 8px 0 3px;
-    padding: 3px 6px 5px;
-    border-bottom: 1px solid #966d52;
-    color: #ffc28b;
-    font: 650 .62rem/1.25 var(--term-mono);
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-  html[data-skin="term1"] .terminal-rail-heading:first-child { margin-top: 0; }
-  html[data-skin="term1"] .terminal-jump {
-    border: 1px solid transparent;
-    background: #0d1a2590;
-    color: #ccdae2;
-    border-radius: 2px;
-    text-align: left;
-    padding: 5px 6px;
-    line-height: 1.2;
-    font-size: .72rem;
-    cursor: pointer;
-  }
-  html[data-skin="term1"] .terminal-jump:hover { border-color: #526e81; color: #ffcf9f; }
-  html[data-skin="term1"] .terminal-deal-shortcuts {
-    display: grid;
-    gap: 3px;
-    color: var(--muted);
-    font: .67rem/1.25 var(--term-mono);
-  }
-  html[data-skin="term1"] .terminal-deal {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    color: #a2c9ed;
-    border-left: 2px solid #648abb;
-  }
 }
 
 html[data-skin="term1"] .forge2-landing {
@@ -497,11 +450,8 @@ html[data-skin="term1"] .forge2-home footer { color: #a7bdcb; }
   html[data-skin="term1"] .bottom-bar { animation-delay: -3.8s; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  html[data-skin="term1"] :is(.terminal-jump,.terminal-sectors a,.pmax,.forge2-index-sectors a) {
+  html[data-skin="term1"] :is(.dashboard-rail-jump,.terminal-sectors a,.pmax,.forge2-index-sectors a) {
     transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
-  }
-  html[data-skin="term1"] .terminal-jump:is(:hover,:focus-visible) {
-    box-shadow: inset 2px 0 0 #ed9b58, 0 0 7px #b67b4733;
   }
   html[data-skin="term1"] .panel h2:is(:hover,:focus-within)::after {
     animation: none;
@@ -518,8 +468,6 @@ html[data-skin="term1"] .forge2-home footer { color: #a7bdcb; }
 @media (max-width: 680px) {
   html[data-skin="term1"] [data-forge2-mobile] .top header { padding: 5px 7px 0; }
   html[data-skin="term1"] [data-forge2-mobile] .terminal-brand img { width: 27px; height: 27px; }
-  html[data-skin="term1"] [data-forge2-mobile] .terminal-brand small { display: none; }
-  html[data-skin="term1"] [data-forge2-mobile] .terminal-brand strong { font-size: .85rem; }
   html[data-skin="term1"] [data-forge2-mobile] #nav { position: static; }
   html[data-skin="term1"] [data-forge2-mobile] #nav > button { min-height: 29px; font-size: .81rem; }
   html[data-skin="term1"] [data-forge2-mobile] .nav-menu {
