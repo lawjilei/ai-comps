@@ -1,8 +1,7 @@
 /* Pocket console. The original controls move into a sheet so their state and handlers stay with them. */
 .forge2-mobile-toolbar { display: none; }
 
-html[data-skin] body[data-forge2-mobile] {
-  --forge2-toolbar-height: 57px;
+html[data-skin] body[data-dashboard-controls] {
   --mobile-plate: var(--panel2);
   --mobile-plate-ink: var(--text);
   --mobile-panel: var(--panel);
@@ -14,10 +13,13 @@ html[data-skin] body[data-forge2-mobile] {
   --mobile-radius: min(7px, var(--radius, 7px));
   --mobile-title: var(--accent);
   --mobile-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+html[data-skin] body[data-forge2-mobile] {
+  --forge2-toolbar-height: 57px;
   padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right))
     calc(var(--forge2-toolbar-height) + env(safe-area-inset-bottom) + 14px) max(6px, env(safe-area-inset-left));
 }
-html:is([data-skin="ember2"], [data-skin="ember3"]) body[data-forge2-mobile] {
+html:is([data-skin="ember2"], [data-skin="ember3"]) body[data-dashboard-controls] {
   --mobile-plate: var(--forge-plate);
   --mobile-plate-ink: #2f2620;
   --mobile-panel: var(--forge-glass);
@@ -28,6 +30,8 @@ html:is([data-skin="ember2"], [data-skin="ember3"]) body[data-forge2-mobile] {
   --mobile-border: #796652;
   --mobile-title: #ffd2a6;
   --mobile-mono: var(--forge-mono);
+}
+html:is([data-skin="ember2"], [data-skin="ember3"]) body[data-forge2-mobile] {
   background: radial-gradient(ellipse at top, #3c3a36, #14191b 55%, #0f1316) fixed;
 }
 html[data-skin] body[data-forge2-mobile]:has(.forge2-mobile-sheet[open]) { overflow: hidden; }
