@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="258" viewBox="0 0 48 258" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="alloy"><stop stop-color="#a8b8bf"/><stop offset=".19" stop-color="#f9fcfd"/><stop offset=".46" stop-color="#fdffff"/><stop offset=".72" stop-color="#d7e1e5"/><stop offset="1" stop-color="#8fa2ac"/></linearGradient>
+    <linearGradient id="sensor" x2="0" y2="1"><stop stop-color="#1d2c33"/><stop offset=".48" stop-color="#647781"/><stop offset="1" stop-color="#24323a"/></linearGradient>
+    <linearGradient id="line" x2="0" y2="1"><stop stop-color="#854320"/><stop offset=".45" stop-color="#ff8e44"/><stop offset=".55" stop-color="#ffd49d"/><stop offset="1" stop-color="#9b502a"/></linearGradient>
+    <pattern id="ports" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M1 1h5v2H1z" fill="#6f838d"/><path d="M1 4h5" stroke="#fff"/></pattern>
+    <g id="screw"><circle r="4.2" fill="#abbac4" stroke="#fff"/><circle r="2.5" fill="#617783"/><path d="m-1 1 2-2" stroke="#263842"/></g>
+  </defs>
+  <path d="M10 0h30v258H10v-31l-8-10V42l8-10Z" fill="url(#alloy)" stroke="#8ea3ad"/>
+  <path d="M12 0v33l-8 10v172l8 12v31" fill="none" stroke="#fff"/>
+  <path d="M18 4v39l-7 8v156l7 8v39" fill="none" stroke="#879aa3" stroke-width="1"/>
+  <path d="M29 13v37l-4 8v141l4 8v38" fill="none" stroke="#617781" stroke-width="5"/>
+  <path d="M29 13v37l-4 8v141l4 8v38" fill="none" stroke="url(#line)" stroke-width="2"/>
+  <path d="M4 82h11l4 5v84l-4 6H4Z" fill="url(#sensor)" stroke="#dfe9ed"/>
+  <path d="M8 91h7v77H8Z" fill="url(#ports)"/>
+  <use href="#screw" x="16" y="68"/><use href="#screw" x="16" y="191"/>
+  <path d="M1 102h3v54H1Z" fill="#f8fdfd"/>
+</svg>

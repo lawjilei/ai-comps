@@ -1,0 +1,482 @@
+/* Ember Forge 3 — polished porcelain shell, titanium fittings, and orange light pipes. */
+html[data-skin="ember3"] {
+  --forge3-porcelain: linear-gradient(153deg, #fff 1%, #f9fbfc 34%, #e3e9eb 70%, #f6f9fa 96%);
+  --forge3-flange: linear-gradient(166deg, #fff 1%, #e9eff1 22%, #fdfefe 40%, #bac7cc 77%, #f0f5f6 96%);
+  --forge3-ink: #253239;
+  --forge3-copper: #a6461a;
+  --forge3-energy: linear-gradient(90deg, #b13f12, #ff721e 16%, #ffc582 49%, #ff8f3f 75%, #a7451f);
+  --forge3-depth: 0 1px 0 #fff, 0 6px 13px #23384232, 0 2px 3px #293b4555;
+  --forge-edge: clamp(13px, 2.15vw, 35px);
+  --forge-glass: linear-gradient(155deg, #243139, #162128 37%, #0d161b 90%);
+  --forge-recess: linear-gradient(170deg, #415058, #253037 31%, #151e23);
+  --forge-plate: var(--forge3-porcelain);
+  --forge-ivory: var(--forge3-flange);
+  --bg: #e8edef;
+  --panel: #121e25;
+  --panel2: #233139;
+  --border: #52626a;
+  --text: #f6fafb;
+  --muted: #bac7cc;
+  --accent: #ffac73;
+  --accent2: #8fd9e8;
+  --edge: #ff813c;
+  --input: #101b20;
+  --grid: #34454d;
+  --zebra: #e0f3ff0a;
+}
+
+html[data-skin="ember3"] body:not(.forge2-landing) {
+  position: relative;
+  padding-top: 15px;
+  padding-bottom: 12px;
+  background:
+    url("./forge3-coupler.svg") left center / var(--forge-edge) 227px repeat-y,
+    url("./forge3-coupler.svg") right center / var(--forge-edge) 227px repeat-y,
+    linear-gradient(90deg, #adbdc455, transparent 40px, transparent calc(100% - 40px), #adbdc455),
+    radial-gradient(ellipse at 37% 0, #f9fbfc, #e0e7e9 52%, #bdcbd0);
+}
+html[data-skin="ember3"] :is(button, a, input, select):focus-visible {
+  outline: 2px solid #ff9b5d;
+  outline-offset: 3px;
+}
+
+/* Control bridge: machined shoulders, embedded controls, and a high-mounted pulse line. */
+html[data-skin="ember3"] .top {
+  padding-bottom: 22px;
+  margin-bottom: 13px;
+  border: 1px solid #9caeb6;
+  border-radius: 31px 8px 19px 8px;
+  background: var(--forge3-porcelain);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -4px 0 #9badb4, 0 7px 12px #253c4a42;
+}
+html[data-skin="ember3"] .top::after {
+  background-image: url("./forge3-bridge.svg");
+  height: 29px;
+  inset: auto 0 -7px;
+  filter: drop-shadow(0 3px 3px #374a5355) drop-shadow(0 1px 4px #ff732170);
+}
+html[data-skin="ember3"] .top::before {
+  display: block;
+  inset: 1px auto auto 9%;
+  width: 28%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff8c4a, #fff0c5, transparent);
+  border-radius: 0;
+  box-shadow: 0 1px 5px #ff8c4699;
+  animation: forge3-breathe 5.6s ease-in-out infinite;
+}
+html[data-skin="ember3"] .top header {
+  gap: 6px 13px;
+  min-height: 56px;
+  padding-inline: 17px;
+  background:
+    url("./forge3-fastener.svg") 48% -10px / 136px auto no-repeat,
+    linear-gradient(114deg, #fff 0 42%, #dee7ea 42.14%, #f9fbfc 42.6% 100%);
+  border-radius: 30px 7px 3px 3px;
+  box-shadow: inset 0 -1px 0 #abbac253, inset 0 1px 0 #fff;
+  margin-bottom: 7px;
+}
+html[data-skin="ember3"] .top .skin-emblem {
+  background: url("./forge3-armature.svg") center / 135% auto no-repeat;
+  border-radius: 50%;
+  filter: drop-shadow(0 1px 2px #26393980);
+}
+html[data-skin="ember3"] .nav > button {
+  position: relative;
+  border: 1px solid #677982;
+  border-radius: 12px 4px 12px 4px;
+  background: var(--forge-recess);
+  box-shadow: inset 0 1px 0 #cad9e74d, inset 0 -2px 7px #000b, 0 1px 0 #fff;
+  color: #f5fbfc;
+}
+html[data-skin="ember3"] .nav > button:hover { background: #3a4850; }
+html[data-skin="ember3"] header #meta {
+  color: #4b5c66;
+  font-weight: 680;
+}
+html[data-skin="ember3"] .nav-menu {
+  border: 1px solid #809098;
+  border-inline-start: 3px solid #fb985c;
+  background: #18252cf5;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px #1d293967;
+}
+html[data-skin="ember3"] .top .wrap { grid-template-columns: minmax(0, 1fr) 145px; margin-inline: 14px; }
+html[data-skin="ember3"] .top .filters {
+  border: 1px solid #6d8088;
+  border-radius: 13px 4px 6px 4px;
+  background: var(--forge-glass);
+  box-shadow: inset 0 1px 1px #b7cfd63b, inset 0 3px 8px #0008, 0 1px 0 #fff;
+}
+html[data-skin="ember3"] .filters label.f { color: #cad6d9; }
+html[data-skin="ember3"] .filters :is(input, select) {
+  border-color: #536974;
+  background: linear-gradient(180deg, #131e23, #202e35);
+}
+html[data-skin="ember3"] .kpis,
+html[data-skin="ember3"] body[data-density="compact"] .kpis {
+  border: 1px solid #7f9199;
+  background: #7b8d94;
+  box-shadow: inset 0 1px 3px #2f3d43, 0 1px 0 #fff;
+}
+html[data-skin="ember3"] .kpis .kpi,
+html[data-skin="ember3"] .kpis .kpi:nth-child(even) {
+  background: linear-gradient(160deg, #2c3b42, #111b20 73%);
+  box-shadow: inset 0 1px 0 #d4e5ec36, inset 0 -1px 0 #050c10;
+}
+html[data-skin="ember3"] .kpis .kpi:first-child { background: linear-gradient(155deg, #704323, #2b211b 72%); }
+html[data-skin="ember3"] .kpi .lbl { color: #ccd6d8; }
+html[data-skin="ember3"] .kpi .val { color: #f1f9fb; }
+html[data-skin="ember3"] .kpis .kpi:first-child .val { color: #ffd6a4; }
+html[data-skin="ember3"] .kpis .kpi::before {
+  width: 22px;
+  background: var(--forge3-energy);
+  box-shadow: 0 0 5px #ff803968;
+}
+
+html[data-skin="ember3"] .forge2-dock {
+  position: relative;
+  overflow: hidden;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 113px;
+  padding: 0 11px 8px;
+  border: 1px solid #a0adb1;
+  border-radius: 6px 21px 8px 13px;
+  background:
+    url("./forge3-armature.svg") 35% 56% / 132px auto no-repeat,
+    var(--forge3-flange);
+  color: #4b5e67;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px #879da544, 0 1px 0 #fff;
+}
+html[data-skin="ember3"] .forge2-dock img { visibility: hidden; }
+html[data-skin="ember3"] .forge2-dock::after {
+  content: "";
+  position: absolute;
+  inset: 33% 9% 28% 24%;
+  background: radial-gradient(ellipse, #ff8e492b, transparent 67%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: forge3-breathe 6.4s ease-in-out infinite;
+}
+html[data-skin="ember3"] .forge2-dock:hover { filter: brightness(1.06); }
+
+/* Independent instrument housings over a bright, machined mounting plate. */
+html[data-skin="ember3"] .scroll {
+  border: 1px solid #a4b4bc;
+  border-radius: 10px 4px 11px 4px;
+  background:
+    repeating-linear-gradient(90deg, #728c9a11 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(0deg, #728c9a11 0 1px, transparent 1px 34px),
+    linear-gradient(124deg, #eff4f5, #dbe4e7 67%, #f3f6f6);
+  box-shadow: inset 0 1px 0 #fff, inset 0 2px 9px #526e7940, 0 1px 0 #fff9;
+  scrollbar-color: #a4775a #e5edef;
+}
+html[data-skin="ember3"] .scroll .wrap {
+  padding: 13px 13px 26px;
+  background-image: linear-gradient(90deg, transparent, #ff813590 48%, #ffbd81 50%, transparent 63%);
+}
+html[data-skin="ember3"] .scroll .foot { color: #42545d; }
+html[data-skin="ember3"] .scroll .wrap > .charts > .span2:not(.panel) label.f { color: #384d56; }
+html[data-skin="ember3"] body .charts { gap: 15px; }
+
+html[data-skin="ember3"] .charts .panel:nth-child(n):not(.panel-max) {
+  position: relative;
+  padding: 8px 11px 10px;
+  border: solid transparent;
+  border-width: 12px 10px 9px;
+  border-radius: 23px 6px 14px 6px;
+  background:
+    linear-gradient(154deg, #283740, #111d24 55%, #0d171d) padding-box,
+    var(--forge3-flange) border-box;
+  box-shadow: inset 0 0 0 1px #566b7485, inset 0 3px 10px #04090cc4, var(--forge3-depth);
+}
+html[data-skin="ember3"] .charts .panel:nth-child(even):not(.panel-max) { border-radius: 6px 24px 6px 14px; }
+html[data-skin="ember3"] .charts .panel:nth-child(n):not(.panel-max)::before {
+  inset: -10px auto auto 14px;
+  width: clamp(59px, 28%, 196px);
+  height: 3px;
+  background: var(--forge3-energy);
+  box-shadow: 0 0 0 1px #8b532f8a, 0 0 7px #ff803e9c;
+  animation: forge3-breathe 5.8s ease-in-out infinite;
+}
+html[data-skin="ember3"] .charts .panel:nth-child(even):not(.panel-max)::before {
+  left: auto;
+  right: 14px;
+  animation-delay: -2.9s;
+}
+html[data-skin="ember3"] .charts .panel:nth-child(n):not(.panel-max)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -12px -10px -9px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: none;
+  box-shadow: inset 0 2px 0 #fff, inset 0 -2px 1px #6d838c8a, inset 2px 0 0 #fff9;
+  animation: none;
+}
+html[data-skin="ember3"] .panel h2 {
+  color: #ffd2a8;
+  border-color: #d7814b74;
+  text-shadow: 0 0 7px #e87e3833;
+}
+html[data-skin="ember3"] .panel h2 .hint { color: #becdd3; }
+html[data-skin="ember3"] .charts .panel:not(.panel-max) h2::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  right: 24px;
+  width: 82px;
+  height: 26px;
+  pointer-events: none;
+  background: url("./forge3-fastener.svg") center top / 100% auto no-repeat;
+}
+html[data-skin="ember3"] .charts .panel:nth-child(even):not(.panel-max) h2::after {
+  right: auto;
+  left: 25px;
+  transform: scaleX(-1);
+}
+html[data-skin="ember3"] .panel .pmax { border-color: #7b7470; background: #28373f; }
+html[data-skin="ember3"] .panel.panel-max {
+  border: 9px solid #edf4f5;
+  background: #111c22;
+  box-shadow: inset 0 0 0 1px #c38154;
+}
+html[data-skin="ember3"] .map-box { border: 1px solid #617883; }
+
+/* Deals tray: the lower rail is flat, loaded from above, and visibly hinged. */
+html[data-skin="ember3"] .bottom {
+  margin-top: 12px;
+  padding-top: 14px;
+  border: 1px solid #9baeb7;
+  border-radius: 7px 12px 28px 6px;
+  background: var(--forge3-porcelain);
+  box-shadow: inset 0 -3px 0 #a4b4bd, 0 -3px 10px #39576325, 0 5px 10px #293f4c3d;
+}
+html[data-skin="ember3"] .bottom::after {
+  inset: -9px 0 auto;
+  height: 24px;
+  background-image: url("./forge3-tray.svg");
+  transform: none;
+  filter: drop-shadow(0 -1px 3px #e66b2e45);
+}
+html[data-skin="ember3"] .bottom .wrap { padding-inline: 12px; }
+html[data-skin="ember3"] .bottom-bar h2,
+html[data-skin="ember3"] .bottom .qleg { color: #354751; }
+html[data-skin="ember3"] .bottom .table-wrap {
+  border-color: #738a95;
+  border-radius: 7px 3px 12px 3px;
+  background: #142129;
+  box-shadow: inset 0 3px 6px #0009, 0 1px 0 #fff;
+}
+html[data-skin="ember3"] th { background: #2d404a; color: #dce8ed; }
+html[data-skin="ember3"] td { border-color: #c6e6f219; }
+html[data-skin="ember3"] #colTab {
+  background: linear-gradient(170deg, #f5f8f9, #cedbdf);
+  color: #3d535b;
+  border-color: #8c9c9f;
+  box-shadow: inset 0 1px 1px #fff;
+  animation: none;
+}
+html[data-skin="ember3"] #colTab svg { stroke: #af481d; }
+
+/* Inspector: frosted white edge, graphite insert, and an animated vertical light pipe. */
+html[data-skin="ember3"] #uxInsp {
+  --forge3-inspector-edge: 13px;
+  border: 1px solid #8f9faa;
+  border-left: var(--forge3-inspector-edge) solid #e5edef;
+  border-radius: 36px 0 0 18px;
+  background: linear-gradient(148deg, #f8fcfdf2, #dde8edf0);
+  box-shadow: inset 0 1px 0 #fff, -15px 0 45px #2135416e, -2px 0 7px #3c515e80;
+  padding: 0 0 0 4px;
+  color: #263840;
+}
+html[data-skin="ember3"] #uxInsp.open { backdrop-filter: blur(11px) saturate(1.15); }
+html[data-skin="ember3"] #uxInsp::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 40px auto 22px calc(5px - var(--forge3-inspector-edge));
+  width: 2px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #a54c28, #ff9a55 26%, #ffcf8b 50%, #ff8e47 71%, #ae552e);
+  box-shadow: 0 0 5px #ff8b42;
+  animation: forge3-breathe 5s ease-in-out infinite;
+  pointer-events: none;
+}
+html[data-skin="ember3"] #uxInsp .ih {
+  position: relative;
+  border-radius: 22px 0 0 5px;
+  color: #273943;
+  padding-bottom: 14px;
+  background:
+    url("./forge3-fastener.svg") right -22px top -7px / 102px auto no-repeat,
+    var(--forge3-porcelain);
+  box-shadow: inset 0 -1px 0 #8a9ca4;
+}
+html[data-skin="ember3"] #uxInsp .ih::before { display: none; }
+html[data-skin="ember3"] #uxInsp .ih::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 12px;
+  background: url("./forge3-tray.svg") center / 100% 100% no-repeat;
+  filter: none;
+  pointer-events: none;
+}
+html[data-skin="ember3"] #uxInsp .ih h3 {
+  color: #2a414c;
+  text-shadow: none;
+  letter-spacing: -.018em;
+  text-transform: none;
+}
+html[data-skin="ember3"] #uxInspS,
+html[data-skin="ember3"] #uxInspS .k { color: #4a626d; }
+html[data-skin="ember3"] #uxInsp .ibtns { filter: none; }
+html[data-skin="ember3"] #uxInsp .ih button {
+  background: var(--forge-recess);
+  color: #ffe0c8;
+  text-shadow: none;
+  border: 1px solid #627780;
+  border-radius: 5px 2px;
+  clip-path: none;
+  margin-left: 0;
+  box-shadow: inset 0 1px 0 #fff2;
+}
+html[data-skin="ember3"] #uxInsp .ih button svg { stroke: #ffad79; }
+html[data-skin="ember3"] #uxInsp .ib {
+  padding-top: 17px;
+  scrollbar-color: #9b7563 #e2ecef;
+}
+html[data-skin="ember3"] #uxInsp .chips span {
+  border: 1px solid #90a6ae;
+  color: #314e5a;
+  background: #f8fcfdcb;
+}
+html[data-skin="ember3"] #uxInsp h4 {
+  color: #8d3c1d;
+  text-shadow: none;
+  background: linear-gradient(90deg, #c4774c, transparent) left bottom / 95% 1px no-repeat;
+}
+html[data-skin="ember3"] #uxInsp dt { color: #465d66; }
+html[data-skin="ember3"] #uxInsp dd,
+html[data-skin="ember3"] #uxInsp p.note { color: #20343e; }
+html[data-skin="ember3"] #uxInsp a { color: #18546b; }
+html[data-skin="ember3"] #uxInsp .mini {
+  border: 4px solid #fcffff;
+  border-radius: 12px 3px 10px 3px;
+  box-shadow: 0 0 0 1px #8ca3ae, 0 3px 12px #233e4c37;
+  color: #ecf5fb;
+}
+html[data-skin="ember3"] #uxInsp .mini .cap { color: #c7d8df; }
+html[data-skin="ember3"] #uxInsp .mini a { color: #9edcf1; }
+html[data-skin="ember3"] #uxInsp .tier.pub { color: #226057; }
+html[data-skin="ember3"] #uxInsp .tier.priv { color: #604d82; }
+
+@keyframes forge3-breathe {
+  0%, 100% { opacity: .65; }
+  48% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="ember3"] .top::before,
+  html[data-skin="ember3"] .forge2-dock::after,
+  html[data-skin="ember3"] .charts .panel:nth-child(n):not(.panel-max)::before,
+  html[data-skin="ember3"] #uxInsp::before { animation: none; }
+  html[data-skin="ember3"] .scroll .wrap { background-image: none; }
+}
+
+@media (max-width: 1300px) {
+  html[data-skin="ember3"] .top header { background-image: linear-gradient(114deg, #fff 0 42%, #dee7ea 42.14%, #f9fbfc 42.6% 100%); }
+}
+@media (max-width: 1160px) {
+  html[data-skin="ember3"] .top .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 980px), (hover: none) and (pointer: coarse) {
+  html[data-skin="ember3"] .scroll .wrap { padding: 8px; }
+}
+@media (max-width: 680px) {
+  html[data-skin="ember3"] body[data-forge2-mobile] {
+    background: linear-gradient(145deg, #faffff, #dce7e9 58%, #ccdadd) fixed;
+  }
+  html[data-skin="ember3"] [data-forge2-mobile] .top header {
+    background: linear-gradient(115deg, #fff, #edf4f6);
+    margin-bottom: 3px;
+  }
+  html[data-skin="ember3"] [data-forge2-mobile] .top .wrap { margin-inline: 6px; }
+  html[data-skin="ember3"] [data-forge2-mobile] .kpis .kpi:first-child {
+    background: linear-gradient(150deg, #694022, #31251f);
+  }
+  html[data-skin="ember3"] [data-forge2-mobile] .charts .panel:nth-child(n):not(.panel-max) {
+    border-width: 8px 6px 7px;
+    border-radius: 15px 4px 11px 4px;
+    padding: 6px 8px 8px;
+  }
+  html[data-skin="ember3"] [data-forge2-mobile] .charts .panel:nth-child(n):not(.panel-max)::before { top: -6px; }
+  html[data-skin="ember3"] [data-forge2-mobile] .charts .panel:nth-child(n):not(.panel-max)::after { inset: -8px -6px -7px; }
+  html[data-skin="ember3"] [data-forge2-mobile] .charts .panel:not(.panel-max) h2::after {
+    top: -8px;
+    height: 17px;
+    width: 49px;
+  }
+  html[data-skin="ember3"] [data-forge2-mobile] #uxInsp {
+    --forge3-inspector-edge: 7px;
+    border-top-left-radius: 15px;
+    padding: 0;
+  }
+  html[data-skin="ember3"] [data-forge2-mobile] #uxInsp .ih {
+    background: var(--forge3-porcelain);
+  }
+  html[data-skin="ember3"] [data-forge2-mobile] #uxInsp .mini { border-color: #fafefe; }
+  html[data-skin="ember3"] .forge2-mobile-toolbar {
+    border-top: 1px solid #fff;
+    box-shadow: 0 -2px 0 #e78d60, 0 -5px 11px #29465549;
+  }
+  html[data-skin="ember3"] .forge2-mobile-sheet {
+    border-color: #9eafb7;
+    border-top-color: #fa9459;
+  }
+}
+
+/* Sector index: a bright product face with the same replaceable optical module. */
+html[data-skin="ember3"] .forge2-landing {
+  background:
+    repeating-linear-gradient(0deg, #8ca5b41a 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, #8ca5b41a 0 1px, transparent 1px 60px),
+    radial-gradient(ellipse at 36% 10%, #fcfeff, #dee8ec 63%, #b5c6cf);
+}
+html[data-skin="ember3"] .forge2-index-chassis {
+  border: 1px solid #98adb7;
+  border-radius: 35px 10px 34px 8px;
+  background: var(--forge3-porcelain);
+  box-shadow: inset 0 2px 0 #fff, inset 0 -4px 0 #9eafb5, 0 21px 38px #3149574d, 0 4px 8px #324d5959;
+}
+html[data-skin="ember3"] .forge2-index-chassis::after { background-image: url("./forge3-bridge.svg"); }
+html[data-skin="ember3"] .forge2-index-brow,
+html[data-skin="ember3"] .forge2-home footer { color: #405761; }
+html[data-skin="ember3"] .forge2-index-brow a { border-color: #92a6ae; color: #3b5561; }
+html[data-skin="ember3"] .forge2-index-deck { border-color: #8b9da7; }
+html[data-skin="ember3"] .forge2-index-screen {
+  background:
+    repeating-linear-gradient(90deg, #a2d6e215 0 1px, transparent 1px 27px),
+    repeating-linear-gradient(0deg, #a2d6e215 0 1px, transparent 1px 27px),
+    radial-gradient(ellipse at 9% 5%, #314653, #15242c 62%, #0c161d);
+}
+html[data-skin="ember3"] .forge2-index-mechanics {
+  position: relative;
+  border-color: #9fb0b8;
+  background:
+    url("./forge3-fastener.svg") left top / 102px auto no-repeat,
+    var(--forge3-flange);
+}
+html[data-skin="ember3"] .forge2-index-mechanics img {
+  content: url("./forge3-armature.svg");
+  width: min(100%, 260px);
+  max-height: 310px;
+  object-fit: contain;
+  filter: drop-shadow(3px 9px 6px #40555e45);
+}
+html[data-skin="ember3"] .forge2-index-channel::before { background: var(--forge3-energy); }
+html[data-skin="ember3"] .forge2-index-vents {
+  background: repeating-linear-gradient(105deg, #53646c 0 4px, #a5b3b9 4px 5px, #dde6ea 5px 7px);
+}

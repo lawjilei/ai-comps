@@ -47,7 +47,7 @@
   }
 
   function sync() {
-    const active = width.matches && forge.dataset.skin === "ember2";
+    const active = width.matches && ["ember2", "ember3"].includes(forge.dataset.skin);
     document.body.toggleAttribute("data-forge2-mobile", active);
     if (!active && sheet.open) {
       sheet.close();

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="42" viewBox="0 0 1440 42" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".3" stop-color="#f8fafb"/><stop offset=".62" stop-color="#e9eced"/><stop offset=".83" stop-color="#d4d9da"/><stop offset="1" stop-color="#829095"/>
+    </linearGradient>
+    <linearGradient id="liner" x2="0" y2="1">
+      <stop stop-color="#879396"/><stop offset=".35" stop-color="#3a454a"/><stop offset="1" stop-color="#20292e"/>
+    </linearGradient>
+    <linearGradient id="light">
+      <stop stop-color="#aa3c08"/><stop offset=".23" stop-color="#ff7923"/><stop offset=".53" stop-color="#ffcc90"/><stop offset=".8" stop-color="#ff8b32"/><stop offset="1" stop-color="#b2440f"/>
+    </linearGradient>
+    <pattern id="grille" width="6" height="8" patternUnits="userSpaceOnUse">
+      <path d="m0 8 5-8" stroke="#657075" stroke-width="2"/>
+      <path d="m3 8 5-8" stroke="#e9edef" stroke-width=".75"/>
+    </pattern>
+    <g id="screw"><circle r="4.8" fill="#aab1b3" stroke="#fff"/><circle r="2.8" fill="#606b71"/><path d="m-1.6 0 3.2 0" stroke="#303940"/></g>
+  </defs>
+  <path d="M0 0h1440v11h-148l-19 13h-152l-29 17H341l-23-13H150l-20-15H0Z" fill="url(#shell)" stroke="#8e999e"/>
+  <path d="M0 1h131l20 15h166l24 13h750l31-17h149l20-12h149v6h-146l-21 14h-152l-27 16H338l-24-13H149L127 8H0Z" fill="url(#liner)"/>
+  <path d="M0 5h129l21 15h167l24 13h751l29-17h152l19-12h148" fill="none" stroke="url(#light)" stroke-width="2.5"/>
+  <path d="M170 24h140m824-3h126M363 39h207m302 0h196" fill="none" stroke="#fff" stroke-width="1.2"/>
+  <path d="M24 8h57v4H24zm1335-1h57v4h-57zM476 25h93v4h-93zm396 0h93v4h-93z" fill="url(#grille)"/>
+  <use href="#screw" x="107" y="7"/><use href="#screw" x="1325" y="6"/>
+</svg>
