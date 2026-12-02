@@ -371,6 +371,19 @@ html[data-skin="hookem1"] .forge2-index-brow {
   padding: 8px 10px 8px 13px;
   color: #fff0d8;
 }
+html[data-skin="hookem1"] .forge2-index-brow > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+html[data-skin="hookem1"] .forge2-index-brow > span::before {
+  content: "";
+  flex: 0 0 24px;
+  height: 24px;
+  border: 1px solid #ffdaaa70;
+  border-radius: 2px;
+  background: url("./hookem-mark.svg") center / contain no-repeat;
+}
 html[data-skin="hookem1"] .forge2-index-brow a {
   color: #fff5e8;
   border-color: #ffdaa57d;

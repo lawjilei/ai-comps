@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="tile" x2=".7" y2="1">
-      <stop stop-color="#fff5df"/>
-      <stop offset="1" stop-color="#e0b487"/>
-    </linearGradient>
-  </defs>
-  <path d="M13 3h38l10 10v38L51 61H13L3 51V13z" fill="url(#tile)" stroke="#f9dfbb" stroke-width="1.5"/>
-  <path d="M15 7h34l8 8v34l-8 8H15l-8-8V15z" fill="none" stroke="#9d511f" stroke-opacity=".64"/>
-  <path d="M11 23c4.2 5.9 9.1 9.8 16.7 9.8m24.9-9.8c-4.2 5.9-9.1 9.8-16.7 9.8" fill="none" stroke="#964412" stroke-width="2" stroke-linecap="round"/>
-  <path d="M25 47h14V26h-2v-9h-2v-3h-6v3h-2v9h-2z" fill="#93420e"/>
-  <circle cx="32" cy="22" r="2.4" fill="#f9ddb6"/>
-  <path d="M29 32v10m6-10v10M20 48h24" fill="none" stroke="#d9a06d" stroke-width="1.1" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 554">
+  <path fill="#b75400" d="M0 0h554v554H0z"/>
+  <path fill="#fff" d="
+    M104 187c18-2 32 1 48 8 25 11 55 35 76 38
+    10 1 19-5 28-6 5-1 7 2 11 1 5-1 7-1 11 0 4 1 7-2 11-1
+    4 1 7 0 11-1 8 0 18 7 27 7 23-2 52-26 78-38 16-7 30-10 47-8
+    5 1 6 5 3 9-2 2-6 1-11 1-15 0-25 4-35 9
+    -19 12-41 33-63 45 6 3 13 7 17 10 4 4 0 7-5 9
+    -13 7-22 1-32-3-3-1-5 0-5 3-1 18-8 26-14 38
+    -7 14-4 24-2 34 2 9-1 13-6 18-4 4-8 8-14 8h-13
+    c-7-1-10-4-15-9-4-4-5-7-4-14 2-10 5-23 2-32
+    -5-13-14-23-15-41 0-5-2-6-6-4-10 4-19 9-32 2
+    -6-3-10-6-6-10 4-3 12-7 18-10-24-11-49-31-72-44
+    -10-6-23-9-37-9-5 0-7 1-8-3-1-4 3-7 7-7z"/>
 </svg>
