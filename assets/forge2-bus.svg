@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="32" viewBox="0 0 1440 32" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#918980"/><stop offset=".22" stop-color="#f0eadd"/><stop offset=".6" stop-color="#b0a699"/><stop offset=".82" stop-color="#e9dfd0"/><stop offset="1" stop-color="#77716a"/>
+    </linearGradient>
+    <linearGradient id="energy">
+      <stop stop-color="#7a2b0a"/><stop offset=".32" stop-color="#ff7b23"/><stop offset=".57" stop-color="#ffd393"/><stop offset=".79" stop-color="#ff8f32"/><stop offset="1" stop-color="#70270a"/>
+    </linearGradient>
+    <pattern id="vent" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="m0 7 4-7" stroke="#92908a" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path d="M0 0h1440v15h-178l-17 10h-234q-14 0-26 6H460l-22-6H190l-17-10H0Z" fill="url(#shell)" stroke="#544b43"/>
+  <path d="M0 3h172l21 12h222l38 10h530l24-10h238l21-12h174v6h-172l-21 12h-236l-25 10H450l-39-10H191L170 9H0Z" fill="#272523"/>
+  <path d="M0 6h171l22 12h220l39 10h533l24-10h237l21-12h173" fill="none" stroke="url(#energy)" stroke-width="3"/>
+  <path d="M245 18h85m223 10h335m240-10h80" stroke="#ffbb72" stroke-width=".8" opacity=".8"/>
+  <path d="M29 8h82v5H29zm1300 0h82v5h-82zM505 20h90v5h-90zm344 0h90v5h-90z" fill="url(#vent)"/>
+  <path d="M601 21h242" stroke="#534c45" stroke-width="3" stroke-dasharray="3 4"/>
+  <path d="M194 24h217m600 0h233" stroke="#f8efe0" opacity=".8"/>
+</svg>

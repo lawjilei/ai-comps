@@ -9,10 +9,60 @@ h1{margin:0 0 6px;font-size:1.3rem}p{color:var(--muted);margin:0 0 18px;font-siz
 a{display:block;color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px}
 a:hover{border-color:var(--accent)}a small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
 .foot{color:var(--muted);font-size:.75rem;margin-top:14px}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="assets/ember-forge-2.css">
+<script>
+  function setIndexSkin() {
+    if (location.hash === '#v-ember2-standard') document.documentElement.dataset.skin = 'ember2';
+    else delete document.documentElement.dataset.skin;
+  }
+  setIndexSkin();
+  window.addEventListener('hashchange', setIndexSkin);
+</script>
+</head><body class="forge2-landing">
 <div class="card"><h1>AI Infrastructure Comps</h1><p>Deal comps compiled from public filings and press releases.</p>
 <a href="colo/">Colo lease comps<small>Data center powered-shell / colocation leases: rent, NOI, NPV, capex, site map</small></a>
 <a href="neocloud/">Neocloud comps<small>GPU cloud contracts: $/GPU-hr, ARR/MW, NOI, XIRR, site map</small></a>
 <a href="btm-power/">BTM power comps<small>Behind-the-meter power deals: MW, term, $/kW, implied $/kW-month, all-in $/MWh vs grid, site map</small></a>
 <div class="foot">&copy; @HLJ Capital Advisors LLC</div></div>
+<main class="forge2-home" hidden>
+  <div class="forge2-index-chassis">
+    <div class="forge2-index-brow">
+      <span>HLJ Capital Advisors</span>
+      <a href="./#default">Classic index</a>
+    </div>
+    <div class="forge2-index-deck">
+      <div class="forge2-index-screen">
+        <div class="forge2-index-copy">
+          <div class="forge2-index-label">Ember Forge 2</div>
+          <h1>AI Infrastructure<br>Comps</h1>
+          <p>Deal comps compiled from public filings and press releases.</p>
+        </div>
+        <nav class="forge2-index-sectors" aria-label="Market dashboards">
+          <a href="colo/#v-ember2-standard">
+            <svg aria-hidden="true"><use href="assets/forge2-sectors.svg#colo"></use></svg>
+            <span><strong>Colocation</strong><small>Powered-shell leases, rent, NOI, NPV, capex, and site map</small></span>
+            <span aria-hidden="true" class="forge2-sector-arrow"></span>
+          </a>
+          <a href="neocloud/#v-ember2-standard">
+            <svg aria-hidden="true"><use href="assets/forge2-sectors.svg#cloud"></use></svg>
+            <span><strong>Neocloud</strong><small>GPU cloud contracts, $/GPU-hr, ARR/MW, NOI, XIRR, and site map</small></span>
+            <span aria-hidden="true" class="forge2-sector-arrow"></span>
+          </a>
+          <a href="btm-power/#v-ember2-standard">
+            <svg aria-hidden="true"><use href="assets/forge2-sectors.svg#power"></use></svg>
+            <span><strong>BTM Power</strong><small>Behind-the-meter power deals, MW, term, implied pricing, and site map</small></span>
+            <span aria-hidden="true" class="forge2-sector-arrow"></span>
+          </a>
+        </nav>
+      </div>
+      <div class="forge2-index-mechanics" aria-hidden="true">
+        <span class="forge2-index-channel"></span>
+        <img src="assets/forge2-rotor.svg" alt="" width="240" height="240">
+        <span class="forge2-index-vents"></span>
+      </div>
+    </div>
+  </div>
+  <footer>&copy; @HLJ Capital Advisors LLC</footer>
+</main>
 </body></html>
