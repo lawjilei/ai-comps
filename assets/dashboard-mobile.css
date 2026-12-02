@@ -289,7 +289,10 @@ html[data-skin] .forge2-sheet-controls .sharepop { position: static; max-width: 
 }
 
 /* Fixed Forge 1 rails dock to their panels when the shared toolbar is present. */
-html[data-skin="ember1"] [data-forge2-mobile] .top { margin-bottom: 18px; }
+html[data-skin="ember1"] [data-forge2-mobile] .top {
+  padding-block: 0 5px;
+  margin-bottom: 16px;
+}
 html[data-skin="ember1"] [data-forge2-mobile] .bottom { margin-top: 12px; padding-top: 8px; }
 html[data-skin="ember1"] [data-forge2-mobile] :is(.top, .bottom) > .con-rail {
   position: absolute;
@@ -302,6 +305,8 @@ html[data-skin="ember1"] [data-forge2-mobile] .kpis :is(.kpi, .kpi:nth-child(eve
 html[data-skin="ember1"] [data-forge2-mobile] .kpis .kpi::after { inset: -4px; }
 html[data-skin="ember1"] [data-forge2-mobile] .kpis .kpi > .lbl::before { display: none; }
 html[data-skin="ember1"] [data-forge2-mobile] .charts .panel:not(.panel-max)::before { display: none; }
+html[data-skin="ember1"] [data-forge2-mobile] .panel h2 { padding: 1px 0 5px 14px; }
+html[data-skin="ember1"] [data-forge2-mobile] .panel h2 .hint { font-size: .7rem; }
 
 html:is([data-skin="ember2"], [data-skin="ember3"]) [data-forge2-mobile] .top .wrap { padding: 0; }
 html:is([data-skin="ember2"], [data-skin="ember3"]) [data-forge2-mobile] #meta { color: #54483f; }
