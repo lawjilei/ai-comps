@@ -1,0 +1,167 @@
+/* Data dashboard index variants. Each palette mirrors its dashboard. */
+html[data-skin="dark1"] {
+  --index-backdrop: radial-gradient(ellipse at 22% 12%, #293b5a, #101a2d 52%, #080d17);
+  --index-shell: linear-gradient(150deg, #273955, #152039 60%, #10192b);
+  --index-screen: #101a2b;
+  --index-key: linear-gradient(165deg, #20304a, #141f34);
+  --index-ink: #edf3ff;
+  --index-muted: #b3bfd0;
+  --index-border: #405572;
+  --index-accent: #8dcff8;
+  --index-glow: #479ff632;
+  --index-depth: 0 14px 40px #020710a6;
+}
+html[data-skin="dark2"] {
+  --index-backdrop: radial-gradient(ellipse at 23% 9%, #362d20, #191b20 52%, #0e0f12);
+  --index-shell: linear-gradient(155deg, #35383d, #212329 60%, #15171a);
+  --index-screen: #17191d;
+  --index-key: linear-gradient(165deg, #2b2b2c, #1e1f23);
+  --index-ink: #f3f2ed;
+  --index-muted: #bdc0c4;
+  --index-border: #4d4b45;
+  --index-accent: #f2c171;
+  --index-glow: #e6a74d36;
+  --index-depth: 0 14px 40px #050506bb;
+}
+html[data-skin="light1"] {
+  color-scheme: light;
+  --index-backdrop: radial-gradient(ellipse at 23% 10%, #fff, #e7eef6 62%, #dce6ef);
+  --index-shell: linear-gradient(155deg, #fcfdff, #e9eff6 63%, #e1e9f4);
+  --index-screen: #fbfdff;
+  --index-key: linear-gradient(165deg, #fff, #f1f6fa);
+  --index-ink: #162033;
+  --index-muted: #53657a;
+  --index-border: #b8c7d8;
+  --index-accent: #147775;
+  --index-glow: #5fada030;
+  --index-depth: 0 14px 40px #344d701f;
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-landing {
+  background:
+    repeating-linear-gradient(0deg, #91a8c014 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, #91a8c014 0 1px, transparent 1px 40px),
+    var(--index-backdrop);
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"], [data-skin="ember1"]) .forge2-landing * {
+  box-sizing: border-box;
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"], [data-skin="ember1"]) .card,
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-mechanics { display: none; }
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-home {
+  display: block;
+  width: min(850px, 100%);
+  min-width: 0;
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-chassis {
+  padding: 8px 9px 11px;
+  background: var(--index-shell);
+  border: 1px solid var(--index-border);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 #ffffff25, var(--index-depth);
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-chassis::after {
+  inset: auto 13px 3px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--index-accent), transparent);
+  opacity: .65;
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-brow {
+  padding: 1px 5px 8px;
+  color: var(--index-ink);
+  gap: 8px;
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-brow a {
+  color: var(--index-ink);
+  background: var(--index-key);
+  border-color: var(--index-border);
+  text-align: center;
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-deck {
+  display: block;
+  border-color: var(--index-border);
+  border-radius: 7px;
+  box-shadow: none;
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-screen {
+  padding: clamp(17px, 4.6vw, 46px);
+  background: radial-gradient(ellipse at 10% 0, var(--index-glow), transparent 70%), var(--index-screen);
+  box-shadow: none;
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-copy {
+  border-color: var(--index-accent);
+  padding-left: 12px;
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-copy h1 { color: var(--index-ink); }
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) :is(.forge2-index-copy p, .forge2-index-sectors small, .forge2-home footer) {
+  color: var(--index-muted);
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) :is(.forge2-index-label, .forge2-index-sectors svg) { color: var(--index-accent); }
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-sector-arrow { border-color: var(--index-accent); }
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-sectors a {
+  color: var(--index-ink);
+  background: var(--index-key);
+  border-color: var(--index-border);
+  border-radius: 5px;
+}
+html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) :is(.forge2-index-sectors a, .forge2-index-brow a):is(:hover, :focus-visible) {
+  border-color: var(--index-accent);
+  box-shadow: 0 0 9px var(--index-glow);
+}
+@media (min-width: 850px) {
+  html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-screen {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+  }
+  html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-copy h1 { font-size: clamp(2.2rem, 3.9vw, 3.8rem); }
+  html:is([data-skin="dark1"], [data-skin="dark2"], [data-skin="light1"]) .forge2-index-sectors { margin-top: 0; }
+}
+
+/* The first Forge keeps its ivory chassis and blue optics. */
+html[data-skin="ember1"] {
+  --forge-ivory: linear-gradient(160deg, #fffef7, #dad5c7 57%, #adab9f 94%);
+  --forge-glass: linear-gradient(156deg, #203038, #111b24 57%, #0e171c);
+  --forge-energy: linear-gradient(90deg, #244961, #6cddff 48%, #ecfaff 58%, #379ac3);
+}
+html[data-skin="ember1"] .forge2-landing {
+  background:
+    radial-gradient(ellipse at 66% 20%, #38627c75, transparent 71%),
+    repeating-linear-gradient(0deg, #74c9f51a 0 1px, transparent 1px 43px),
+    repeating-linear-gradient(90deg, #74c9f514 0 1px, transparent 1px 43px), #131d27;
+}
+html[data-skin="ember1"] .forge2-home { display: block; width: min(980px, 100%); min-width: 0; }
+html[data-skin="ember1"] .forge2-index-chassis {
+  border-color: #b3b1a5;
+  box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 #7b827f, 0 13px 36px #000b, 0 0 18px #53cbff44;
+}
+html[data-skin="ember1"] .forge2-index-deck { border-color: #9ba5a4; }
+html[data-skin="ember1"] .forge2-index-screen {
+  background:
+    radial-gradient(ellipse at 10% 17%, #29536980, transparent 75%),
+    repeating-linear-gradient(0deg, #91b9cc0b 0 1px, transparent 1px 23px), #101c26;
+  box-shadow: inset 0 0 0 2px #456778, inset 0 0 20px #040e18aa;
+}
+html[data-skin="ember1"] .forge2-index-copy { border-color: #6bd5ff; }
+html[data-skin="ember1"] .forge2-index-label { color: #ffd6a3; }
+html[data-skin="ember1"] .forge2-index-sectors a { border-color: #3f687f; border-left-color: #6ac9ec; }
+html[data-skin="ember1"] .forge2-index-sectors a:is(:hover, :focus-visible) {
+  background: linear-gradient(155deg, #294152, #152638);
+  border-color: #8fddff;
+}
+html[data-skin="ember1"] .forge2-index-sectors svg { color: #a7e7ff; }
+html[data-skin="ember1"] .forge2-index-mechanics {
+  background:
+    url("./forge2-hardware.svg") right center / 19px 90px repeat-y,
+    radial-gradient(ellipse at center, #789fae79, transparent 67%),
+    var(--forge-ivory);
+}
+html[data-skin="ember1"] .forge2-index-mechanics img {
+  content: url("./ember1-index-core.svg");
+  width: min(100%, 215px);
+  filter: drop-shadow(0 7px 7px #17263178) drop-shadow(0 0 9px #56c6eb78);
+}
+html[data-skin="ember1"] .forge2-index-channel::before { box-shadow: 0 0 8px #77d8ff; }
+@media (max-width: 680px) {
+  html[data-skin="ember1"] .forge2-index-mechanics { grid-template-columns: 1fr 83px 1fr; }
+}

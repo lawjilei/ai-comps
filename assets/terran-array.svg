@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330">
+  <defs>
+    <linearGradient id="light-alloy" x2=".66" y2="1">
+      <stop stop-color="#c2cacf"/>
+      <stop offset=".14" stop-color="#7f909b"/>
+      <stop offset=".32" stop-color="#424f59"/>
+      <stop offset=".51" stop-color="#263039"/>
+      <stop offset=".72" stop-color="#596a75"/>
+      <stop offset=".89" stop-color="#27333c"/>
+      <stop offset="1" stop-color="#788994"/>
+    </linearGradient>
+    <linearGradient id="dark-alloy" x2=".1" y2="1">
+      <stop stop-color="#697982"/>
+      <stop offset=".24" stop-color="#334049"/>
+      <stop offset=".65" stop-color="#141d23"/>
+      <stop offset="1" stop-color="#36444c"/>
+    </linearGradient>
+    <linearGradient id="hose" x2="0" y2="1">
+      <stop stop-color="#172229"/>
+      <stop offset=".31" stop-color="#77878d"/>
+      <stop offset=".55" stop-color="#3d4d56"/>
+      <stop offset="1" stop-color="#0c141a"/>
+    </linearGradient>
+    <linearGradient id="signal" x2="0" y2="1">
+      <stop stop-color="#ffe5a6"/>
+      <stop offset=".32" stop-color="#ffc86c"/>
+      <stop offset=".67" stop-color="#c98030"/>
+      <stop offset="1" stop-color="#70371b"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".36" cy=".36" r=".8">
+      <stop stop-color="#215340"/>
+      <stop offset=".46" stop-color="#102d26"/>
+      <stop offset=".8" stop-color="#061413"/>
+      <stop offset="1" stop-color="#02080a"/>
+    </radialGradient>
+    <linearGradient id="reflection" x2=".6" y2=".95">
+      <stop stop-color="#d0fff2" stop-opacity=".37"/>
+      <stop offset=".41" stop-color="#8ff5dc" stop-opacity=".115"/>
+      <stop offset=".42" stop-color="#3a9c98" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#366e70" stop-opacity=".055"/>
+      <stop offset="1" stop-color="#4fa0a8" stop-opacity=".26"/>
+    </linearGradient>
+    <pattern id="hazard" width="19" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)">
+      <path d="M0 0h19v12H0z" fill="#151a1f"/>
+      <path d="M0 0h8v12H0z" fill="#a68536"/>
+    </pattern>
+    <pattern id="grate" width="8" height="18" patternUnits="userSpaceOnUse">
+      <path d="M1 2h3v13H1z" fill="#080d11"/>
+      <path d="M4 2v13" stroke="#62737c" stroke-width="1"/>
+    </pattern>
+    <clipPath id="screen">
+      <circle cx="180" cy="161" r="79"/>
+    </clipPath>
+    <g id="bolt">
+      <circle r="8" fill="#121b23" stroke="#8c9ba1" stroke-width="1"/>
+      <circle r="5.5" fill="url(#light-alloy)" stroke="#070e13" stroke-width="1"/>
+      <path d="m-3 1 6-2" stroke="#101920" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <path d="M58 81C7 81 8 128 13 173l9 41c5 21 18 28 39 28m239-161c53 0 52 47 47 92l-9 41c-5 21-18 28-39 28" fill="none" stroke="#050a0e" stroke-width="25"/>
+  <path d="M58 81C7 81 8 128 13 173l9 41c5 21 18 28 39 28m239-161c53 0 52 47 47 92l-9 41c-5 21-18 28-39 28" fill="none" stroke="url(#hose)" stroke-width="20"/>
+  <path d="M58 81C7 81 8 128 13 173l9 41c5 21 18 28 39 28m239-161c53 0 52 47 47 92l-9 41c-5 21-18 28-39 28" fill="none" stroke="#111b21" stroke-width="19" stroke-dasharray="2.2 5.4"/>
+  <path d="M57 35l35-23h176l35 23 25 35v182l-30 36-28 23H90l-28-23-30-36V70z" fill="#101920" stroke="#070c11" stroke-width="6"/>
+  <path d="M60 38l33-25h174l33 25 24 34v178l-28 35-30 22H94l-30-22-28-35V72z" fill="url(#light-alloy)" stroke="#83939a" stroke-width="1.5"/>
+  <path d="M66 45l29-22h170l29 22 20 30v170l-25 31-26 21H97l-26-21-25-31V75z" fill="url(#dark-alloy)" stroke="#14212a" stroke-width="2"/>
+  <path d="M75 55l25-22h160l25 22 18 26v154l-22 31-25 20H104l-25-20-22-31V81z" fill="#121d24" stroke="#6f818a" stroke-width="1"/>
+  <path d="M90 61l17-13h146l17 13v12H90zM86 250h188l-18 25H104z" fill="url(#grate)" stroke="#475761" stroke-width="1.1"/>
+  <path d="M48 87h24l13 21v104l-15 18H48zm264 0h-24l-13 21v104l15 18h22z" fill="url(#light-alloy)" stroke="#26373e" stroke-width="1.1"/>
+  <path d="M50 98h18l9 14v93l-11 14H50zm260 0h-18l-9 14v93l11 14h16z" fill="#18262e" stroke="#788a90" stroke-width=".8"/>
+  <path d="M53 115h8v64h-8zm246 0h8v64h-8z" fill="url(#grate)"/>
+  <path d="M54 191h15v12H54zm237 0h15v12h-15z" fill="url(#signal)" stroke="#151717" stroke-width="2"/>
+  <circle cx="180" cy="161" r="101" fill="#12191e" stroke="#819097" stroke-width="1.2"/>
+  <circle cx="180" cy="161" r="95" fill="url(#light-alloy)" stroke="#060b0d" stroke-width="2.5"/>
+  <circle cx="180" cy="161" r="88" fill="#15262b" stroke="#a3b1b3" stroke-width="1.1"/>
+  <circle cx="180" cy="161" r="84" fill="none" stroke="#79918e" stroke-width="2" stroke-dasharray="1 8.1"/>
+  <circle cx="180" cy="161" r="79" fill="url(#glass)" stroke="#071214" stroke-width="2"/>
+  <g clip-path="url(#screen)">
+    <path d="M99 161h162m-81-83v165M109 119h142m-143 84h145M137 84v154m85-150v146" fill="none" stroke="#9ffbd2" opacity=".2" stroke-width=".7"/>
+    <g fill="none" stroke="#7ff5c2" stroke-width=".75" opacity=".58">
+      <circle cx="180" cy="161" r="24"/>
+      <circle cx="180" cy="161" r="51"/>
+      <circle cx="180" cy="161" r="73"/>
+      <path d="m105 170 22-11 17 4 20-25 21-3 17-23 15 2 27-18m-137 90 28-9 17 6 21-26 17-1 27-22 29-7m-132 75 22-8 16 5 29-24 14-2 25-17 27-4"/>
+      <path d="m113 225 40-10 29-25h18l26-20 31-1" opacity=".5"/>
+    </g>
+    <path d="M180 161 252 104a90 90 0 0 1 16 54z" fill="#63ffb4" fill-opacity=".19"/>
+    <path d="m180 161 72-57" stroke="#7dfdc7" stroke-width=".85" opacity=".75"/>
+    <circle cx="149" cy="140" r="2.4" fill="#caffe4"/>
+    <circle cx="214" cy="126" r="2.9" fill="#b5ffd6"/>
+    <circle cx="220" cy="177" r="3.2" fill="#96fdbb"/>
+    <circle cx="157" cy="196" r="2.3" fill="#e5cd84"/>
+    <circle cx="180" cy="161" r="2" fill="#cfeede"/>
+    <circle cx="180" cy="161" r="80" fill="url(#reflection)"/>
+  </g>
+  <path d="M163 55h34m-34 211h34M74 143v36m212-36v36" stroke="#d4bd7d" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M114 279h132l-12 13H126z" fill="url(#hazard)" stroke="#858076" stroke-width=".8"/>
+  <use href="#bolt" x="66" y="70"/>
+  <use href="#bolt" x="294" y="70"/>
+  <use href="#bolt" x="75" y="250"/>
+  <use href="#bolt" x="285" y="250"/>
+  <use href="#bolt" x="101" y="30"/>
+  <use href="#bolt" x="259" y="30"/>
+  <path d="M126 22h108m-82 281h56" stroke="#acb8bc" stroke-width=".8" opacity=".6"/>
+</svg>

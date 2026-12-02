@@ -18,16 +18,13 @@
     </button>`;
   display.after(desktop);
 
-  const index = desktop.querySelector("a");
-  function updateIndex() {
-    const skin = document.documentElement.dataset.skin;
-    index.href = ["ember2", "ember3", "term1"].includes(skin) ? "../#v-" + skin + "-standard" : "../";
-  }
-
   const toolbar = document.createElement("nav");
   toolbar.className = "forge2-mobile-toolbar";
   toolbar.setAttribute("aria-label", "Dashboard controls");
   toolbar.innerHTML = `
+    <a class="dashboard-index-link" href="../">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 11 8.5-7 8.5 7M6 10v9.5h12V10m-8 9.5v-5h4v5"/></svg>Index
+    </a>
     <button type="button" data-action="charts">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l4-5 4 2 4-6"/></svg>Charts
     </button>
@@ -40,6 +37,13 @@
     <button type="button" data-action="display" aria-haspopup="dialog" aria-controls="forge2-mobile-sheet">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 4v4m6 2v4M9 16v4"/></svg>Display
     </button>`;
+
+  const indexLinks = [desktop.querySelector(".dashboard-index-link"), toolbar.querySelector(".dashboard-index-link")];
+  function updateIndex() {
+    const skin = document.documentElement.dataset.skin;
+    const href = skin ? "../#v-" + skin + "-standard" : "../";
+    for (const link of indexLinks) link.href = href;
+  }
 
   const sheet = document.createElement("dialog");
   sheet.id = "forge2-mobile-sheet";

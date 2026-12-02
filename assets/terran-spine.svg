@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 45" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="outer" x2="0" y2="1">
+      <stop stop-color="#98a6ac"/>
+      <stop offset=".18" stop-color="#51616d"/>
+      <stop offset=".52" stop-color="#27333b"/>
+      <stop offset=".74" stop-color="#4a5964"/>
+      <stop offset="1" stop-color="#172029"/>
+    </linearGradient>
+    <linearGradient id="socket" x2="0" y2="1">
+      <stop stop-color="#667780"/>
+      <stop offset=".27" stop-color="#42535d"/>
+      <stop offset="1" stop-color="#18262d"/>
+    </linearGradient>
+    <linearGradient id="tube" x2="0" y2="1">
+      <stop stop-color="#1d2c33"/>
+      <stop offset=".39" stop-color="#aec0c2"/>
+      <stop offset=".55" stop-color="#607478"/>
+      <stop offset="1" stop-color="#11191f"/>
+    </linearGradient>
+    <linearGradient id="lit" x2="0" y2="1">
+      <stop stop-color="#cef6da"/>
+      <stop offset=".23" stop-color="#8be4af"/>
+      <stop offset=".76" stop-color="#43785c"/>
+      <stop offset="1" stop-color="#142d23"/>
+    </linearGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#ffe4b7"/>
+      <stop offset=".32" stop-color="#db9e58"/>
+      <stop offset="1" stop-color="#7b3f22"/>
+    </linearGradient>
+    <pattern id="rings" width="6" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0v8m5-8v8" stroke="#1f2d33" stroke-width="1.35"/>
+      <path d="M1 1v6" stroke="#c4cfd1" stroke-opacity=".45" stroke-width=".45"/>
+    </pattern>
+    <g id="pins">
+      <circle r="3.8" fill="#111a20" stroke="#778995" stroke-width=".8"/>
+      <path d="m-1.5 1.4 3-2.8" stroke="#8b9798" stroke-width="1"/>
+    </g>
+  </defs>
+  <path d="m0 15 21-8h75l18 5h26l12-8h128l12 8h26l18-5h75l21 8v15l-21 8h-75l-18-5h-26l-12 8H152l-12-8h-26l-18 5H21L0 30z" fill="#04080b" stroke="#050b0e" stroke-width="2"/>
+  <path d="m1 15 20-8h75l18 5h26l12-8h128l12 8h26l18-5h75l20 8v15l-20 8h-75l-18-5h-26l-12 8H152l-12-8h-26l-18 5H21L1 30z" fill="url(#outer)" stroke="#657780" stroke-width=".8"/>
+  <path d="M7 16l15-6h72l19 5h28l13-8h124l13 8h28l19-5h72l15 6M8 30l15 5h70l20-5h26l16 8h122l16-8h26l20 5h70l15-5" fill="none" stroke="#96a7ab" stroke-opacity=".58" stroke-width=".8"/>
+  <path d="M34 14h58l14 6h29v6h-32l-13 6H34l-8-5v-8zm364 0h-58l-14 6h-29v6h32l13 6h56l8-5v-8z" fill="#0b1419" stroke="#10171d" stroke-width="1.2"/>
+  <path d="M38 20h56l13 4H38zm356 0h-56l-13 4h69z" fill="url(#tube)" stroke="#283b41" stroke-width=".5"/>
+  <path d="M38 20h56l13 4H38zm356 0h-56l-13 4h69z" fill="url(#rings)"/>
+  <path d="m139 16 17-7h120l17 7v12l-17 8H156l-17-8z" fill="url(#socket)" stroke="#87989e" stroke-width=".8"/>
+  <path d="m146 17 13-5h114l13 5v10l-13 6H159l-13-6z" fill="#0a1318" stroke="#101b1f" stroke-width="1.2"/>
+  <path d="m184 17h64l8 6-8 5h-64l-8-5z" fill="#102820" stroke="#58776d" stroke-width=".75"/>
+  <path d="M191 21h50v4h-50z" fill="url(#lit)"/>
+  <path d="M192 21h49v4h-49" stroke="#111f1b" stroke-width="4" stroke-dasharray="1 4" stroke-dashoffset="3" fill="none"/>
+  <path d="M154 21h13v4h-13zm111 0h13v4h-13z" fill="url(#amber)"/>
+  <path d="M115 18h16m-16 11h16m170-11h16m-16 11h16" stroke="#6e811e" stroke-width=".6" opacity=".4"/>
+  <use href="#pins" x="19" y="22.5"/>
+  <use href="#pins" x="413" y="22.5"/>
+</svg>

@@ -130,7 +130,7 @@ html[data-skin="term1"] :is(.dashboard-desktop-controls :is(a,button), .pmax, .m
 html[data-skin="term1"] :is(.dashboard-desktop-controls :is(a,button), .pmax, .map-ctl button, .sharebtn, .skin button, :where(#uxInsp) .ih button):is(:hover, :focus-visible) {
   border-color: #cc9a6c;
 }
-html[data-skin="term1"] :is(.forge2-mobile-toolbar button, .forge2-sheet-heading button, .seg button.on, .seg2 button.on) {
+html[data-skin="term1"] :is(.forge2-mobile-toolbar :is(button, a), .forge2-sheet-heading button, .seg button.on, .seg2 button.on) {
   background-image: linear-gradient(180deg, #ffffff20, transparent 50%, #00000015);
   box-shadow: var(--term-key-depth);
 }

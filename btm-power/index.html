@@ -426,7 +426,7 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
 <script>
 /* Skins. Selection and custom names are kept in this browser (localStorage) under keys shared by all three pages. */
 (function () {
-  var SKINS = [{ id: "dark1", name: "Dark Theme 1" }, { id: "dark2", name: "Dark Theme 2" }, { id: "light1", name: "Light Theme 1" }, { id: "term1", name: "Terminal Dark 1" }, { id: "ember1", name: "Ember Forge 1" }, { id: "ember2", name: "Ember Forge 2" }, { id: "ember3", name: "Ember Forge 3" }];
+  var SKINS = [{ id: "dark1", name: "Dark Theme 1" }, { id: "dark2", name: "Dark Theme 2" }, { id: "light1", name: "Light Theme 1" }, { id: "term1", name: "Terminal Dark 1" }, { id: "ember1", name: "Ember Forge 1" }, { id: "ember2", name: "Ember Forge 2" }, { id: "ember3", name: "Ember Forge 3" }, { id: "terran1", name: "SC Terran 1" }];
   var K = "aiComps:skin", KN = "aiComps:skinNames";
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -458,6 +458,7 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
     term1: ["#479EFF", "#FFD15C", "#FF9A37", "#24BE78", "#B5DF5F", "#88DBFB", "#FC8D78", "#367BD9", "#FA545D", "#67DF9C", "#A9B5BF", "#738597", "#E63A3F"],
     ember1: ["#2FA8E0", "#F7DC8C", "#FF8A1F", "#35E08C", "#A885FF", "#8AD4FF", "#F58DC4", "#2B8FD8", "#E85FA8", "#A6E35A", "#C3CAD2", "#8B949F", "#FF5247"],
     ember2: ["#55AEC2", "#FFCD75", "#F68337", "#56CBB0", "#B6A0DE", "#A7CCD6", "#DE91A8", "#4FAEC9", "#FFD18B", "#88C487", "#C1C8CA", "#77838D", "#F27169"],
+    terran1: ["#77ADF2", "#FFD27A", "#FF9861", "#79E3AF", "#DBA8D9", "#93DFEE", "#F293A6", "#60A5F4", "#E4AE68", "#A7DF84", "#AABAC3", "#768990", "#F77770"],
     ember3: ["#5FC2D4", "#FFD597", "#FF8438", "#67D4BD", "#BCA9E5", "#A9D0DD", "#E8A5BC", "#4FB3CE", "#FFBD70", "#9DD29F", "#D0D8DC", "#8798A2", "#F67E74"]
   };
   window.skinColor = function (hex) { var m = PAL[cur], i = PAL_KEYS.indexOf(String(hex).toUpperCase()); return (m && i >= 0) ? m[i] : hex; };
@@ -667,6 +668,7 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <link rel="stylesheet" href="../assets/dashboard-desktop.css">
 <link rel="stylesheet" href="../assets/ember-forge-3.css">
 <link rel="stylesheet" href="../assets/terminal-dark.css">
+<link rel="stylesheet" href="../assets/sc-terran.css">
 <script src="../assets/dashboard-mobile.js" defer></script>
 <script src="../assets/dashboard-navigation.js" defer></script>
 </head>
@@ -1400,8 +1402,8 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   function stampNav() {
     const v = "#v-" + (document.documentElement.getAttribute("data-skin") || "dark1") + "-" + (document.body.getAttribute("data-density") || "standard");
     const dock = document.querySelector(".forge2-dock");
-    if (dock) dock.href = v.startsWith("#v-ember3-") ? "../#v-ember3-standard" : "../#v-ember2-standard";
-    document.querySelectorAll(".nav-menu a").forEach(a => { const base = /^#v-ember[23]-/.test(v) ? a.dataset.local : a.dataset.default; if (base) a.setAttribute("href", base + v); });
+    if (dock) dock.href = "../#v-" + (/^#v-(ember3|terran1)-/.exec(v)?.[1] || "ember2") + "-standard";
+    document.querySelectorAll(".nav-menu a").forEach(a => { const base = /^#v-(ember[23]|terran1)-/.test(v) ? a.dataset.local : a.dataset.default; if (base) a.setAttribute("href", base + v); });
   }
   ["pointerdown", "mousedown", "click", "auxclick", "contextmenu", "focusin", "keydown"].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest(".nav")) stampNav(); }, true));
   window.addEventListener("skinchange", stampNav); window.addEventListener("densityhandover", stampNav);
