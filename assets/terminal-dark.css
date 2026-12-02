@@ -433,6 +433,7 @@ html[data-skin="term1"] .forge2-home footer { color: #a7bdcb; }
     gap: 28px;
   }
   html[data-skin="term1"] .forge2-index-copy h1 { font-size: clamp(2.3rem, 4.1vw, 3.55rem); }
+  html[data-skin="term1"] .forge2-index-sectors { margin-top: 0; }
 }
 
 @keyframes terminal-lamp {

@@ -17,29 +17,25 @@ a:hover{border-color:var(--accent)}a small{display:block;color:var(--muted);font
 <link rel="stylesheet" href="assets/landing-skins.css">
 <link rel="stylesheet" href="assets/hookem-horns.css">
 <script>
-  const indexSkins = {
-    dark1: 'Dark Theme 1', dark2: 'Dark Theme 2', light1: 'Light Theme 1', term1: 'Terminal Dark 1',
-    ember1: 'Ember Forge 1', ember2: 'Ember Forge 2', ember3: 'Ember Forge 3', terran1: 'SC Terran 1', hookem1: 'Hookem Horns 1'
-  };
+  const indexSkins = new Set(['dark1', 'dark2', 'light1', 'term1', 'ember1', 'ember2', 'ember3', 'terran1', 'hookem1']);
   function indexSkin() {
     let candidate = /^#v-([a-z0-9]+)-standard$/.exec(location.hash)?.[1];
     if (!location.hash) {
       try { candidate = localStorage.getItem('aiComps:skin'); } catch (error) { return null; }
     }
-    return Object.hasOwn(indexSkins, candidate) ? candidate : null;
+    return indexSkins.has(candidate) ? candidate : null;
   }
   function setIndexSkin() {
     const skin = indexSkin();
-    if (skin) document.documentElement.dataset.skin = skin;
-    else delete document.documentElement.dataset.skin;
-    const label = document.querySelector('.forge2-index-label');
-    if (label && skin) {
-      label.textContent = indexSkins[skin];
-      document.querySelectorAll('.forge2-index-sectors a').forEach(link => {
-        const path = link.getAttribute('href').split('#')[0];
-        link.setAttribute('href', path + '#v-' + skin + '-standard');
-      });
+    if (!skin) {
+      delete document.documentElement.dataset.skin;
+      return;
     }
+    document.documentElement.dataset.skin = skin;
+    document.querySelectorAll('.forge2-index-sectors a').forEach(link => {
+      const path = link.getAttribute('href').split('#')[0];
+      link.setAttribute('href', path + '#v-' + skin + '-standard');
+    });
   }
   setIndexSkin();
   document.addEventListener('DOMContentLoaded', setIndexSkin);
@@ -61,7 +57,6 @@ a:hover{border-color:var(--accent)}a small{display:block;color:var(--muted);font
     <div class="forge2-index-deck">
       <div class="forge2-index-screen">
         <div class="forge2-index-copy">
-          <div class="forge2-index-label">Ember Forge 2</div>
           <h1>HLJ Capital<br>Advisors</h1>
           <p>Deal comps compiled from public filings and press releases.</p>
         </div>

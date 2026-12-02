@@ -541,7 +541,6 @@ html[data-skin="terran1"] .forge2-index-copy {
   border-left-color: #a4d6ae;
   box-shadow: -4px 0 8px -7px #8affe0b8;
 }
-html[data-skin="terran1"] .forge2-index-label { color: var(--terran-amber); }
 html[data-skin="terran1"] .forge2-index-copy h1 { color: #edf8eb; }
 html[data-skin="terran1"] .forge2-index-copy p { color: #b8cfce; }
 html[data-skin="terran1"] .forge2-index-sectors a {
