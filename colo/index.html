@@ -725,8 +725,9 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 .sharepop input { width: 100%; box-sizing: border-box; padding: 6px 8px; font-size: .76rem; }
 </style>
 <link rel="stylesheet" href="../assets/ember-forge-2.css">
+<link rel="stylesheet" href="../assets/dashboard-mobile.css">
 <link rel="stylesheet" href="../assets/ember-forge-3.css">
-<script src="../assets/forge2-mobile.js" defer></script>
+<script src="../assets/dashboard-mobile.js" defer></script>
 </head>
 <body>
 
@@ -866,7 +867,7 @@ const PAGE_ID = "colo";
 
 // ---------- Page navigation (hover/click dropdown on the title) ----------
 (function () {
-  const onPages = /github\.io$/.test(location.hostname);
+  const localDashboards = /(?:^|\.)(?:github\.io|preview\.chatgpt\.site)$/.test(location.hostname) || ["localhost", "127.0.0.1"].includes(location.hostname);
   const PAGES = [
     { id: "colo", title: "Colo Comps KPI Visualizer", sub: "Data center lease comps", gh: "../colo/", art: "https://claude.ai/artifact/Sy4iPyj96gX82BnbjvZ4ym" },
     { id: "neocloud", title: "Neocloud Comps KPI Visualizer", sub: "GPU cloud contract comps", gh: "../neocloud/", art: "https://claude.ai/artifact/HPRhLH2XgraqEPLCQprVP3" },
@@ -875,7 +876,7 @@ const PAGE_ID = "colo";
   const nav = document.getElementById("nav"); if (!nav) return;
   const menu = nav.querySelector(".nav-menu");
   menu.innerHTML = '<div class="lbl">Switch dashboard</div>' + PAGES.map(p =>
-    '<a href="' + (onPages ? p.gh : p.art) + '" data-local="' + p.gh + '" data-artifact="' + p.art + '"' + (p.id === PAGE_ID ? ' class="current" aria-current="page"' : '') + '>' + p.title + '<small>' + p.sub + '</small></a>'
+    '<a href="' + (localDashboards ? p.gh : p.art) + '" data-local="' + p.gh + '" data-default="' + (localDashboards ? p.gh : p.art) + '"' + (p.id === PAGE_ID ? ' class="current" aria-current="page"' : '') + '>' + p.title + '<small>' + p.sub + '</small></a>'
   ).join("");
   const btn = nav.querySelector("button");
   btn.addEventListener("click", () => nav.classList.toggle("open"));
@@ -2195,7 +2196,7 @@ const uxJoin = a => a.filter(x => x != null && x !== "").join(" + ") || null;
     const v = "#v-" + (document.documentElement.getAttribute("data-skin") || "dark1") + "-" + (document.body.getAttribute("data-density") || "standard");
     const dock = document.querySelector(".forge2-dock");
     if (dock) dock.href = v.startsWith("#v-ember3-") ? "../#v-ember3-standard" : "../#v-ember2-standard";
-    document.querySelectorAll(".nav-menu a").forEach(a => { const base = /^#v-ember[23]-/.test(v) || /github\.io$/.test(location.hostname) ? a.dataset.local : a.dataset.artifact; if (base) a.setAttribute("href", base + v); });
+    document.querySelectorAll(".nav-menu a").forEach(a => { const base = /^#v-ember[23]-/.test(v) ? a.dataset.local : a.dataset.default; if (base) a.setAttribute("href", base + v); });
   }
   ["pointerdown", "mousedown", "click", "auxclick", "contextmenu", "focusin", "keydown"].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest(".nav")) stampNav(); }, true));
   window.addEventListener("skinchange", stampNav); window.addEventListener("densityhandover", stampNav);
