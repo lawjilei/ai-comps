@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 14" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="alloy" x2="0" y2="1">
+      <stop stop-color="#f5f1e9"/>
+      <stop offset=".37" stop-color="#e1dacf"/>
+      <stop offset="1" stop-color="#aaada9"/>
+    </linearGradient>
+    <linearGradient id="filament">
+      <stop stop-color="#85401f"/>
+      <stop offset=".28" stop-color="#e88a47"/>
+      <stop offset=".58" stop-color="#ffd497"/>
+      <stop offset="1" stop-color="#9d4c27"/>
+    </linearGradient>
+  </defs>
+  <path d="M.5 5.5 5.5 1.5h170l4 4v4l-4 3H5.5l-5-4z" fill="url(#alloy)" stroke="#6e716d" stroke-width=".6"/>
+  <path d="M5 4.8h29l4 4.4h78l5-4.4h52" fill="none" stroke="#7f7667" stroke-width="1.2"/>
+  <path d="M41 8.75h72" stroke="url(#filament)" stroke-width="1.65" stroke-linecap="round"/>
+  <path d="M9 7v2m4-2v2m4-2v2m4-2v2m4-2v2m4-2v2m102-2v2m4-2v2m4-2v2m4-2v2" stroke="#444b49" stroke-width=".65" stroke-linecap="round"/>
+  <circle cx="170" cy="8.2" r="1.6" fill="#48504e" stroke="#f3e4cc" stroke-width=".65"/>
+</svg>

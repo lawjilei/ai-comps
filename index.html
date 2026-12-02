@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive">
-<title>AI Infrastructure Comps</title>
+<title>HLJ Capital Advisors | AI Infrastructure Comps</title>
 <style>
 :root{--bg:#0b0f17;--panel:#121826;--border:#2a3548;--text:#e8eef8;--muted:#9aa8bf;--accent:#5b8cff;color-scheme:dark;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
 body{margin:0;background:var(--bg);color:var(--text);min-height:100vh;display:grid;place-items:center;padding:24px}
@@ -12,15 +12,16 @@ a:hover{border-color:var(--accent)}a small{display:block;color:var(--muted);font
 </style>
 <link rel="stylesheet" href="assets/ember-forge-2.css">
 <link rel="stylesheet" href="assets/ember-forge-3.css">
+<link rel="stylesheet" href="assets/terminal-dark.css">
 <script>
-  const indexSkin = () => /^#v-(ember[23])-standard$/.exec(location.hash)?.[1];
+  const indexSkin = () => /^#v-(ember[23]|term1)-standard$/.exec(location.hash)?.[1];
   function setIndexSkin() {
     const skin = indexSkin();
     if (skin) document.documentElement.dataset.skin = skin;
     else delete document.documentElement.dataset.skin;
     const label = document.querySelector('.forge2-index-label');
     if (label && skin) {
-      label.textContent = 'Ember Forge ' + skin.slice(-1);
+      label.textContent = skin === 'term1' ? 'Terminal Dark 1' : 'Ember Forge ' + skin.slice(-1);
       document.querySelectorAll('.forge2-index-sectors a').forEach(link => {
         const path = link.getAttribute('href').split('#')[0];
         link.setAttribute('href', path + location.hash);
@@ -32,22 +33,22 @@ a:hover{border-color:var(--accent)}a small{display:block;color:var(--muted);font
   window.addEventListener('hashchange', setIndexSkin);
 </script>
 </head><body class="forge2-landing">
-<div class="card"><h1>AI Infrastructure Comps</h1><p>Deal comps compiled from public filings and press releases.</p>
+<div class="card"><h1>HLJ Capital Advisors</h1><p>AI Infrastructure Comps. Deal comps compiled from public filings and press releases.</p>
 <a href="colo/">Colo lease comps<small>Data center powered-shell / colocation leases: rent, NOI, NPV, capex, site map</small></a>
 <a href="neocloud/">Neocloud comps<small>GPU cloud contracts: $/GPU-hr, ARR/MW, NOI, XIRR, site map</small></a>
 <a href="btm-power/">BTM power comps<small>Behind-the-meter power deals: MW, term, $/kW, implied $/kW-month, all-in $/MWh vs grid, site map</small></a>
-<div class="foot">&copy; @HLJ Capital Advisors LLC</div></div>
+<div class="foot">&copy; HLJ Capital Advisors LLC</div></div>
 <main class="forge2-home" hidden>
   <div class="forge2-index-chassis">
     <div class="forge2-index-brow">
-      <span>HLJ Capital Advisors</span>
+      <span>AI Infrastructure Comps</span>
       <a href="./#default">Classic index</a>
     </div>
     <div class="forge2-index-deck">
       <div class="forge2-index-screen">
         <div class="forge2-index-copy">
           <div class="forge2-index-label">Ember Forge 2</div>
-          <h1>AI Infrastructure<br>Comps</h1>
+          <h1>HLJ Capital<br>Advisors</h1>
           <p>Deal comps compiled from public filings and press releases.</p>
         </div>
         <nav class="forge2-index-sectors" aria-label="Market dashboards">
@@ -75,6 +76,6 @@ a:hover{border-color:var(--accent)}a small{display:block;color:var(--muted);font
       </div>
     </div>
   </div>
-  <footer>&copy; @HLJ Capital Advisors LLC</footer>
+  <footer>&copy; HLJ Capital Advisors LLC</footer>
 </main>
 </body></html>
