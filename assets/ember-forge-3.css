@@ -494,6 +494,7 @@ html[data-skin="ember3"] #uxInsp .tier.priv { color: #604d82; }
   html[data-skin="ember3"] [data-forge2-mobile] #uxInsp .ih {
     background: var(--forge3-grain), var(--forge3-porcelain);
   }
+  html[data-skin="ember3"] [data-forge2-mobile] #uxInsp .ih h3 { color: #2a414c; }
   html[data-skin="ember3"] [data-forge2-mobile] #uxInsp .mini { border-color: #fafefe; }
   html[data-skin="ember3"] .forge2-mobile-toolbar {
     border-top: 1px solid #fff;
