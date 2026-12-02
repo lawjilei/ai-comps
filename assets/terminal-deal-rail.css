@@ -89,14 +89,18 @@ html[data-skin="term1"] .terminal-deal-rail { display: block; min-width: 0; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+#dealTable .dot,
 .deal-category-swatch {
-  flex: 0 0 auto;
+  box-sizing: border-box;
   display: inline-block;
   width: 8px;
   height: 8px;
-  background: var(--deal-category);
   border: 1px solid #ffffff36;
   border-radius: 1px;
+}
+.deal-category-swatch {
+  flex: 0 0 auto;
+  background: var(--deal-category);
 }
 .deal-rail-row .deal-rail-icon {
   width: 18px;
