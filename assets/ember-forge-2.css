@@ -1,0 +1,82 @@
+/* First pass on the existing Forge chassis: control deck and analytical glass. */
+html[data-skin="ember2"] {
+  --forge-armor: linear-gradient(153deg, #fff8e9, #e7ddca 40%, #b9ad9a 72%, #f2e9d8);
+  --forge-glass: linear-gradient(155deg, #252322, #161617 50%, #101113);
+  --forge-channel: linear-gradient(90deg, #793515, #ff8c41 45%, #ffd69e 70%, #873a19);
+  --grid: #34302d;
+}
+
+html[data-skin="ember2"] .top header {
+  padding-block: 9px;
+  border-bottom: 2px solid #cf7a43;
+  background: linear-gradient(180deg, #fcf5e7, #e1d8c7 64%, #b7ab98);
+  box-shadow: inset 0 1px 0 #fff, 0 3px 10px #080707aa;
+}
+html[data-skin="ember2"] header .sub { color: #51453c; }
+html[data-skin="ember2"] .nav > button {
+  color: #fff2e3;
+  background: var(--forge-glass);
+  border: 1px solid #8e7861;
+  border-radius: 12px 3px 12px 3px;
+  padding: 6px 10px;
+  box-shadow: inset 0 2px 5px #000b, 0 1px 0 #fff8;
+}
+html[data-skin="ember2"] .nav > button:hover { background: #30251f; }
+
+html[data-skin="ember2"] .top .filters {
+  padding: 8px 10px;
+  border: 4px solid transparent;
+  border-radius: 16px 4px 16px 4px;
+  background: var(--forge-glass) padding-box, var(--forge-armor) border-box;
+  box-shadow: inset 0 0 0 1px #0a0909, 0 4px 12px #0009;
+}
+html[data-skin="ember2"] .filters input,
+html[data-skin="ember2"] .filters select {
+  border-color: #635144;
+  background: #111112;
+}
+html[data-skin="ember2"] :is(button, input, select, a):focus-visible {
+  outline: 2px solid #ffb574;
+  outline-offset: 2px;
+}
+html[data-skin="ember2"] header :is(button, input, select):focus-visible {
+  outline-color: #802e0b;
+}
+
+html[data-skin="ember2"] .con-rail .c::before,
+html[data-skin="ember2"] .con-rail .c::after {
+  background-image: linear-gradient(90deg, transparent, #ff9c56 40%, #fff0d4 50%, #ff9c56 60%, transparent);
+  filter: drop-shadow(0 0 3px #fb843daa);
+}
+html[data-skin="ember2"] .con-glow {
+  filter: hue-rotate(178deg) saturate(.8);
+  opacity: .4;
+}
+
+html[data-skin="ember2"] .charts .panel:nth-child(n):not(.panel-max) {
+  background: var(--forge-glass) padding-box, var(--forge-armor) border-box;
+  box-shadow: inset 0 0 0 1px #0b0908, inset 0 3px 12px #0009, 0 6px 15px #0009;
+}
+html[data-skin="ember2"] .charts .panel:not(.panel-max) > h2::before,
+html[data-skin="ember2"] .kpi > .lbl::before {
+  animation: none;
+  box-shadow: none;
+}
+html[data-skin="ember2"] .charts .panel:not(.panel-max)::before {
+  background: var(--forge-channel);
+  box-shadow: inset 0 1px 2px #38160d;
+}
+html[data-skin="ember2"] .panel h2 {
+  color: #ffc090;
+  text-shadow: none;
+}
+html[data-skin="ember2"] .panel h2 .hint { color: #bdb2a7; }
+html[data-skin="ember2"] .kpis .kpi { --k: #ff9b56; }
+html[data-skin="ember2"] .kpi .val {
+  text-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  html[data-skin="ember2"] .top .filters { padding: 6px; }
+}
