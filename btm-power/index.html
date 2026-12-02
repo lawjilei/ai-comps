@@ -496,9 +496,10 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
     dark2: ["#8E9BF5", "#F2B84B", "#E8743B", "#4FCF98", "#C9A0E8", "#6DB8F0", "#F2A0D0", "#6470E0", "#D96BA8", "#A3D16B", "#A8A8A0", "#77776F", "#E5534B"],
     light1: ["#2F5FD0", "#D1A21C", "#C8501A", "#0E8F6E", "#7C5CC4", "#2A9BD8", "#C45FC0", "#2450B8", "#B8307A", "#3F9142", "#6B7688", "#4A5364", "#C8322F"],
     term1: ["#4DA3FF", "#FFE14D", "#FF9F1A", "#00D68A", "#C792FF", "#6FCBFF", "#FF8FC7", "#3D8BFF", "#FF4FB0", "#5CE65C", "#B0B0B0", "#7A7A7A", "#FF433D"],
-    ember1: ["#2FA8E0", "#F7DC8C", "#FF8A1F", "#35E08C", "#A885FF", "#8AD4FF", "#F58DC4", "#2B8FD8", "#E85FA8", "#A6E35A", "#C3CAD2", "#8B949F", "#FF5247"]
+    ember1: ["#2FA8E0", "#F7DC8C", "#FF8A1F", "#35E08C", "#A885FF", "#8AD4FF", "#F58DC4", "#2B8FD8", "#E85FA8", "#A6E35A", "#C3CAD2", "#8B949F", "#FF5247"],
+    ember2: ["#55AEC2", "#FFCD75", "#F68337", "#56CBB0", "#B6A0DE", "#A7CCD6", "#DE91A8", "#4FAEC9", "#FFD18B", "#88C487", "#C1C8CA", "#77838D", "#F27169"]
   };
-  window.skinColor = function (hex) { var m = PAL[cur === "ember2" ? "ember1" : cur], i = PAL_KEYS.indexOf(String(hex).toUpperCase()); return (m && i >= 0) ? m[i] : hex; };
+  window.skinColor = function (hex) { var m = PAL[cur], i = PAL_KEYS.indexOf(String(hex).toUpperCase()); return (m && i >= 0) ? m[i] : hex; };
   window.skinPaint = function () { for (var a = 0; a < arguments.length; a++) arguments[a].forEach(function (g) { if (!g.base) g.base = g.color; g.color = window.skinColor(g.base); }); };
   window.skinVar = function (n, fb) { var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || fb; };
   var BASE_FONT = 'Inter, "Segoe UI", system-ui, -apple-system, sans-serif';
@@ -768,6 +769,7 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
   </div>
   <div class="err-banner" id="chartError" role="alert"></div>
   <div class="kpis" id="kpis"></div>
+  <a class="forge2-dock" href="../#v-ember2-standard"><img src="../assets/forge2-rotor.svg" width="79" height="79" alt="">Sector index</a>
 </div></div>
 <div class="scroll"><div class="wrap">
   <div class="charts">
@@ -886,7 +888,7 @@ const PAGE_ID = "btm-power";
   const nav = document.getElementById("nav"); if (!nav) return;
   const menu = nav.querySelector(".nav-menu");
   menu.innerHTML = '<div class="lbl">Switch dashboard</div>' + PAGES.map(p =>
-    '<a href="' + (onPages ? p.gh : p.art) + '"' + (p.id === PAGE_ID ? ' class="current" aria-current="page"' : '') + '>' + p.title + '<small>' + p.sub + '</small></a>'
+    '<a href="' + (onPages ? p.gh : p.art) + '" data-local="' + p.gh + '" data-artifact="' + p.art + '"' + (p.id === PAGE_ID ? ' class="current" aria-current="page"' : '') + '>' + p.title + '<small>' + p.sub + '</small></a>'
   ).join("");
   const btn = nav.querySelector("button");
   btn.addEventListener("click", () => nav.classList.toggle("open"));
@@ -1430,7 +1432,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   // Carry the current skin and density to the next dashboard in the link itself, so they persist even where storage is not shared.
   function stampNav() {
     const v = "#v-" + (document.documentElement.getAttribute("data-skin") || "dark1") + "-" + (document.body.getAttribute("data-density") || "standard");
-    document.querySelectorAll(".nav-menu a").forEach(a => { const base = (a.getAttribute("href") || "").split("#")[0]; if (base) a.setAttribute("href", base + v); });
+    document.querySelectorAll(".nav-menu a").forEach(a => { const base = v.startsWith("#v-ember2-") || /github\.io$/.test(location.hostname) ? a.dataset.local : a.dataset.artifact; if (base) a.setAttribute("href", base + v); });
   }
   ["pointerdown", "mousedown", "click", "auxclick", "contextmenu", "focusin", "keydown"].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest(".nav")) stampNav(); }, true));
   window.addEventListener("skinchange", stampNav); window.addEventListener("densityhandover", stampNav);

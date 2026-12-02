@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="68" height="200" viewBox="0 0 68 200" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="side">
+      <stop stop-color="#676360"/><stop offset=".2" stop-color="#a79e91"/><stop offset=".45" stop-color="#eee7da"/><stop offset=".75" stop-color="#d4cabc"/><stop offset="1" stop-color="#9f968b"/>
+    </linearGradient>
+    <pattern id="vents" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 1h5" stroke="#353331" stroke-width="2"/>
+      <path d="M0 3h5" stroke="#fff5e5"/>
+    </pattern>
+  </defs>
+  <path d="M7 0h61v200H7L0 193V7Z" fill="url(#side)"/>
+  <path d="M14 0v33l-4 5v124l4 5v33M60 0v200" fill="none" stroke="#6f685f" stroke-width="1.2"/>
+  <path d="M17 0v33l-4 5v124l4 5v33" fill="none" stroke="#fff6e8"/>
+  <path d="M20 51h19l5 6v85l-5 7H20Z" fill="#23201e" stroke="#8f8372"/>
+  <path d="M25 58h12v84H25Z" fill="url(#vents)"/>
+  <path d="M50 20v43l5 5v65l-5 6v41" fill="none" stroke="#653d25" stroke-width="4"/>
+  <path d="M50 20v43l5 5v65l-5 6v41" fill="none" stroke="#f68c43" stroke-width="1.5"/>
+  <circle cx="31" cy="22" r="6" fill="#5f5952" stroke="#fff9ec" stroke-width="1.4"/>
+  <circle cx="31" cy="178" r="6" fill="#5f5952" stroke="#fff9ec" stroke-width="1.4"/>
+  <path d="m28 24 6-4m-6 160 6-4" stroke="#25211e" stroke-width="1.5"/>
+</svg>

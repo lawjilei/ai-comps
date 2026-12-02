@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffaf1"/><stop offset=".25" stop-color="#b2aca3"/><stop offset=".46" stop-color="#f4ede1"/><stop offset=".73" stop-color="#77716c"/><stop offset="1" stop-color="#d6cfc2"/>
+    </linearGradient>
+    <linearGradient id="slot" x2="0" y2="1">
+      <stop stop-color="#161513"/><stop offset=".5" stop-color="#393631"/><stop offset="1" stop-color="#0e0e0e"/>
+    </linearGradient>
+    <linearGradient id="copper" x2=".8" y2="1">
+      <stop stop-color="#ffe6ad"/><stop offset=".21" stop-color="#fa9c36"/><stop offset=".49" stop-color="#7c2e0a"/><stop offset=".7" stop-color="#ffa12e"/><stop offset="1" stop-color="#5c220c"/>
+    </linearGradient>
+    <radialGradient id="core">
+      <stop stop-color="#ffbc59"/><stop offset=".62" stop-color="#e26a13"/><stop offset=".86" stop-color="#75280b"/><stop offset="1" stop-color="#351909"/>
+    </radialGradient>
+    <filter id="glow" x="-.4" y="-.4" width="1.8" height="1.8">
+      <feGaussianBlur stdDeviation="3.2" result="light"/><feMerge><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="fastener" d="M-7 0-3.5-6h7L7 0 3.5 6h-7Z"/>
+    <path id="rib" d="M117 36h6l3 19-6 4-6-4Z"/>
+    <path id="blade" d="M111 57h18l3 8-3 17h-18l-3-17Z"/>
+  </defs>
+  <circle cx="120" cy="123" r="111" fill="#201f1d" opacity=".4"/>
+  <path d="M93 7h54l14 10 25 4 33 33 4 25 10 14v54l-10 14-4 25-33 33-25 4-14 10H93l-14-10-25-4-33-33-4-25L7 147V93l10-14 4-25 33-33 25-4Z" fill="url(#steel)" stroke="#736b5e" stroke-width="2"/>
+  <path d="M93 11h54l13 10 25 4 30 30 4 25 10 13v54l-10 13-4 25-30 30-25 4-13 10H93l-13-10-25-4-30-30-4-25-10-13V93l10-13 4-25 30-30 25-4Z" fill="none" stroke="#fff7e8" stroke-width="1.5"/>
+  <circle cx="120" cy="120" r="99" fill="url(#slot)" stroke="#59534a" stroke-width="2"/>
+  <circle cx="120" cy="120" r="94" fill="none" stroke="#eee2cd" stroke-width="2.5" opacity=".72"/>
+  <circle cx="120" cy="120" r="88" fill="none" stroke="#b7aaa0" stroke-width="3" pathLength="96" stroke-dasharray=".8 1.2"/>
+  <circle cx="120" cy="120" r="82" fill="none" stroke="#fb8436" stroke-width="2" pathLength="100" stroke-dasharray="16 9" transform="rotate(-29 120 120)" filter="url(#glow)"/>
+  <g fill="url(#steel)" stroke="#252221" stroke-width="1.4">
+    <use href="#rib"/><use href="#rib" transform="rotate(60 120 120)"/><use href="#rib" transform="rotate(120 120 120)"/><use href="#rib" transform="rotate(180 120 120)"/><use href="#rib" transform="rotate(240 120 120)"/><use href="#rib" transform="rotate(300 120 120)"/>
+  </g>
+  <circle cx="120" cy="120" r="66" fill="#4f2816" stroke="#131211" stroke-width="4"/>
+  <circle cx="120" cy="120" r="60" fill="url(#copper)" stroke="#ffdb9c" stroke-width="1.5"/>
+  <circle cx="120" cy="120" r="53" fill="#ac4b15" stroke="#4a220d" stroke-width="2"/>
+  <g fill="url(#copper)" stroke="#ffe6bc" stroke-width="1">
+    <use href="#blade"/><use href="#blade" transform="rotate(60 120 120)"/><use href="#blade" transform="rotate(120 120 120)"/><use href="#blade" transform="rotate(180 120 120)"/><use href="#blade" transform="rotate(240 120 120)"/><use href="#blade" transform="rotate(300 120 120)"/>
+  </g>
+  <circle cx="120" cy="120" r="43" fill="#191715" stroke="#f98d36" stroke-width="2.5" filter="url(#glow)"/>
+  <circle cx="120" cy="120" r="37" fill="url(#core)" stroke="#ffbe65"/>
+  <circle cx="120" cy="120" r="30" fill="none" stroke="#ffc272" opacity=".7"/>
+  <path d="M105 120h30m-15-15v30" fill="none" stroke="#ffde96" stroke-width="1.2" opacity=".7"/>
+  <path d="m120 109 11 11-11 11-11-11Z" fill="#fff1ca" opacity=".9" filter="url(#glow)"/>
+  <g fill="#5c5853" stroke="#f6ece0" stroke-width="1.2">
+    <use href="#fastener" x="43" y="43"/><use href="#fastener" x="197" y="43"/><use href="#fastener" x="43" y="197"/><use href="#fastener" x="197" y="197"/>
+  </g>
+  <path d="m41 45 4-4m150 4 4-4M41 199l4-4m150 4 4-4" stroke="#1e1d1b" stroke-width="1.6"/>
+</svg>
