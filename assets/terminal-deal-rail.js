@@ -1,5 +1,6 @@
 (() => {
   const limit = 50;
+  const defaultLimit = 10;
   const icons = {
     pin: '<path d="M6 2h8l-2 3v3l3 3v1H5v-1l3-3V5L6 2Zm4 10v5"/>',
     unpin: '<path d="M9 2h5l-2 3v3l3 3v1h-2m-3 0H5v-1l3-3V6m2 6v5M3 3l14 14"/>',
@@ -39,6 +40,10 @@
     const config = window.DEAL_RAIL;
     if (!profile?.selectDeal || !config || !window.HTMLDialogElement?.prototype.showModal) return false;
     const deals = new Map(profile.deals().map(deal => [deal.deal || deal.n, deal]));
+    const lastTen = Array.from(deals, ([name, deal]) => ({ name, date: config.announced?.(deal) }))
+      .filter(({ date }) => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date))
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, defaultLimit).map(({ name }) => name);
     const storageKey = "aiComps:dealRail:" + PAGE_ID;
     const desktop = matchMedia("(min-width: 1120px) and (hover: hover)");
     const active = () => document.documentElement.dataset.skin === "term1";
@@ -48,23 +53,24 @@
       try {
         const saved = JSON.parse(localStorage.getItem(storageKey));
         return {
-          pins: Array.isArray(saved?.pins) ? [...new Set(saved.pins)].filter(name => deals.has(name)).slice(0, limit) : [],
+          pins: Array.isArray(saved?.pins) ? [...new Set(saved.pins)].filter(name => deals.has(name)).slice(0, limit) : null,
           group: groupOptions.includes(saved?.group) ? saved.group : ""
         };
       } catch {
-        return { pins: [], group: "" };
+        return { pins: null, group: "" };
       }
     }
 
     let { pins, group } = readPreferences();
+    const pinnedNames = () => pins ?? lastTen;
     let dragged = null;
     let dropMarker = null;
     const section = document.createElement("section");
     section.className = "terminal-deal-rail";
-    section.setAttribute("aria-label", "Deals in view");
-    section.innerHTML = '<div class="dashboard-rail-heading deal-rail-head"><span>Deals in view</span></div>' +
+    section.innerHTML = '<div class="dashboard-rail-heading deal-rail-head"><span></span></div>' +
       '<div class="deal-rail-lists"></div>';
     const head = section.querySelector(".deal-rail-head");
+    const heading = head.querySelector("span");
     const lists = section.querySelector(".deal-rail-lists");
     const grouping = iconButton("group", "Group by category");
     const pin = iconButton("pin", "Pin deals");
@@ -83,11 +89,14 @@
       '<label>Search deals in the table<input type="search" placeholder="Deal or category…" autofocus></label>' +
       '<output class="deal-pin-count" aria-live="polite"></output></div>' +
       '<div class="deal-picker-list" aria-label="Deals in the table"></div>' +
-      '<footer><button class="deal-unpin-all" type="button">Unpin all</button><form method="dialog"><button class="deal-dialog-done">Done</button></form></footer>');
+      '<footer><button class="deal-unpin-all" type="button">Unpin all</button>' +
+      '<button class="deal-use-last-ten" type="button" title="Replace your current pins with the ten latest announced deals">Use Last 10</button>' +
+      '<form method="dialog"><button class="deal-dialog-done">Done</button></form></footer>');
     const search = picker.querySelector("input");
     const checkboxList = picker.querySelector(".deal-picker-list");
     const counter = picker.querySelector("output");
     const unpinAll = picker.querySelector(".deal-unpin-all");
+    const useLastTen = picker.querySelector(".deal-use-last-ten");
     const menu = openDialog("Group by category", '<div class="deal-group-options" role="group" aria-label="Grouping dimensions"></div>');
     const groupButtons = new Map();
     for (const option of ["", ...groupOptions]) {
@@ -132,14 +141,15 @@
     }
 
     function setPinned(name, selected) {
-      if (selected && pins.length < limit && !pins.includes(name)) pins.push(name);
-      if (!selected) pins = pins.filter(pin => pin !== name);
+      const current = pinnedNames();
+      if (selected ? current.includes(name) || current.length >= limit : !current.includes(name)) return;
+      pins = selected ? [...current, name] : current.filter(pin => pin !== name);
       save();
     }
 
     function move(name, target, before) {
       if (!name || name === target || groupFor(name) !== groupFor(target)) return;
-      const reordered = pins.filter(pin => pin !== name);
+      const reordered = pinnedNames().filter(pin => pin !== name);
       reordered.splice(reordered.indexOf(target) + (before ? 0 : 1), 0, name);
       pins = reordered;
       save();
@@ -150,10 +160,10 @@
       dropMarker = null;
     }
 
-    function makeRow(name, pinned) {
+    function makeRow(name) {
       const category = categoryFor(name);
       const row = document.createElement("div");
-      row.className = "deal-rail-row";
+      row.className = "deal-rail-row is-pinned";
       row.dataset.name = name;
       const open = document.createElement("button");
       open.type = "button";
@@ -164,11 +174,6 @@
       open.append(swatch(category), label);
       open.addEventListener("click", () => profile.selectDeal(name));
 
-      if (!pinned) {
-        row.append(open);
-        return row;
-      }
-      row.classList.add("is-pinned");
       const handle = iconButton("move", "Reorder " + name, "Drag to reorder or use ↑ and ↓");
       handle.draggable = true;
       const remove = iconButton("unpin", "Unpin " + name);
@@ -178,7 +183,7 @@
       });
       handle.addEventListener("keydown", event => {
         if (!["ArrowUp", "ArrowDown"].includes(event.key)) return;
-        const nearby = pins.filter(item => groupFor(item) === groupFor(name));
+        const nearby = pinnedNames().filter(item => groupFor(item) === groupFor(name));
         const up = event.key === "ArrowUp";
         const target = nearby[nearby.indexOf(name) + (up ? -1 : 1)];
         event.preventDefault();
@@ -218,20 +223,12 @@
       return row;
     }
 
-    function buildList(names, pinned, title) {
-      const lane = document.createElement("div");
-      lane.className = pinned ? "deal-pin-lane" : "deal-table-lane";
-      if (title) {
-        const label = document.createElement("h3");
-        label.textContent = title;
-        lane.append(label);
-      }
+    function buildList(names) {
       const items = document.createElement("div");
       items.className = "deal-rail-items";
-      lane.append(items);
       if (!names.length) {
-        items.textContent = "No matching deals";
-        return lane;
+        items.textContent = "No pinned deals";
+        return items;
       }
       const groups = new Map();
       for (const name of names) {
@@ -245,32 +242,32 @@
           heading.textContent = key;
           items.append(heading);
         }
-        items.append(...members.map(name => makeRow(name, pinned)));
+        items.append(...members.map(makeRow));
       }
-      return lane;
+      return items;
     }
 
     function render() {
       if (!active()) return;
-      const matches = tableNames().filter(name => !pins.includes(name));
-      const view = buildList(group ? matches : matches.slice(0, 3), false, pins.length ? "In table" : "");
-      const scrollTop = lists.querySelector(".deal-pin-lane .deal-rail-items")?.scrollTop || 0;
-      if (pins.length) {
-        lists.replaceChildren(buildList(pins, true, "Pinned · " + pins.length), view);
-        lists.querySelector(".deal-pin-lane .deal-rail-items").scrollTop = scrollTop;
-      } else {
-        lists.replaceChildren(view);
-      }
+      const title = pins === null ? "Last 10 Deals" : "Pinned Deals";
+      heading.textContent = title;
+      section.setAttribute("aria-label", title);
+      const scrollTop = lists.firstElementChild?.scrollTop || 0;
+      const items = buildList(pinnedNames());
+      lists.replaceChildren(items);
+      items.scrollTop = scrollTop;
       grouping.dataset.active = String(Boolean(group));
       for (const [option, button] of groupButtons) button.setAttribute("aria-pressed", String(option === group));
     }
 
     function syncPicker() {
-      counter.textContent = pins.length + " / " + limit + " pinned";
-      unpinAll.disabled = !pins.length;
+      const current = pinnedNames();
+      counter.textContent = current.length + " / " + limit + " pinned";
+      unpinAll.disabled = !current.length;
+      useLastTen.disabled = pins === null;
       for (const checkbox of checkboxList.querySelectorAll("input")) {
-        checkbox.checked = pins.includes(checkbox.value);
-        checkbox.disabled = pins.length >= limit && !checkbox.checked;
+        checkbox.checked = current.includes(checkbox.value);
+        checkbox.disabled = current.length >= limit && !checkbox.checked;
       }
     }
 
@@ -309,8 +306,8 @@
     grouping.addEventListener("click", () => show(menu));
     search.addEventListener("input", renderPicker);
     unpinAll.addEventListener("click", () => { pins = []; save(); search.focus(); });
+    useLastTen.addEventListener("click", () => { pins = null; save(); search.focus(); });
     new MutationObserver(() => {
-      render();
       if (picker.open) renderPicker();
     }).observe(rows, { childList: true });
     function syncAvailability() {
