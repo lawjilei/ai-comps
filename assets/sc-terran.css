@@ -615,28 +615,6 @@ html[data-skin="terran1"] .forge2-home footer { color: #b3c4c7; }
     font-size: .59rem;
     overflow-wrap: anywhere;
   }
-  html[data-skin="terran1"] [data-forge2-mobile] .dashboard-desktop-controls {
-    display: flex;
-    margin-left: auto;
-  }
-  html[data-skin="terran1"] [data-forge2-mobile] .dashboard-desktop-controls button { display: none; }
-  html[data-skin="terran1"] [data-forge2-mobile] .dashboard-index-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    min-height: 34px;
-    padding: 4px 6px;
-    text-decoration: none;
-    border: 1px solid #617979;
-    font: 700 .66rem var(--terran-mono);
-  }
-  html[data-skin="terran1"] [data-forge2-mobile] .dashboard-index-link svg {
-    width: 13px;
-    height: 13px;
-    fill: none;
-    stroke: var(--terran-green);
-    stroke-width: 1.8;
-  }
   html[data-skin="terran1"] [data-forge2-mobile] .top .wrap { margin-inline: 3px; padding: 4px 2px; }
   html[data-skin="terran1"] [data-forge2-mobile] .top::after,
   html[data-skin="terran1"] [data-forge2-mobile] .bottom::after {
@@ -669,11 +647,11 @@ html[data-skin="terran1"] .forge2-home footer { color: #b3c4c7; }
     pointer-events: none;
     background: url("./terran-bus.svg") center / max(528px, 100%) 16px no-repeat;
   }
-  html[data-skin="terran1"] [data-forge2-mobile] .forge2-mobile-toolbar button {
+  html[data-skin="terran1"] [data-forge2-mobile] .forge2-mobile-toolbar :is(button, a) {
     box-shadow: var(--terran-depth);
     font-family: var(--terran-mono);
   }
-  html[data-skin="terran1"] [data-forge2-mobile] .forge2-mobile-toolbar button:active {
+  html[data-skin="terran1"] [data-forge2-mobile] .forge2-mobile-toolbar :is(button, a):active {
     background: linear-gradient(175deg, #3d6954, #1a3e36);
   }
   html[data-skin="terran1"] .forge2-sheet-controls .filters :is(input, select),

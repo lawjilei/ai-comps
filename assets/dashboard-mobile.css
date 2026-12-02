@@ -183,7 +183,7 @@ html[data-skin] [data-forge2-mobile] #uxInsp .mini {
   z-index: 60;
   inset: auto max(0px, env(safe-area-inset-right)) 0 max(0px, env(safe-area-inset-left));
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
   min-height: var(--forge2-toolbar-height);
@@ -192,7 +192,7 @@ html[data-skin] [data-forge2-mobile] #uxInsp .mini {
   box-shadow: 0 -2px 8px var(--frame-shadow, #0005);
 }
 [data-forge2-mobile]:has(.panel-max, #uxInsp.open) .forge2-mobile-toolbar { display: none; }
-[data-forge2-mobile] .forge2-mobile-toolbar button {
+[data-forge2-mobile] .forge2-mobile-toolbar :is(button, a) {
   display: grid;
   justify-items: center;
   align-content: center;
@@ -204,9 +204,10 @@ html[data-skin] [data-forge2-mobile] #uxInsp .mini {
   background: var(--mobile-key);
   color: var(--mobile-key-ink);
   font: 700 .64rem var(--mobile-mono);
+  text-decoration: none;
   cursor: pointer;
 }
-[data-forge2-mobile] .forge2-mobile-toolbar button:active { background: color-mix(in srgb, var(--input) 83%, var(--mobile-accent)); }
+[data-forge2-mobile] .forge2-mobile-toolbar :is(button, a):active { background: color-mix(in srgb, var(--input) 83%, var(--mobile-accent)); }
 [data-forge2-mobile] :is(button, a, input, select) { -webkit-tap-highlight-color: color-mix(in srgb, var(--mobile-accent) 24%, transparent); }
 [data-forge2-mobile] .forge2-mobile-toolbar svg {
   width: 19px;
