@@ -37,9 +37,23 @@ html[data-skin="term1"] .terminal-deal-rail { display: block; min-width: 0; }
   border-color: #c89163;
   color: #ffdfb6;
 }
-.deal-rail-head [data-action="pin"] {
+.terminal-deal-rail > [data-action="pin"], .bottom-bar .deal-table-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: auto;
+  min-height: 25px;
+  height: auto;
+  padding: 3px 8px;
   background: linear-gradient(155deg, #563b25, #2b221e);
   border-color: #9a704e;
+  font: 650 .68rem/1.2 system-ui, sans-serif;
+}
+.terminal-deal-rail > [data-action="pin"] { width: 100%; margin-bottom: 6px; }
+.bottom-bar .deal-table-pin { display: none; }
+@media (min-width: 1120px) and (hover: hover) {
+  html[data-skin="term1"] .bottom-bar .deal-table-pin { display: inline-flex; }
 }
 .deal-rail-lists, .deal-rail-items { display: grid; min-width: 0; gap: 4px; }
 .deal-rail-lists { gap: 7px; color: var(--muted); font-size: .69rem; }

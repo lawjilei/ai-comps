@@ -68,10 +68,16 @@
     const lists = section.querySelector(".deal-rail-lists");
     const grouping = iconButton("group", "Group by category");
     const pin = iconButton("pin", "Pin deals");
+    pin.append("Pin deals");
     grouping.setAttribute("aria-haspopup", "dialog");
     pin.setAttribute("aria-haspopup", "dialog");
-    head.append(grouping, pin);
+    head.append(grouping);
+    head.after(pin);
     rail.append(section);
+
+    const tablePin = pin.cloneNode(true);
+    tablePin.classList.add("deal-table-pin");
+    rows.closest("#bottom")?.querySelector(".bottom-bar .seg")?.after(tablePin);
 
     const picker = openDialog("Pin deals", '<div class="deal-picker-controls">' +
       '<label>Search deals in the table<input type="search" placeholder="Deal or category…" autofocus></label>' +
@@ -293,7 +299,13 @@
       if (active() && desktop.matches && !document.querySelector("dialog[open]")) dialog.showModal();
     }
 
-    pin.addEventListener("click", () => { search.value = ""; renderPicker(); show(picker); });
+    function openPicker() {
+      search.value = "";
+      renderPicker();
+      show(picker);
+    }
+    pin.addEventListener("click", openPicker);
+    tablePin.addEventListener("click", openPicker);
     grouping.addEventListener("click", () => show(menu));
     search.addEventListener("input", renderPicker);
     unpinAll.addEventListener("click", () => { pins = []; save(); search.focus(); });
