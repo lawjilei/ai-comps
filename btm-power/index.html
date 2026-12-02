@@ -704,6 +704,7 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 </style>
 <link rel="stylesheet" href="../assets/ember-forge-2.css">
 <link rel="stylesheet" href="../assets/dashboard-mobile.css">
+<link rel="stylesheet" href="../assets/dashboard-desktop.css">
 <link rel="stylesheet" href="../assets/ember-forge-3.css">
 <script src="../assets/dashboard-mobile.js" defer></script>
 </head>
@@ -1677,6 +1678,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
       raf = 0; st.textContent = ""; wrap.classList.remove("cols-fit"); tab.hidden = true;
       const ths = table.querySelectorAll("thead th");
       if (!ths.length || pane.getAttribute("data-state") === "collapsed" || window.matchMedia("(max-width: 980px)").matches) return;
+      if (!all) wrap.scrollLeft = 0;
       if (table.offsetWidth <= wrap.clientWidth + 1) return;
       tab.hidden = false;
       const avail = wrap.clientWidth;
@@ -1685,7 +1687,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
       if (extra <= 0) { tab.hidden = true; return; }
       if (all) { tab.innerHTML = LESS + "<span>Fewer</span>"; tab.title = "Hide the extra columns and fit the table to the pane"; tab.setAttribute("aria-expanded", "true"); return; }
       st.textContent = "#bottom table tr > :nth-child(n+" + (k + 1) + ") { display: none; }";
-      wrap.classList.add("cols-fit"); wrap.scrollLeft = 0;
+      wrap.classList.add("cols-fit");
       tab.innerHTML = MORE + "<span>+" + extra + " cols</span>"; tab.title = "Show " + extra + " more column" + (extra === 1 ? "" : "s"); tab.setAttribute("aria-expanded", "false");
     }
     const queue = () => { if (!raf) raf = requestAnimationFrame(fit); };

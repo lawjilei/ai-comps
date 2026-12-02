@@ -6,6 +6,24 @@
   const deals = document.getElementById("bottom");
   if (!filters || !display || !charts || !deals || !window.HTMLDialogElement?.prototype.showModal) return;
 
+  const desktop = document.createElement("nav");
+  desktop.className = "dashboard-desktop-controls";
+  desktop.setAttribute("aria-label", "Dashboard controls");
+  desktop.innerHTML = `
+    <a class="dashboard-index-link" href="../">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 11 8.5-7 8.5 7M6 10v9.5h12V10m-8 9.5v-5h4v5"/></svg>Index
+    </a>
+    <button type="button" aria-haspopup="dialog" aria-controls="forge2-mobile-sheet">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M9 4v4m6 2v4M9 16v4"/></svg>Display settings
+    </button>`;
+  display.after(desktop);
+
+  const index = desktop.querySelector("a");
+  function updateIndex() {
+    const skin = document.documentElement.dataset.skin;
+    index.href = skin === "ember2" || skin === "ember3" ? "../#v-" + skin + "-standard" : "../";
+  }
+
   const toolbar = document.createElement("nav");
   toolbar.className = "forge2-mobile-toolbar";
   toolbar.setAttribute("aria-label", "Dashboard controls");
@@ -48,12 +66,22 @@
   function sync() {
     const active = width.matches;
     document.body.toggleAttribute("data-forge2-mobile", active);
-    if (!active && sheet.open) {
+    if (sheet.open) {
       sheet.close();
       restoreControls();
     }
   }
 
+  function openControls(action) {
+    mounted = action === "filters" ? filters : display;
+    placeholder = document.createComment("Dashboard control position");
+    mounted.before(placeholder);
+    slot.append(mounted);
+    title.textContent = action === "filters" ? "Deal filters" : "Display settings";
+    sheet.showModal();
+  }
+
+  desktop.querySelector("button").addEventListener("click", () => openControls("display"));
   toolbar.addEventListener("click", event => {
     const action = event.target.closest("button")?.dataset.action;
     switch (action) {
@@ -66,18 +94,19 @@
         break;
       case "filters":
       case "display":
-        mounted = action === "filters" ? filters : display;
-        placeholder = document.createComment("Mobile control position");
-        mounted.before(placeholder);
-        slot.append(mounted);
-        title.textContent = action === "filters" ? "Deal filters" : "Display settings";
-        sheet.showModal();
+        openControls(action);
         break;
     }
   });
 
+  sheet.addEventListener("keydown", event => {
+    if (event.key === "Escape") event.stopPropagation();
+  });
   sheet.addEventListener("close", restoreControls);
   document.body.append(toolbar, sheet);
+  document.body.setAttribute("data-dashboard-controls", "");
   width.addEventListener("change", sync);
+  window.addEventListener("skinchange", updateIndex);
+  updateIndex();
   sync();
 })();
