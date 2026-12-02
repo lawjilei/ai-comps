@@ -12,15 +12,16 @@ a:hover{border-color:var(--accent)}a small{display:block;color:var(--muted);font
 </style>
 <link rel="stylesheet" href="assets/ember-forge-2.css">
 <link rel="stylesheet" href="assets/ember-forge-3.css">
+<link rel="stylesheet" href="assets/terminal-dark.css">
 <script>
-  const indexSkin = () => /^#v-(ember[23])-standard$/.exec(location.hash)?.[1];
+  const indexSkin = () => /^#v-(ember[23]|term1)-standard$/.exec(location.hash)?.[1];
   function setIndexSkin() {
     const skin = indexSkin();
     if (skin) document.documentElement.dataset.skin = skin;
     else delete document.documentElement.dataset.skin;
     const label = document.querySelector('.forge2-index-label');
     if (label && skin) {
-      label.textContent = 'Ember Forge ' + skin.slice(-1);
+      label.textContent = skin === 'term1' ? 'Terminal Dark 1' : 'Ember Forge ' + skin.slice(-1);
       document.querySelectorAll('.forge2-index-sectors a').forEach(link => {
         const path = link.getAttribute('href').split('#')[0];
         link.setAttribute('href', path + location.hash);
