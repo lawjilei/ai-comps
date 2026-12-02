@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="9" viewBox="0 0 90 9" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="recess" x2="0" y2="1">
+      <stop stop-color="#657780"/>
+      <stop offset=".43" stop-color="#9babb2"/>
+      <stop offset="1" stop-color="#d8e2e6"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#e3eaed"/>
+      <stop offset=".42" stop-color="#bdcbd1"/>
+      <stop offset="1" stop-color="#7d9099"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 1h82l4 4-4 3H4L0 5Z" fill="url(#recess)"/>
+  <path d="M4.5 2h81l3 3-3 2h-81l-3-2Z" fill="url(#metal)"/>
+  <path d="M5 8h80" stroke="#f6fcff" stroke-opacity=".74"/>
+  <path d="M17 4.5h22l2-1h8l2 1h22" fill="none" stroke="#43555f" stroke-width=".85"/>
+  <path d="M41 3.5h8" stroke="#f4a571" stroke-width=".85"/>
+  <path d="M23 5.8h12m20 0h12" stroke="#4c626e" stroke-width=".85" stroke-dasharray="1.3 1.7"/>
+  <g fill="#627681" stroke="#e8f0f2" stroke-width=".5">
+    <circle cx="8" cy="4.7" r="2"/>
+    <circle cx="82" cy="4.7" r="2"/>
+  </g>
+  <path d="m7 5.3 2-1.2m72 1.2 2-1.2" stroke="#344851" stroke-width=".65"/>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 218">
+  <defs>
+    <linearGradient id="porcelain" x1=".9" y1=".06" x2=".16" y2=".93">
+      <stop stop-color="#52636d"/>
+      <stop offset=".14" stop-color="#bac9d0"/>
+      <stop offset=".29" stop-color="#fffdf2"/>
+      <stop offset=".38" stop-color="#fff"/>
+      <stop offset=".54" stop-color="#e4dfd5"/>
+      <stop offset=".69" stop-color="#a59782"/>
+      <stop offset=".79" stop-color="#e9dfcb"/>
+      <stop offset=".94" stop-color="#7f7a75"/>
+      <stop offset="1" stop-color="#373d42"/>
+    </linearGradient>
+    <linearGradient id="silver" x1=".85" y1="0" x2=".15" y2="1">
+      <stop stop-color="#fdf9e7"/>
+      <stop offset=".21" stop-color="#fff"/>
+      <stop offset=".37" stop-color="#a7b6bf"/>
+      <stop offset=".55" stop-color="#f0e7d6"/>
+      <stop offset=".78" stop-color="#bba483"/>
+      <stop offset="1" stop-color="#665b51"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".5" y1="0" x2=".65" y2="1">
+      <stop stop-color="#3f1e0d"/>
+      <stop offset=".19" stop-color="#bb6221"/>
+      <stop offset=".33" stop-color="#ffbe6e"/>
+      <stop offset=".43" stop-color="#fff3b5"/>
+      <stop offset=".56" stop-color="#c36e26"/>
+      <stop offset=".73" stop-color="#74330f"/>
+      <stop offset=".88" stop-color="#ffc963"/>
+      <stop offset="1" stop-color="#f8db98"/>
+    </linearGradient>
+    <linearGradient id="flare" x1=".12" y1="0" x2=".84" y2="1">
+      <stop stop-color="#a94510" stop-opacity=".35"/>
+      <stop offset=".3" stop-color="#ff9328"/>
+      <stop offset=".52" stop-color="#fff6bb"/>
+      <stop offset=".7" stop-color="#ffb145"/>
+      <stop offset="1" stop-color="#a64d1c" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="mineral" x1=".18" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fff9da"/>
+      <stop offset=".2" stop-color="#ffd883"/>
+      <stop offset=".46" stop-color="#ffaf31"/>
+      <stop offset=".75" stop-color="#dd6410"/>
+      <stop offset="1" stop-color="#8e330c"/>
+    </linearGradient>
+    <radialGradient id="well">
+      <stop stop-color="#ad6224"/>
+      <stop offset=".53" stop-color="#4c2b1c"/>
+      <stop offset=".77" stop-color="#252222"/>
+      <stop offset="1" stop-color="#121e23"/>
+    </radialGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#fff5bf" stop-opacity=".93"/>
+      <stop offset=".24" stop-color="#ffc34f" stop-opacity=".7"/>
+      <stop offset=".7" stop-color="#ff8025" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#ff8025" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-.18" y="-.16" width="1.36" height="1.39">
+      <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#15252d" flood-opacity=".58"/>
+    </filter>
+    <filter id="light" x="-.55" y="-.55" width="2.1" height="2.1">
+      <feGaussianBlur stdDeviation="2.7" result="halo"/>
+      <feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="wing">
+      <!-- The pale outer shell sweeps out of the darker gold seam and back into the lower mount. -->
+      <path d="M117 29C102 49 79 48 53 37 36 30 18 19 11 16c12 26 5 56 12 85 8 31 34 44 36 67 2 16-6 28-14 35 25-4 40-13 51-26 12-15 17-32 20-53Z" fill="url(#gold)" stroke="#7a4a2f" stroke-width="1.2"/>
+      <path d="M105 38C78 60 40 34 13 17c10 23 5 48 8 71 4 30 15 41 34 60 12 13 15 31-4 51 24-5 40-15 48-29 8-14 8-26 4-37-15-25-43-40-38-64 2-10 19-14 40-31Z" fill="url(#porcelain)" stroke="#c4c5bc" stroke-width="1.3"/>
+      <path d="M14 19c13 24 18 48 22 69 5 25 28 38 39 56 9 16 5 33-18 51 17-6 30-15 36-27 8-17 5-29-5-40-16-19-40-35-39-54 1-9 8-15 19-19C47 42 27 32 14 19Z" fill="url(#silver)" opacity=".96"/>
+      <path d="M18 28c16 31 18 63 35 81 15 15 39 32 33 55-1 8-7 16-15 23" fill="none" stroke="#fff9e7" stroke-width="2.3" stroke-linecap="round" opacity=".9"/>
+      <path d="M28 32c13 7 30 18 48 19-18 11-22 23-15 39 9 19 25 28 33 42 10 18 7 32-3 44" fill="none" stroke="#492b1b" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M28 32c13 7 30 18 48 19-18 11-22 23-15 39 9 19 25 28 33 42 10 18 7 32-3 44" fill="none" stroke="url(#flare)" stroke-width="1.55" stroke-linecap="round" filter="url(#light)"/>
+      <path d="M17 27c10 22 12 46 14 65m2 9 3 10m21 83c15-7 22-14 28-23m-41-67c3 8 7 13 12 18" fill="none" stroke="#fff" stroke-width="1.05" stroke-linecap="round" opacity=".86"/>
+      <path d="M36 46c10 7 19 11 25 12m-8 69c7 8 13 13 16 24m-6 32c5-6 7-12 8-17" fill="none" stroke="#52636b" stroke-width=".9" stroke-linecap="round" opacity=".82"/>
+      <path d="M31 57l5 9m-3-1 5 9m-3-1 4 8m22 78 1 6m4-5 1 5m4-6v5" fill="none" stroke="#d1baa0" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M120 46c20-3 36-4 59 11 29 20 28 63 14 86-15 26-47 40-73 53-26-13-58-27-73-53-14-23-15-66 14-86 23-15 39-14 59-11Z" fill="url(#well)" stroke="#a6acaa" stroke-width="3"/>
+    <path d="M60 79c22-26 46-23 60-20 14-3 38-6 60 20m-120 57c18 27 41 34 60 44 19-10 42-17 60-44" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M70 81c15-20 39-23 50-20 11-3 35 0 50 20m-102 46c8 22 32 38 52 47 20-9 44-25 52-47" fill="none" stroke="#ffba58" stroke-width="1" stroke-dasharray="1 3" opacity=".77"/>
+    <use href="#wing"/>
+    <use href="#wing" transform="translate(240) scale(-1 1)"/>
+    <path d="M120 15c8 20 23 36 36 51 14 15 19 31 11 51-10 27-38 39-47 66-9-27-37-39-47-66-8-20-3-36 11-51 13-15 28-31 36-51Z" fill="#2c2521" stroke="url(#gold)" stroke-width="4.5"/>
+    <path d="M120 22c10 21 20 34 33 48 15 19 13 36 4 52-12 20-25 24-37 49-12-25-25-29-37-49-9-16-11-33 4-52 13-14 23-27 33-48Z" fill="url(#well)" stroke="#dcae72" stroke-width="1.25"/>
+    <path d="M120 30c-8 23-23 37-32 54-10 19 1 41 15 55m17-109c8 23 23 37 32 54 10 19-1 41-15 55" fill="none" stroke="url(#flare)" stroke-width="1.75" filter="url(#light)"/>
+    <ellipse cx="120" cy="103" rx="57" ry="61" fill="url(#bloom)" opacity=".86"/>
+    <path d="m120 42 26 42 9 23-12 21-23 28-23-28-12-21 9-23Z" fill="url(#mineral)" stroke="#ffe3a2" stroke-width="1.45"/>
+    <path d="m120 42 11 45-11 21-20-10-6-14Z" fill="#fff4c2" opacity=".85"/>
+    <path d="m120 42 26 42-15 3Z" fill="#ffab35" opacity=".74"/>
+    <path d="m146 84 9 23-35 1 11-21Z" fill="#ffe490" opacity=".8"/>
+    <path d="m85 107 15-9 20 10-23 20Z" fill="#e39029"/>
+    <path d="m120 108 35-1-12 21-23 28 6-32Z" fill="#ffa226"/>
+    <path d="m97 128 23-20 6 16-6 32Z" fill="#ffcc57"/>
+    <path d="m120 45 11 42-11 21-20-10m20 10 6 16-6 29" fill="none" stroke="#fff0a3" stroke-width="1.15" stroke-opacity=".82"/>
+    <path d="m120 57-13 31 13-9 11 10Z" fill="#fff6d0" opacity=".92"/>
+    <path d="M120 88 124 103l17 4-17 4-4 16-4-16-16-4 16-4Z" fill="#fff9d4" filter="url(#light)"/>
+    <path d="M120 184c-6-8-9-10-17-14 5 14 10 21 17 29 7-8 12-15 17-29-8 4-11 6-17 14Z" fill="url(#gold)" stroke="#eac88d"/>
+    <path d="m114 185 6 9 6-9" fill="none" stroke="#fff1be" stroke-width="1.2"/>
+  </g>
+</svg>

@@ -11,12 +11,24 @@ a:hover{border-color:var(--accent)}a small{display:block;color:var(--muted);font
 .foot{color:var(--muted);font-size:.75rem;margin-top:14px}
 </style>
 <link rel="stylesheet" href="assets/ember-forge-2.css">
+<link rel="stylesheet" href="assets/ember-forge-3.css">
 <script>
+  const indexSkin = () => /^#v-(ember[23])-standard$/.exec(location.hash)?.[1];
   function setIndexSkin() {
-    if (location.hash === '#v-ember2-standard') document.documentElement.dataset.skin = 'ember2';
+    const skin = indexSkin();
+    if (skin) document.documentElement.dataset.skin = skin;
     else delete document.documentElement.dataset.skin;
+    const label = document.querySelector('.forge2-index-label');
+    if (label && skin) {
+      label.textContent = 'Ember Forge ' + skin.slice(-1);
+      document.querySelectorAll('.forge2-index-sectors a').forEach(link => {
+        const path = link.getAttribute('href').split('#')[0];
+        link.setAttribute('href', path + location.hash);
+      });
+    }
   }
   setIndexSkin();
+  document.addEventListener('DOMContentLoaded', setIndexSkin);
   window.addEventListener('hashchange', setIndexSkin);
 </script>
 </head><body class="forge2-landing">

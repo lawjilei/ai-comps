@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="322" height="60" viewBox="0 0 322 60">
+  <defs>
+    <linearGradient id="ceramic" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".48" stop-color="#f4f8f9"/>
+      <stop offset=".55" stop-color="#e1e9ec"/>
+      <stop offset=".83" stop-color="#c4d1d7"/>
+      <stop offset="1" stop-color="#99adb8"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#21303b"/>
+      <stop offset=".48" stop-color="#101a22"/>
+      <stop offset=".5" stop-color="#263d4a"/>
+      <stop offset="1" stop-color="#111d26"/>
+    </linearGradient>
+    <linearGradient id="amber">
+      <stop stop-color="#9f3908"/>
+      <stop offset=".38" stop-color="#ff8d3c"/>
+      <stop offset=".69" stop-color="#ffdb98"/>
+      <stop offset="1" stop-color="#e56823"/>
+    </linearGradient>
+    <pattern id="grille" width="5" height="6" patternUnits="userSpaceOnUse">
+      <path d="m0 6 4-6" stroke="#6f828b" stroke-width="1.5"/>
+      <path d="m3 4 2-3" stroke="#fff" stroke-width=".65"/>
+    </pattern>
+    <g id="bolt">
+      <circle r="5.5" fill="#83939b" opacity=".7"/>
+      <path d="M-4.3-2.4 0-4.9l4.3 2.5v4.8L0 4.9l-4.3-2.5Z" fill="#b7c4c9" stroke="#faffff"/>
+      <circle r="2.25" fill="#52646e"/>
+      <path d="m-1.1.8 2.2-1.6" stroke="#202d35" stroke-width=".85"/>
+    </g>
+  </defs>
+  <path d="M25 10h67l14 7h96l12-8h72l23 16v14l-17 13h-72l-17 5H91L78 50H22L7 38V23Z" fill="#4d626c" opacity=".24"/>
+  <path d="M24 6h68l15 7h92l13-8h76l21 17v13l-18 14h-73l-15 4H91l-14-8H23L8 35V21Z" fill="url(#ceramic)" stroke="#8e9fa9"/>
+  <path d="M24 8h67l15 8h94l13-9h74l20 16v11l-17 13h-73l-15 4H92l-14-8H24L10 34V22Z" fill="none" stroke="#fff" stroke-width="1.4"/>
+  <path d="M76 23h43l11-7h66l11 7h39l11 8-11 8h-38l-10 6h-69l-12-6H77l-10-8Z" fill="url(#glass)" stroke="#788991" stroke-width="1.2"/>
+  <path d="M78 25h40l12-7h65l11 7h39l9 6-9 6h-38l-10 6h-67l-12-6H78l-8-6Z" fill="none" stroke="#48616f" stroke-width=".75"/>
+  <path d="M82 32h38l10-6h58l10 7h44" fill="none" stroke="#724023" stroke-width="4.3"/>
+  <path d="M82 32h38l10-6h58l10 7h44" fill="none" stroke="url(#amber)" stroke-width="1.7"/>
+  <path d="M135 37h42" stroke="#96b4bf" stroke-width="2" stroke-dasharray="2 4"/>
+  <path d="m19 24 9-7h36M22 40h39m201-24h27l12 10m-47 15h32l12-9" fill="none" stroke="#81939e"/>
+  <path d="M39 26h18v8H39zm226 0h20v8h-20z" fill="url(#grille)"/>
+  <use href="#bolt" x="29" y="31"/>
+  <use href="#bolt" x="292" y="31"/>
+  <path d="M181 37h4m3 0h3" stroke="#ffb56a" stroke-width="2.1"/>
+</svg>
