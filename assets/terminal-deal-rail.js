@@ -66,14 +66,24 @@
     const section = document.createElement("section");
     section.className = "deal-rail";
     section.innerHTML = '<div class="dashboard-rail-heading deal-rail-head"><span></span></div>' +
-      '<div class="deal-rail-lists"></div>';
+      '<div class="deal-rail-lists"><div class="deal-rail-items" id="pinned-deal-items"></div></div>';
     const head = section.querySelector(".deal-rail-head");
     const heading = head.querySelector("span");
     const lists = section.querySelector(".deal-rail-lists");
+    const items = lists.firstElementChild;
+    const expand = document.createElement("button");
+    expand.type = "button";
+    expand.className = "deal-rail-expand";
+    expand.setAttribute("aria-controls", items.id);
+    expand.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 4 5 5 5-5m-10 7 5 5 5-5"/></svg><span></span>';
+    expand.hidden = true;
+    const expandLabel = expand.querySelector("span");
+    let expanded = false;
+    let fitFrame = 0;
     const pin = iconButton("pin", "Pin deals");
     pin.setAttribute("aria-haspopup", "dialog");
     head.append(pin);
-    rail.append(section);
+    rail.append(section, expand);
 
     const tablePin = pin.cloneNode(true);
     tablePin.classList.add("deal-table-pin");
@@ -162,7 +172,7 @@
       const remove = iconButton("unpin", "Unpin " + name);
       remove.addEventListener("click", () => {
         setPinned(name, false);
-        pin.focus();
+        pin.focus({ preventScroll: true });
       });
       handle.addEventListener("keydown", event => {
         if (!["ArrowUp", "ArrowDown"].includes(event.key)) return;
@@ -230,14 +240,74 @@
       const title = pins === null ? "Last 10 Deals" : "Pinned Deals";
       heading.textContent = title;
       section.setAttribute("aria-label", title);
-      const scrollTop = lists.firstElementChild?.scrollTop || 0;
-      const items = document.createElement("div");
-      items.className = "deal-rail-items";
       const names = pinnedNames();
-      items.append(names.length ? groupedItems(names, makeRow) : "No pinned deals");
-      lists.replaceChildren(items);
-      items.scrollTop = scrollTop;
+      items.replaceChildren(names.length ? groupedItems(names, makeRow) : "No pinned deals");
+      queueFit();
     }
+
+    function fitPins() {
+      if (!desktop.matches || !rail.clientHeight) return;
+      const children = Array.from(items.children);
+      const scrollTop = rail.scrollTop;
+      const origin = rail.getBoundingClientRect().top + rail.clientTop - scrollTop;
+      const focused = document.activeElement;
+
+      // Measure the full list against the rail, including its themed footer and padding.
+      for (const child of children) child.hidden = false;
+      expand.hidden = false;
+      const footerHeight = expand.offsetHeight + parseFloat(getComputedStyle(rail).rowGap);
+      const fullHeight = rail.scrollHeight;
+      if (!children.length || fullHeight - footerHeight <= rail.clientHeight + 1) {
+        expanded = false;
+        expand.hidden = true;
+        expand.setAttribute("aria-expanded", "false");
+        if (focused === expand) pin.focus({ preventScroll: true });
+        return;
+      }
+
+      const roomBelow = fullHeight - (items.getBoundingClientRect().bottom - origin);
+      const boundary = rail.clientHeight - roomBelow + 1;
+      let lastVisible = -1;
+      for (const [i, child] of children.entries()) {
+        if (child.classList.contains("deal-rail-row") && child.getBoundingClientRect().bottom - origin <= boundary) lastVisible = i;
+      }
+      let remaining = 0;
+      for (const child of children.slice(lastVisible + 1)) {
+        child.hidden = !expanded;
+        if (child.classList.contains("deal-rail-row")) remaining++;
+      }
+      expand.setAttribute("aria-expanded", String(expanded));
+      expandLabel.textContent = expanded ? "Show fewer" : "+" + remaining + (remaining === 1 ? " deal" : " deals");
+      expand.title = expanded ? "Show only deals that fit in the sidebar" : "Show all pinned deals";
+      if (focused?.closest(".deal-rail-items > [hidden]")) expand.focus({ preventScroll: true });
+    }
+
+    function queueFit() {
+      if (fitFrame) return;
+      fitFrame = requestAnimationFrame(() => { fitFrame = 0; fitPins(); });
+    }
+
+    expand.addEventListener("click", event => {
+      const next = items.querySelector(".deal-rail-row[hidden]");
+      const previous = next?.previousElementSibling;
+      const start = previous?.matches(".deal-group-heading[hidden]") ? previous : next;
+      expanded = !expanded;
+      fitPins();
+      if (start && expanded) {
+        // Reveal the additional deals using the sidebar's own scroll position.
+        rail.scrollTop += Math.max(0, start.getBoundingClientRect().top - rail.getBoundingClientRect().top - 9);
+        if (event.detail === 0) next.querySelector(".dashboard-rail-deal").focus({ preventScroll: true });
+      }
+    });
+
+    const resize = new ResizeObserver(queueFit);
+    resize.observe(rail);
+    for (const child of rail.children) {
+      if (child !== section && child !== expand) resize.observe(child);
+    }
+    resize.observe(head);
+    document.fonts?.ready.then(queueFit);
+    window.addEventListener("densityhandover", queueFit);
 
     function syncPicker() {
       const current = pinnedNames();
