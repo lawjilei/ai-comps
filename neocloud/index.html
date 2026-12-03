@@ -674,8 +674,10 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <link rel="stylesheet" href="../assets/hookem-horns.css">
 <script src="../assets/dashboard-mobile.js" defer></script>
 <link rel="stylesheet" href="../assets/terminal-deal-rail.css?v=table-swatches">
-<script src="../assets/terminal-deal-rail.js?v=deal-pins-3" defer></script>
+<link rel="stylesheet" href="../assets/deal-color-controls.css?v=1">
+<script src="../assets/terminal-deal-rail.js?v=color-by-1" defer></script>
 <script src="../assets/dashboard-navigation.js?v=deal-pins-2" defer></script>
+<script src="../assets/deal-color-controls.js?v=1" defer></script>
 </head>
 <body>
 
@@ -1753,9 +1755,10 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
         if (c.k === "deal") {
           const label = escapeHtml(v || "—");
           const inner = d.url ? '<a class="deal-link" href="' + escapeHtml(d.url) + '" target="_blank" rel="noopener">' + label + "</a>" : label;
-          return '<td class="deal" title="' + escapeHtml(v || "") + '">' + inner + "</td>";
+          const category = groupMeta(d);
+          const swatch = '<span class="dot" title="' + escapeHtml(category.label) + '" style="background:' + category.color + '"></span>';
+          return '<td class="deal" title="' + escapeHtml(v || "") + '">' + swatch + inner + "</td>";
         }
-        if (c.k === "tenantType") return '<td><span class="dot" style="background:' + typeMeta(d).color + '"></span>' + escapeHtml(v) + "</td>";
         if (c.k === "county") return "<td>" + escapeHtml(v || "—") + "</td>";
         if (c.k === "coords") {
           if (!d.ll) return "<td>—</td>";
@@ -1797,7 +1800,8 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
 
   window.DEAL_RAIL = {
     announced: d => d.announced,
-    category: typeMeta,
+    category: groupMeta,
+    colorBy: { select: els.colorBy, legend: groups, dealColumn: "deal" },
     groups: {
       "Customer type": d => typeMeta(d).label, "Platform": platformGroup, "Tier": d => d.tier,
       "State": d => d.state, "Power": d => d.power, "Announce year": d => (d.announced || "").slice(0, 4)
