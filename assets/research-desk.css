@@ -175,6 +175,22 @@
 .deal-rail-row .research-pin-compare:focus-visible { opacity: 1; }
 .deal-rail-row .research-pin-compare[aria-pressed="true"] { border-color: var(--accent); }
 .deal-rail-row:has(.research-pin-compare[aria-pressed="true"]) .dashboard-rail-deal { border-inline-end-color: var(--accent); }
+#dealTable .research-table-compare {
+  margin-inline-start: auto;
+  width: 20px;
+  height: 20px;
+}
+#dealTable .research-table-compare[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--panel2) 80%, var(--accent));
+  color: var(--text);
+}
+@media (hover: hover) and (pointer: fine) {
+  #dealTable tr:not(:hover):not(:focus-within) .research-table-compare[aria-pressed="false"] { opacity: 0; }
+}
+@media (pointer: coarse) {
+  #dealTable .research-table-compare { width: 28px; height: 28px; }
+}
 @media (max-width: 680px) {
   html[data-skin] [data-forge2-mobile] .bottom .bottom-bar:has(.research-tools) { height: auto; }
   .research-tools { flex: 0 0 100%; padding-block: 2px; }

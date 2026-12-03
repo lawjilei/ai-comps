@@ -228,7 +228,7 @@
 
   function syncCompare() {
     toolButtons.get("compare").textContent = compared.length ? "Compare (" + (compared.length === 5 ? "5/5" : compared.length) + ")" : "Compare";
-    for (const item of document.querySelectorAll(".research-pin-compare, .research-inspector-compare")) {
+    for (const item of document.querySelectorAll(".research-pin-compare, .research-inspector-compare, .research-table-compare")) {
       const selected = compared.includes(item.dataset.deal);
       item.setAttribute("aria-pressed", String(selected));
       if (item.classList.contains("research-inspector-compare")) item.textContent = selected ? "Remove from comparison" : "Add to comparison";
@@ -577,9 +577,16 @@
     returnToRow = { name: node.textContent.trim(), top: tableWrap.scrollTop, left: tableWrap.scrollLeft };
   }
   table.addEventListener("click", event => {
+    const compare = event.target.closest(".research-table-compare");
+    if (compare) {
+      event.stopPropagation();
+      toggleCompare(compare.dataset.deal);
+      return;
+    }
     if (event.target.closest("a")) return;
     captureRow(event.target.closest("tbody tr")?.querySelector(".deal-name"));
   }, true);
+  new MutationObserver(syncCompare).observe(table.tBodies[0], { childList: true });
   table.addEventListener("keydown", event => {
     const current = event.target.closest(".deal-name");
     if (!current || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
