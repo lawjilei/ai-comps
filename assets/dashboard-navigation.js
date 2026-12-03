@@ -79,7 +79,7 @@
 
     function updateDeals() {
       const buttons = Array.from(dealRows.rows).slice(0, 3).flatMap(row => {
-        const name = row.querySelector(".deal-link")?.textContent.trim() || row.cells[0]?.textContent.trim();
+        const name = dealTableSource.rowName(row);
         if (!name || row.classList.contains("empty") || row.cells.length < 2) return [];
         const button = document.createElement("button");
         button.type = "button";

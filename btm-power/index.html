@@ -674,8 +674,10 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <script src="../assets/dashboard-mobile.js" defer></script>
 <link rel="stylesheet" href="../assets/terminal-deal-rail.css?v=rail-fit-1">
 <link rel="stylesheet" href="../assets/deal-color-controls.css?v=2">
-<script src="../assets/terminal-deal-rail.js?v=rail-fit-1" defer></script>
-<script src="../assets/dashboard-navigation.js?v=all-skins-1" defer></script>
+<link rel="stylesheet" href="../assets/deal-table-source.css?v=1">
+<script src="../assets/deal-table-source.js?v=1"></script>
+<script src="../assets/terminal-deal-rail.js?v=source-icon-1" defer></script>
+<script src="../assets/dashboard-navigation.js?v=source-icon-1" defer></script>
 <script src="../assets/deal-color-controls.js?v=2" defer></script>
 </head>
 <body>
@@ -1239,7 +1241,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   // ---------- Table ----------
   const firmPill = f => { const m = FIRMS.find(x => x.id === f) || { color: skinColor("#9AA3B2") }; return '<span style="color:' + m.color + '">' + escapeHtml(f) + "</span>"; };
   const COLS = [
-    { k: "n", l: "Deal (link to source)" },
+    { k: "n", l: dealTableSource.heading },
     { k: "ann", l: "Announced" }, { k: "cust", l: "Customer" },
     { k: "cat", l: "Deal Type", get: d => catLabel(d.cat) },
     { k: "firm", l: "Firmness" },
@@ -1269,10 +1271,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     });
     tbody.innerHTML = sorted.length ? sorted.map(d => "<tr>" + COLS.map(c => {
       const v = cellVal(d, c);
-      if (c.k === "n") {
-        const { color, label } = groupMeta(d);
-        return '<td class="deal" title="' + escapeHtml(d.n) + '"><span class="dot" title="' + escapeHtml(label) + '" style="background:' + color + '"></span><a class="deal-link" href="' + escapeHtml(d.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(d.n) + "</a></td>";
-      }
+      if (c.k === "n") return dealTableSource.cell(d.n, d.url, groupMeta(d));
       if (c.k === "firm") return "<td>" + firmPill(d.firm) + "</td>";
       if (c.k === "ann") return "<td>" + (v ? (d.approx ? "~" : "") + escapeHtml(v) : "—") + "</td>";
       if (c.k === "note" || c.k === "struct" || c.k === "kwmoLbl" || c.k === "capexLbl" || c.k === "mwhLbl") return '<td class="wrapc' + (c.k === "note" ? " wide" : "") + '" title="' + (v ? escapeHtml(v) : "") + '">' + (v ? escapeHtml(v) : "—") + "</td>";
@@ -1491,7 +1490,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     });
     eachChart(c => c.update("none"));
   }
-  function rowName(tr) { const a = tr.querySelector("a.deal-link"); return ((a || tr.cells[0] || {}).textContent || "").trim(); }
+  const { rowName } = dealTableSource;
   function markTable(scroll) {
     let hit = null;
     document.querySelectorAll("#dealTable tbody tr").forEach(tr => { const on = !!sel && rowName(tr) === sel; tr.classList.toggle("ux-sel", on); if (on) hit = tr; });
