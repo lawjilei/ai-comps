@@ -694,9 +694,12 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <link rel="stylesheet" href="../assets/sc-terran.css">
 <link rel="stylesheet" href="../assets/hookem-horns.css">
 <script src="../assets/dashboard-mobile.js" defer></script>
-<link rel="stylesheet" href="../assets/terminal-deal-rail.css?v=grouped-picker">
-<script src="../assets/terminal-deal-rail.js?v=grouped-picker" defer></script>
-<script src="../assets/dashboard-navigation.js?v=deal-pins-2" defer></script>
+<link rel="stylesheet" href="../assets/terminal-deal-rail.css?v=all-skins-1">
+<link rel="stylesheet" href="../assets/deal-color-controls.css?v=2">
+<script src="../assets/deal-color-palette.js?v=1"></script>
+<script src="../assets/terminal-deal-rail.js?v=all-skins-1" defer></script>
+<script src="../assets/dashboard-navigation.js?v=all-skins-1" defer></script>
+<script src="../assets/deal-color-controls.js?v=2" defer></script>
 </head>
 <body>
 
@@ -743,6 +746,19 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
         <option value="start">Start</option>
       </select>
     </label>
+    <label class="f">Color by
+      <select id="colorBy">
+        <option value="type" selected>Tenant type</option>
+        <option value="state">State</option>
+        <option value="lessor">Lessor</option>
+        <option value="tier">Tier</option>
+        <option value="tenant">Tenant</option>
+        <option value="term">Term range</option>
+        <option value="power">Power</option>
+        <option value="permitting">Permitting</option>
+        <option value="construction">Construction</option>
+      </select>
+    </label>
   </div>
   <div class="err-banner" id="chartError" role="alert"></div>
   <div class="kpis" id="kpis"></div>
@@ -751,15 +767,15 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <div class="scroll"><div class="wrap">
   <div class="charts">
     <div class="panel">
-      <h2>1st Year NOI $/MW/Yr <span class="hint">vs date · color = tenant type · size = IT MW</span></h2>
+      <h2>1st Year NOI $/MW/Yr <span class="hint">vs date · color = <span class="cby">tenant type</span> · size = IT MW</span></h2>
       <div class="chart-box"><canvas id="noiChart"></canvas></div>
     </div>
     <div class="panel">
-      <h2>NPV / MW <span class="hint">vs date · color = tenant type · size = total NPV</span></h2>
+      <h2>NPV / MW <span class="hint">vs date · color = <span class="cby">tenant type</span> · size = total NPV</span></h2>
       <div class="chart-box"><canvas id="npvChart"></canvas></div>
     </div>
     <div class="panel">
-      <h2>1st Year $/MW/Yr <span class="hint">vs date · color = tenant type · size = IT MW</span></h2>
+      <h2>1st Year $/MW/Yr <span class="hint">vs date · color = <span class="cby">tenant type</span> · size = IT MW</span></h2>
       <div class="chart-box"><canvas id="rentChart"></canvas></div>
     </div>
     <div class="panel">
@@ -767,7 +783,7 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
       <div class="chart-box"><canvas id="mwChart"></canvas></div>
     </div>
     <div class="panel span2">
-      <h2>Deal map <span class="hint">US sites · color = tenant type · size = IT MW · scroll to zoom, drag to pan, hover for detail</span></h2>
+      <h2>Deal map <span class="hint">US sites · color = <span class="cby">tenant type</span> · size = IT MW · scroll to zoom, drag to pan, hover for detail</span></h2>
       <div class="map-box" id="mapBox">
         <svg id="dealMap" viewBox="0 0 975 610" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of US data center deal sites"></svg>
         <div class="map-tip" id="mapTip" hidden></div>
@@ -776,7 +792,7 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
           <button type="button" id="mapZoomOut" aria-label="Zoom out">−</button>
           <button type="button" id="mapReset" aria-label="Reset view">⟲</button>
         </div>
-        <div class="map-legend" id="mapLegend"></div>
+        <div class="map-legend deal-color-map-legend" id="mapLegend"></div>
       </div>
       <div class="note" id="mapNote"></div>
     </div>
@@ -796,14 +812,14 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
       </label>
     </div>
     <div class="panel">
-      <h2>Base TCV by deal <span class="hint">all deals, $mm · color = tenant type</span></h2>
+      <h2>Base TCV by deal <span class="hint">all deals, $mm · color = <span class="cby">tenant type</span></span></h2>
       <div class="chart-box tall" id="barBox"><canvas id="barChart"></canvas></div>
-      <div class="note" id="barLegend"></div>
+      <div class="note deal-color-bar-legend" id="barLegend"></div>
     </div>
     <div class="panel">
-      <h2>1st Year $/MW/Yr by deal <span class="hint">deals with a first-year rent, $mm · color = tenant type</span></h2>
+      <h2>1st Year $/MW/Yr by deal <span class="hint">deals with a first-year rent, $mm · color = <span class="cby">tenant type</span></span></h2>
       <div class="chart-box tall" id="barBox2"><canvas id="barChart2"></canvas></div>
-      <div class="note" id="barLegend2"></div>
+      <div class="note deal-color-bar-legend" id="barLegend2"></div>
     </div>
   </div>
   <p class="foot">Data compiled from public filings and press releases. © HLJ Capital Advisors LLC</p>
@@ -1488,6 +1504,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     minMw: document.getElementById("minMw"),
     year: document.getElementById("year"),
     dateBasis: document.getElementById("dateBasis"),
+    colorBy: document.getElementById("colorBy"),
     kpis: document.getElementById("kpis"),
     meta: document.getElementById("meta"),
     tableCount: document.getElementById("tableCount"),
@@ -1588,8 +1605,6 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     { id: "neocloud", label: "Neocloud", color: "#E0508F" },
     { id: "other", label: "Other", color: "#9AA3B2" },
   ];
-  const paint = () => skinPaint(TENANT_TYPES);
-  paint();
   const HYPERSCALERS = ["aws", "meta", "meta (self-build)", "orcl", "oracle", "ig hyperscaler", "microsoft", "microsoft (self-build)", "msft", "google", "googl", "amzn", "amazon"];
   const FRONTIER_LABS = ["anthropic", "ai lab", "openai", "xai", "xai (self-build)"];
   const NEOCLOUDS = ["coreweave", "crwv", "fluidstack", "nscale", "core42", "tensorwave", "lambda", "crusoe", "neocloud", "nebius"];
@@ -1614,6 +1629,36 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     const id = tenantTypeId(d);
     return TENANT_TYPES.find(t => t.id === id) || TENANT_TYPES[TENANT_TYPES.length - 1];
   }
+
+  function termRange(d) {
+    const term = num(d.baseTermYrs);
+    if (term == null || term < 0) return null;
+    const start = Math.floor(term / 5) * 5;
+    return start + "–<" + (start + 5) + " years";
+  }
+
+  const deals = DATA.deals || [];
+  const colorModes = {
+    type: { groups: TENANT_TYPES, id: tenantTypeId },
+    state: dealColors.catalog(deals, d => stateTokens(d).length > 1 ? "Multiple states" : d.state),
+    lessor: dealColors.catalog(deals, d => d.ticker),
+    tier: dealColors.catalog(deals, d => d.tier),
+    tenant: dealColors.catalog(deals, d => d.tenant),
+    term: dealColors.catalog(deals, termRange),
+    power: dealColors.catalog(deals, d => d.power),
+    permitting: dealColors.catalog(deals, d => d.permitting, dealColors.status),
+    construction: dealColors.catalog(deals, d => d.construction, dealColors.status)
+  };
+  const paint = () => skinPaint(...Object.values(colorModes).map(mode => mode.groups));
+  paint();
+
+  function groups() { return colorModes[els.colorBy.value].groups; }
+  function groupOf(d) { return colorModes[els.colorBy.value].id(d); }
+  function groupMeta(d) {
+    const id = groupOf(d);
+    return groups().find(item => item.id === id);
+  }
+  function colorByLabel() { return els.colorBy.selectedOptions[0].textContent.trim(); }
 
   function dateOf(d) {
     const key = els.dateBasis && els.dateBasis.value === "start" ? "start" : "announced";
@@ -1685,8 +1730,8 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     }
     const trend = spec.trend === false ? [] : trendPoints(pts);
     const datasets = [];
-    TENANT_TYPES.forEach(tt => {
-      const data = pts.filter(p => tenantTypeId(p._deal) === tt.id);
+    groups().forEach(tt => {
+      const data = pts.filter(p => groupOf(p._deal) === tt.id);
       if (!data.length) return;
       datasets.push({
         type: "bubble", label: tt.label, data: data,
@@ -1707,12 +1752,12 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
       options: {
         animation: false, responsive: true, maintainAspectRatio: false,
         plugins: {
-          legend: { display: true, position: "top", labels: { boxWidth: 10, padding: 8, usePointStyle: true, font: { size: window.__chartFont || 11 } } },
+          legend: { display: true, position: "top", maxHeight: 90, labels: { boxWidth: 10, padding: 8, usePointStyle: true, font: { size: window.__chartFont || 11 } } },
           tooltip: { callbacks: {
             label(ctx) {
               const d = ctx.raw && ctx.raw._deal;
               if (!d) return "Trend";
-              const typeLine = "Type: " + tenantTypeMeta(d).label;
+              const typeLine = colorByLabel() + ": " + groupMeta(d).label;
               return tipLines(d, [typeLine].concat(spec.tips(d)));
             }
           }}
@@ -1845,13 +1890,13 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
 
   function buildBar(rows) {
     barRows = rows;
-    buildDealBar("barChart", "barBox", rows, d => num(d.baseTcvMm), "Base TCV ($mm)", d => tenantTypeMeta(d).color,
-      (d, v) => tipLines(d, ["Type: " + tenantTypeMeta(d).label, "Base TCV: " + fmt(v) + " $mm", "Announced: " + (barYm(d) || "—")]).slice(1));
+    buildDealBar("barChart", "barBox", rows, d => num(d.baseTcvMm), "Base TCV ($mm)", d => groupMeta(d).color,
+      (d, v) => tipLines(d, [colorByLabel() + ": " + groupMeta(d).label, "Base TCV: " + fmt(v) + " $mm", "Announced: " + (barYm(d) || "—")]).slice(1));
   }
 
   function buildBar2(rows) {
-    buildDealBar("barChart2", "barBox2", rows, d => num(d.y1RentPerMwYr), "1st Year $/MW/Yr ($mm)", d => tenantTypeMeta(d).color,
-      (d, v) => tipLines(d, ["Type: " + tenantTypeMeta(d).label, "1st Yr $/MW/Yr: $" + fmt(v) + "mm" + (d.y1RentTag ? " (" + String(d.y1RentTag).toLowerCase() + ")" : ""), "Announced: " + (barYm(d) || "—")]).slice(1));
+    buildDealBar("barChart2", "barBox2", rows, d => num(d.y1RentPerMwYr), "1st Year $/MW/Yr ($mm)", d => groupMeta(d).color,
+      (d, v) => tipLines(d, [colorByLabel() + ": " + groupMeta(d).label, "1st Yr $/MW/Yr: $" + fmt(v) + "mm" + (d.y1RentTag ? " (" + String(d.y1RentTag).toLowerCase() + ")" : ""), "Announced: " + (barYm(d) || "—")]).slice(1));
   }
 
   // ---------- Deal map ----------
@@ -1877,12 +1922,9 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     document.getElementById("mapReset").addEventListener("click", () => svg.transition().duration(350).call(map.zoom.transform, d3.zoomIdentity));
     map.tip = document.getElementById("mapTip");
     map.box = document.getElementById("mapBox");
-    const legend = document.getElementById("mapLegend");
-    legend.innerHTML = TENANT_TYPES.map(t => '<span><span class="sw" style="background:' + t.color + '"></span>' + t.label + "</span>").join("")
-      + '<span><span class="sw" style="background:transparent;border:1px dashed #9aa8bf"></span>Multi-site program</span>';
   }
   function mapTipHtml(d) {
-    const tt = tenantTypeMeta(d);
+    const tt = groupMeta(d);
     const row = (k, v) => (v == null || v === "—") ? "" : '<div><span class="k">' + k + ":</span> " + v + "</div>";
     return "<b>" + escapeHtml(d.deal) + "</b>"
       + '<div><span class="sw" style="background:' + tt.color + '"></span>' + escapeHtml(tt.label) + " · " + escapeHtml(d.tier) + "</div>"
@@ -1934,6 +1976,10 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
       });
     });
     pts.sort((a, b) => b._r - a._r); // big circles underneath
+    const mappedGroups = new Set(pts.map(point => groupOf(point.d)));
+    document.getElementById("mapLegend").innerHTML = groups().filter(t => mappedGroups.has(t.id))
+      .map(t => '<span><span class="sw" style="background:' + t.color + '"></span>' + escapeHtml(t.label) + "</span>").join("")
+      + '<span><span class="sw" style="background:transparent;border:1px dashed #9aa8bf"></span>Multi-site program</span>';
     const sel = map.sites.selectAll("circle").data(pts, p => p.d.deal);
     sel.exit().remove();
     sel.enter().append("circle").attr("class", "site")
@@ -1945,8 +1991,8 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
       .attr("r", p => p._r / Math.sqrt(map.k || 1))
       .each(function (p) { this.__data__._r = p._r; })
       .classed("multi", p => p.d.multiSite)
-      .attr("fill", p => rgba(tenantTypeMeta(p.d).color, p.d.multiSite ? 0.15 : 0.78))
-      .attr("stroke", p => tenantTypeMeta(p.d).color);
+      .attr("fill", p => rgba(groupMeta(p.d).color, p.d.multiSite ? 0.15 : 0.78))
+      .attr("stroke", p => groupMeta(p.d).color);
     const notes = [pts.length + " site marker" + (pts.length === 1 ? "" : "s") + " shown. Click a dot to open its press release."];
     if (offUs.length) notes.push("Outside US, not shown: " + offUs.join("; "));
     if (noGeo.length) notes.push("No location: " + noGeo.join("; "));
@@ -1954,9 +2000,11 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   }
   if (mapEnabled) { try { initMap(); } catch (e) { console.error(e); } }
 
-  function renderBarLegend() {
+  function renderBarLegend(rows) {
     const el = document.getElementById("barLegend"); if (!el) return;
-    el.innerHTML = TENANT_TYPES.map(t => '<span style="margin-right:12px"><span class="dot" style="background:' + t.color + '"></span>' + t.label + "</span>").join("");
+    const visibleGroups = new Set(rows.map(groupOf));
+    el.innerHTML = groups().filter(t => visibleGroups.has(t.id))
+      .map(t => '<span><span class="dot" style="background:' + t.color + '"></span>' + escapeHtml(t.label) + "</span>").join("");
     const el2 = document.getElementById("barLegend2"); if (el2) el2.innerHTML = el.innerHTML;
   }
   function renderKpis(rows) {
@@ -2024,8 +2072,11 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
       const cells = COLS.map(c => {
         const v = d[c.k];
         if (c.num) return '<td class="num">' + fmt(num(v)) + "</td>";
-        if (c.k === "deal" && d.url) {
-          return '<td><a class="deal-link" href="' + escapeHtml(d.url) + '" target="_blank" rel="noopener">' + escapeHtml(v == null ? "—" : String(v)) + "</a></td>";
+        if (c.k === "deal") {
+          const name = escapeHtml(v ?? "—");
+          const link = d.url ? '<a class="deal-link" href="' + escapeHtml(d.url) + '" target="_blank" rel="noopener">' + name + "</a>" : name;
+          const { color, label } = groupMeta(d);
+          return '<td class="deal" title="' + name + '"><span class="dot" title="' + escapeHtml(label) + '" style="background:' + color + '"></span>' + link + "</td>";
         }
         if (c.k === "county") return "<td>" + escapeHtml(v || "—") + "</td>";
         if (c.k === "coords") {
@@ -2048,12 +2099,14 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
 
   function render() {
     const rows = filtered();
+    const label = colorByLabel().toLowerCase();
+    document.querySelectorAll(".cby").forEach(el => { el.textContent = label; });
     renderKpis(rows);
     renderTable(rows);
     try { renderMap(rows); } catch (e) { console.error(e); }
     if (!chartsEnabled) return;
     try {
-      buildNoi(rows); buildNpv(rows); buildRent(rows); buildCumulative(rows); buildBar(rows); buildBar2(rows); renderBarLegend();
+      buildNoi(rows); buildNpv(rows); buildRent(rows); buildCumulative(rows); buildBar(rows); buildBar2(rows); renderBarLegend(rows);
     } catch (err) {
       console.error(err);
       showChartError("Chart rendering failed: " + (err && err.message ? err.message : String(err)));
@@ -2061,15 +2114,17 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   }
 
   ["input","change"].forEach(ev => {
-    [els.q, els.tier, els.stateSel, els.powerSel, els.ticker, els.tenant, els.minMw, els.year, els.dateBasis].forEach(el => el.addEventListener(ev, render));
+    [els.q, els.tier, els.stateSel, els.powerSel, els.ticker, els.tenant, els.minMw, els.year, els.dateBasis, els.colorBy].forEach(el => el.addEventListener(ev, render));
   });
 
   window.DEAL_RAIL = {
     announced: d => d.announced,
-    category: tenantTypeMeta,
+    category: groupMeta,
+    colorBy: { select: els.colorBy, legend: groups, dealColumn: "deal" },
     groups: {
       "Tenant type": d => tenantTypeMeta(d).label, "Tenant": d => d.tenant, "Ticker": d => d.ticker,
       "Tier": d => d.tier || "Public", "State": d => d.state, "Power": d => d.power,
+      "Term range": termRange, "Permitting": d => d.permitting, "Construction": d => d.construction,
       "Announce year": d => (d.announced || "").slice(0, 4)
     }
   };

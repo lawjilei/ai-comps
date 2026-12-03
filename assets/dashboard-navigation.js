@@ -71,8 +71,8 @@
     if (label) addJump(label, title);
   });
   const dealRows = deals.querySelector("tbody");
-  if (dealRows) {
-    const heading = addHeading("Deals in view");
+  if (dealRows && !window.mountDealRail?.(rail, dealRows)) {
+    addHeading("Deals in view");
     const shortcuts = document.createElement("div");
     shortcuts.className = "dashboard-deal-shortcuts";
     rail.append(shortcuts);
@@ -94,10 +94,6 @@
     }
     new MutationObserver(updateDeals).observe(dealRows, { childList: true });
     updateDeals();
-    if (window.mountTerminalDealRail?.(rail, dealRows)) {
-      heading.classList.add("deal-rail-fallback");
-      shortcuts.classList.add("deal-rail-fallback");
-    }
   }
   const frame = document.createElement("div");
   frame.className = "dashboard-workspace";

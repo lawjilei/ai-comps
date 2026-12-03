@@ -28,7 +28,7 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.deal-rail-head .deal-color-trigger { flex: 0 0 auto; padding-inline: 4px; }
+.deal-rail-head .deal-color-trigger { flex: 0 0 auto; min-height: 23px; padding-inline: 4px; }
 .deal-rail-head .deal-color-trigger span { display: none; }
 
 .deal-color-popover {
@@ -71,11 +71,21 @@
   border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
   background: color-mix(in srgb, var(--accent) 16%, var(--panel));
 }
-.deal-color-legend ul { display: grid; gap: 4px; margin: 0; padding: 1px 5px 4px; list-style: none; }
-.deal-color-legend li { display: flex; align-items: center; gap: 7px; }
+.deal-color-legend { max-height: min(320px, calc(100dvh - 12px)); }
+.deal-color-popover ul { display: grid; gap: 4px; margin: 0; padding: 1px 5px 4px; list-style: none; }
+.deal-color-popover li { display: flex; align-items: center; gap: 7px; }
+.deal-color-touch-legend { display: none; }
+.deal-color-map-legend { right: auto; max-width: calc(100% - 20px); max-height: 32%; overflow: auto; }
+.deal-color-bar-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; max-height: 7em; overflow: auto; }
 
 @media (max-width: 650px), (pointer: coarse) {
   #dealTable th .deal-color-trigger { min-width: 28px; min-height: 27px; margin-inline-start: 4px; }
   #dealTable th .deal-color-trigger span { display: none; }
   .deal-color-popover button { min-height: 36px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .deal-color-touch-legend { display: block; border-top: 1px solid var(--border); }
+  .deal-color-touch-legend summary { padding: 9px 5px; cursor: pointer; }
+  .deal-color-touch-legend ul { max-height: 160px; overflow: auto; }
 }
