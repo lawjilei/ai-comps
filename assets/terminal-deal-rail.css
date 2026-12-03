@@ -33,31 +33,25 @@ html[data-skin="term1"] .terminal-deal-rail { display: block; min-width: 0; }
   stroke-linecap: round;
   pointer-events: none;
 }
-.deal-rail-icon:is(:hover,:focus-visible,[data-active="true"]) {
+.deal-rail-icon:is(:hover,:focus-visible) {
   border-color: #c89163;
   color: #ffdfb6;
 }
-.terminal-deal-rail > [data-action="pin"], .bottom-bar .deal-table-pin {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: auto;
-  min-height: 25px;
-  height: auto;
-  padding: 3px 8px;
+.deal-rail-icon[data-action="pin"] {
+  box-sizing: border-box;
+  width: 23px;
+  height: 23px;
   background: linear-gradient(155deg, #563b25, #2b221e);
   border-color: #9a704e;
-  font: 650 .68rem/1.2 system-ui, sans-serif;
 }
-.terminal-deal-rail > [data-action="pin"] { width: 100%; margin-bottom: 6px; }
+.deal-rail-icon[data-action="pin"]:is(:hover,:focus-visible) { border-color: #ffbd7f; }
 .bottom-bar .deal-table-pin { display: none; }
 @media (min-width: 1120px) and (hover: hover) {
-  html[data-skin="term1"] .bottom-bar .deal-table-pin { display: inline-flex; }
+  html[data-skin="term1"] .bottom-bar .deal-table-pin { display: inline-grid; }
 }
 .deal-rail-lists, .deal-rail-items { display: grid; min-width: 0; gap: 4px; }
 .deal-rail-lists { gap: 7px; color: var(--muted); font-size: .69rem; }
-.deal-rail-lists h4 {
+.deal-rail-lists .deal-group-heading {
   margin: 0;
   padding: 6px 3px 2px;
   overflow-wrap: anywhere;
@@ -156,7 +150,7 @@ html[data-skin="term1"] .terminal-deal-rail { display: block; min-width: 0; }
   border-top: 1px solid #486273;
   background: #142431;
 }
-.deal-rail-dialog footer button, .deal-group-options button {
+.deal-rail-dialog footer button {
   padding: 5px 9px;
   border: 1px solid #536c7e;
   border-radius: 3px;
@@ -165,7 +159,7 @@ html[data-skin="term1"] .terminal-deal-rail { display: block; min-width: 0; }
   font: 650 .75rem/1.3 system-ui, sans-serif;
   cursor: pointer;
 }
-.deal-rail-dialog .deal-dialog-done, .deal-group-options button[aria-pressed="true"] {
+.deal-rail-dialog .deal-dialog-done {
   color: #211a14;
   background: linear-gradient(170deg, #ffcc96, #e49b64);
   border-color: #dda476;
@@ -173,7 +167,8 @@ html[data-skin="term1"] .terminal-deal-rail { display: block; min-width: 0; }
 .deal-rail-dialog footer button:disabled { opacity: .5; cursor: default; }
 .deal-picker-controls {
   display: grid;
-  gap: 5px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 7px 10px;
   padding: 10px 12px 7px;
 }
 .deal-picker-controls label {
@@ -182,8 +177,21 @@ html[data-skin="term1"] .terminal-deal-rail { display: block; min-width: 0; }
   color: #d4e4ed;
   font-size: .75rem;
 }
-.deal-picker-controls input[type="search"] { width: 100%; }
-.deal-pin-count { color: #ffd19e; font: 650 .69rem/1.25 var(--mobile-mono); }
+.deal-picker-controls :is(input[type="search"], select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 29px;
+}
+.deal-picker-controls select {
+  border: 1px solid #536c7e;
+  border-radius: 3px;
+  background: #142431;
+  color: #e5edf3;
+  padding: 3px 6px;
+  font: inherit;
+}
+.deal-pin-count { grid-column: 1 / -1; color: #ffd19e; font: 650 .69rem/1.25 var(--mobile-mono); }
 .deal-picker-list {
   min-height: 45px;
   max-height: 45dvh;
@@ -191,6 +199,16 @@ html[data-skin="term1"] .terminal-deal-rail { display: block; min-width: 0; }
   padding: 4px 12px 10px;
   color: #c1d3de;
   font-size: .76rem;
+}
+.deal-picker-list .deal-group-heading {
+  margin: 5px 0 0;
+  padding: 5px 7px;
+  border-left: 2px solid #d49661;
+  border-bottom: 1px solid #526a7b70;
+  background: #273e4f;
+  color: #ffcf9d;
+  font: 700 .72rem/1.25 system-ui, sans-serif;
+  overflow-wrap: anywhere;
 }
 .deal-picker-list label {
   display: grid;
@@ -212,6 +230,3 @@ html[data-skin="term1"] .terminal-deal-rail { display: block; min-width: 0; }
   padding: 0;
   accent-color: #edab73;
 }
-.deal-group-options { display: grid; gap: 5px; padding: 10px 12px 12px; overflow: auto; }
-.deal-group-options button { text-align: left; }
-.deal-rail-dialog:has(.deal-group-options) { max-width: 238px; }

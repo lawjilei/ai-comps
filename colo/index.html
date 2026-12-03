@@ -694,8 +694,8 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <link rel="stylesheet" href="../assets/sc-terran.css">
 <link rel="stylesheet" href="../assets/hookem-horns.css">
 <script src="../assets/dashboard-mobile.js" defer></script>
-<link rel="stylesheet" href="../assets/terminal-deal-rail.css?v=table-swatches">
-<script src="../assets/terminal-deal-rail.js?v=deal-pins-3" defer></script>
+<link rel="stylesheet" href="../assets/terminal-deal-rail.css?v=grouped-picker">
+<script src="../assets/terminal-deal-rail.js?v=grouped-picker" defer></script>
 <script src="../assets/dashboard-navigation.js?v=deal-pins-2" defer></script>
 </head>
 <body>
@@ -1411,13 +1411,13 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
 (function () {
   const COLS = [
     {k:"deal", l:"Deal (Link for Detail)", num:false},
+    {k:"announced", l:"Announced", num:false},
     {k:"state", l:"State", num:false},
     {k:"county", l:"County (Metro Area)", num:false},
     {k:"coords", l:"Coordinates", num:false},
     {k:"ticker", l:"Lessor", num:false},
     {k:"tier", l:"Tier", num:false},
     {k:"tenant", l:"Tenant", num:false},
-    {k:"announced", l:"Announced", num:false},
     {k:"baseTermYrs", l:"Term", num:true},
     {k:"start", l:"Startup Date", num:false},
     {k:"power", l:"Power", num:false},
