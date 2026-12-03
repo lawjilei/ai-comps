@@ -1502,8 +1502,8 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     }
   }
   function markMap() { if (typeof d3 === "undefined") return; d3.selectAll("#dealMap circle.site").classed("hot", p => !!sel && !!p && nameOf(p.d) === sel); }
-  function select(k) {
-    sel = k; eachChart(c => c.draw()); markTable(true); markMap();
+  function select(k, { scrollTable = true } = {}) {
+    sel = k; eachChart(c => c.draw()); markTable(scrollTable); markMap();
     const d = dealByName(k); if (d) openInspector(d);
   }
   P.selectDeal = select;
@@ -1512,7 +1512,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   if (table) table.addEventListener("click", e => {
     if (e.target.closest("a") || e.target.closest("th")) return;
     const tr = e.target.closest("tbody tr"); if (!tr) return;
-    const n = rowName(tr); if (n && dealByName(n)) select(n);
+    const n = rowName(tr); if (n && dealByName(n)) select(n, { scrollTable: false });
   });
   const mapSvg = document.getElementById("dealMap");
   // Capture phase: a click on a map site opens the inspector only, and never reaches the page's own handler (which opened the source site).
