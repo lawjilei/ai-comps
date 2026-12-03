@@ -97,7 +97,7 @@
     --rail-key-shadow: inset 0 1px 0 #fff, 0 2px 4px #273f641c;
     --rail-shadow: inset 0 1px 0 #fff, 2px 0 6px #4460831a;
   }
-  html[data-skin="term1"] {
+  html[data-skin^="term"] {
     --rail-surface: linear-gradient(156deg, #202e3b, #101922 64%);
     --rail-rim: #3d5060;
     --rail-accent: #ffc28b;

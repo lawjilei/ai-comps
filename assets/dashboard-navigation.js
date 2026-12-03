@@ -101,7 +101,7 @@
   frame.append(rail, workspace);
 
   document.addEventListener("keydown", event => {
-    if (document.documentElement.dataset.skin !== "term1" || event.key !== "/" ||
+    if (!["term1", "term2"].includes(document.documentElement.dataset.skin) || event.key !== "/" ||
         event.altKey || event.ctrlKey || event.metaKey ||
         event.target.closest("input, select, textarea, [contenteditable], dialog") ||
         document.querySelector("dialog[open], .panel-max, #uxInsp.open")) return;

@@ -12,12 +12,12 @@ a:hover{border-color:var(--accent)}a small{display:block;color:var(--muted);font
 </style>
 <link rel="stylesheet" href="assets/ember-forge-2.css">
 <link rel="stylesheet" href="assets/ember-forge-3.css">
-<link rel="stylesheet" href="assets/terminal-dark.css">
+<link rel="stylesheet" href="assets/terminal-dark.css?v=term2">
 <link rel="stylesheet" href="assets/sc-terran.css">
 <link rel="stylesheet" href="assets/landing-skins.css">
 <link rel="stylesheet" href="assets/hookem-horns.css">
 <script>
-  const indexSkins = new Set(['dark1', 'dark2', 'light1', 'term1', 'ember1', 'ember2', 'ember3', 'terran1', 'hookem1']);
+  const indexSkins = new Set(['dark1', 'dark2', 'light1', 'term1', 'term2', 'ember1', 'ember2', 'ember3', 'terran1', 'hookem1']);
   function indexSkin() {
     let candidate = /^#v-([a-z0-9]+)-standard$/.exec(location.hash)?.[1];
     if (!location.hash) {
