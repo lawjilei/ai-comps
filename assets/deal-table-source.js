@@ -10,8 +10,8 @@
     const source = /^https?:\/\//i.test(href) ? escape(href) : "";
     return '<td class="deal"><div class="deal-table-entry">' +
       '<span class="dot" title="' + escape(label) + '" style="background:' + color + '"></span>' +
+      (source ? '<a class="deal-source-link" href="' + source + '" title="' + source + '" target="_blank" rel="noopener noreferrer" aria-label="Open source for ' + text + '">' + icon + '</a>' : '<span class="deal-source-slot" aria-hidden="true"></span>') +
       '<button class="deal-name" type="button" title="' + text + '" aria-label="Inspect ' + text + '">' + text + '</button>' +
-      (source ? '<a class="deal-source-link" href="' + source + '" title="' + source + '" target="_blank" rel="noopener noreferrer" aria-label="Open source for ' + text + '">' + icon + '</a>' : '') +
       '</div></td>';
   }
 
