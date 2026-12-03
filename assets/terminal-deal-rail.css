@@ -1,4 +1,5 @@
 .deal-rail { min-width: 0; }
+.dashboard-rail:has(.deal-rail) { overflow-anchor: none; }
 
 .deal-rail .deal-rail-head {
   display: flex;
@@ -58,14 +59,42 @@
   font-size: .66rem;
   font-weight: 650;
 }
-.deal-rail-items {
-  max-height: min(322px, 42dvh);
-  overflow-y: auto;
-  scrollbar-width: thin;
+.deal-rail-items > [hidden], .deal-rail-expand[hidden] { display: none; }
+.deal-rail-expand {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 4px 7px;
+  border: 1px solid var(--rail-key-edge, var(--accent));
+  border-radius: 3px;
+  color: var(--rail-key-ink, var(--text));
+  background: var(--rail-key, linear-gradient(166deg, var(--panel2), var(--panel)));
+  box-shadow: var(--rail-key-shadow, inset 0 1px 0 #ffffff12, 0 2px 3px #00000026);
+  font: 700 .64rem/1.15 var(--mobile-mono, monospace);
+  cursor: pointer;
 }
+.deal-rail-expand:is(:hover, :focus-visible) { outline: 1px solid var(--rail-key-edge, var(--accent)); }
+.deal-rail-expand svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.deal-rail-expand[aria-expanded="true"] svg { transform: rotate(180deg); }
 .deal-rail-row {
+  position: relative;
   display: grid;
-  grid-template-columns: 18px minmax(0, 1fr) 18px;
+  grid-template-columns: 18px minmax(0, 1fr);
   align-items: stretch;
   min-width: 0;
   gap: 2px;
@@ -104,6 +133,21 @@
   color: var(--rail-ink, var(--muted));
 }
 .deal-rail-row .deal-rail-icon:is(:hover,:focus-visible) { border-color: var(--rail-key-edge, var(--accent)); }
+.deal-rail-row [data-action="unpin"] {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 23px;
+  opacity: 0;
+  border-radius: 0 3px 3px 0;
+}
+.deal-rail-row [data-action="unpin"]:is(:hover,:focus-visible) {
+  opacity: 1;
+  color: #ff5468;
+  border-color: #ff5468;
+  background: #2a0d17;
+  box-shadow: inset 0 0 6px #ff274658;
+}
+.deal-rail-row [data-action="unpin"] svg { filter: drop-shadow(0 0 3px #ff214b); }
 .deal-rail-row [data-action="move"] { cursor: grab; }
 .deal-rail-row [data-action="move"]:active { cursor: grabbing; }
 .deal-rail-row[data-drop="before"] { box-shadow: 0 -2px 0 var(--rail-key-edge, var(--accent)); }
