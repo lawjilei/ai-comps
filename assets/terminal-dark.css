@@ -43,9 +43,10 @@ html[data-skin^="term"] {
 }
 
 html[data-skin="term2"] {
-  --term-gold-ink: #ffd15c;
-  --term-orange-ink: #ff9a37;
-  --rail-accent: var(--term-gold-ink);
+  --term-content-ink: #ffad62;
+  --term-title-ink: #dce3e9;
+  --chart-ink: var(--term-content-ink);
+  --rail-accent: var(--term-title-ink);
 }
 
 html[data-skin^="term"] body {
@@ -493,12 +494,26 @@ html[data-skin^="term"] .forge2-home footer { color: #a7bdcb; }
   html[data-skin^="term"] [data-forge2-mobile] .bottom-bar { gap: 5px; }
 }
 
-html[data-skin="term2"] :is(.nav > button, .nav-menu a.current, label.f,
-  .kpi:first-child .val, .panel h2, #dealTable th, #uxInsp .ih h3,
-  .forge2-index-sectors strong, .forge2-index-sectors svg) {
-  color: var(--term-gold-ink);
+html[data-skin="term2"] :is(.nav > button, .kpi .lbl, .panel h2, #dealTable th,
+  .bottom-bar h2, .dashboard-rail-heading, #uxInsp .ih h3, .forge2-index-sectors strong) {
+  color: var(--term-title-ink);
 }
-html[data-skin="term2"] :is(#dealTable th.sorted, #uxInsp h4, .bottom-bar .heatbtn.on,
-  .terminal-sectors a:not([aria-current]):is(:hover, :focus-visible)) {
-  color: var(--term-orange-ink);
+html[data-skin="term2"] #dealTable th.sorted {
+  color: #f5f7f9;
+  border-bottom-color: var(--term-content-ink);
+}
+html[data-skin="term2"] :is(label.f, .kpi .val, .panel h2 .hint, .panel .note,
+  .panel .map-legend, .panel .map-tip, .panel .map-tip .k,
+  #dealTable tbody td, #dealTable .deal-name, #dealTable a.deal-link,
+  .bottom-bar .qleg, .bottom-bar .heatbtn, .dashboard-rail-jump,
+  .deal-rail-lists .deal-group-heading, .deal-rail-expand) {
+  color: var(--term-content-ink);
+}
+html[data-skin="term2"] :is(.kpi .val, .panel .note, .panel .map-tip) {
+  --muted: var(--term-content-ink);
+}
+html[data-skin="term2"] .panel .map-tip b { color: var(--term-title-ink); }
+html[data-skin="term2"] :is(#dealTable :is(.deal-name, a.deal-link),
+  .dashboard-rail-jump):is(:hover, :focus-visible) {
+  color: #ffd5af;
 }

@@ -462,8 +462,7 @@ tbody tr:nth-child(even) { background: var(--zebra, rgba(255,255,255,.035)); }
     terran1: ["#77ADF2", "#FFD27A", "#FF9861", "#79E3AF", "#DBA8D9", "#93DFEE", "#F293A6", "#60A5F4", "#E4AE68", "#A7DF84", "#AABAC3", "#768990", "#F77770"],
     ember3: ["#5FC2D4", "#FFD597", "#FF8438", "#67D4BD", "#BCA9E5", "#A9D0DD", "#E8A5BC", "#4FB3CE", "#FFBD70", "#9DD29F", "#D0D8DC", "#8798A2", "#F67E74"]
   };
-  var terminalWarmSwap = { "#FFD15C": "#FF9A37", "#FF9A37": "#FFD15C" };
-  PAL.term2 = PAL.term1.map(function (color) { return terminalWarmSwap[color] || color; });
+  PAL.term2 = PAL.term1;
   window.skinColor = function (hex) { var m = PAL[cur], i = PAL_KEYS.indexOf(String(hex).toUpperCase()); return (m && i >= 0) ? m[i] : hex; };
   window.skinPaint = function () { for (var a = 0; a < arguments.length; a++) arguments[a].forEach(function (g) { if (!g.base) g.base = g.color; g.color = window.skinColor(g.base); }); };
   window.skinVar = function (n, fb) { var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || fb; };
@@ -670,7 +669,7 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <link rel="stylesheet" href="../assets/dashboard-mobile.css">
 <link rel="stylesheet" href="../assets/dashboard-desktop.css?v=term2">
 <link rel="stylesheet" href="../assets/ember-forge-3.css">
-<link rel="stylesheet" href="../assets/terminal-dark.css?v=term2">
+<link rel="stylesheet" href="../assets/terminal-dark.css?v=term2-orange">
 <link rel="stylesheet" href="../assets/sc-terran.css">
 <link rel="stylesheet" href="../assets/hookem-horns.css">
 <script src="../assets/dashboard-mobile.js" defer></script>
@@ -1006,8 +1005,14 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   // ---------- Charts ----------
   const chartsEnabled = (typeof Chart !== "undefined");
   const charts = {};
+  function applyChartText() {
+    Chart.defaults.color = skinVar("--chart-ink", MUTED);
+    const tooltipInk = skinVar("--chart-ink", "#fff");
+    Chart.defaults.plugins.tooltip.bodyColor = tooltipInk;
+    Chart.defaults.plugins.tooltip.footerColor = tooltipInk;
+  }
   if (chartsEnabled) {
-    Chart.defaults.color = MUTED; Chart.defaults.borderColor = GRID;
+    applyChartText(); Chart.defaults.borderColor = GRID;
     Chart.defaults.font.family = skinVar("--chart-font", 'Inter, "Segoe UI", system-ui, -apple-system, sans-serif');
     Chart.defaults.font.size = window.__chartFont || 11;
   } else {
@@ -1048,7 +1053,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
               const base = Chart.defaults.plugins.legend.labels.generateLabels(chart);
               base.forEach(l => { l.pointStyle = "circle"; });
               if (!use.some(isPort)) return base;
-              const shape = (text, ps) => ({ text: text, pointStyle: ps, fillStyle: "rgba(154,168,191,0.35)", strokeStyle: MUTED, lineWidth: 1.3, fontColor: MUTED, hidden: false });
+              const shape = (text, ps) => ({ text: text, pointStyle: ps, fillStyle: "rgba(154,168,191,0.35)", strokeStyle: MUTED, lineWidth: 1.3, fontColor: Chart.defaults.color, hidden: false });
               return base.concat([shape("Single deal", "circle"), shape("Portfolio benchmark (company-wide aggregate)", "rectRot")]);
             } } },
           tooltip: { callbacks: { title: items => items[0].raw.d.n, label: item => tipLines(item.raw.d).concat(isPort(item.raw.d) ? ["Portfolio benchmark: company-wide aggregate, not a single deal"] : []) } }
@@ -1115,7 +1120,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     years.forEach(y => { out.push({ _hdr: y }); list.forEach(d => { if (yr(d) === y) out.push(d); }); });
     return out;
   }
-  const hdrTicks = use => ({ autoSkip: false, color: c => (use[c.index] && use[c.index]._hdr) ? skinVar("--text", "#e8eef8") : MUTED, font: c => ({ size: 10.5, weight: (use[c.index] && use[c.index]._hdr) ? "700" : "400" }) });
+  const hdrTicks = use => ({ autoSkip: false, color: c => (use[c.index] && use[c.index]._hdr) ? skinVar("--text", "#e8eef8") : Chart.defaults.color, font: c => ({ size: 10.5, weight: (use[c.index] && use[c.index]._hdr) ? "700" : "400" }) });
   function renderBars(rows) {
     const use = barItems(rows.filter(d => num(d.mw) != null && !isPort(d)), d => num(d.mw));
     const firmish = d => d.firm === "Binding" || d.firm === "Conditional";
@@ -1313,7 +1318,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   }
   window.addEventListener("skinchange", function () {
     paint(); GRID = skinVar("--grid", "#1e283a"); MUTED = skinVar("--muted", "#9aa8bf");
-    if (chartsEnabled) { Chart.defaults.color = MUTED; Chart.defaults.borderColor = GRID; }
+    if (chartsEnabled) { applyChartText(); Chart.defaults.borderColor = GRID; }
     render();
   });
   window.DEAL_RAIL = {
