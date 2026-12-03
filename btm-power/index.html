@@ -735,7 +735,7 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
     </label>
     <label class="f">Color by
       <select id="colorBy">
-        <option value="cat" selected>Category</option>
+        <option value="cat" selected>Deal Type</option>
         <option value="tech">Technology</option>
         <option value="ctype">Customer type</option>
         <option value="firm">Firmness</option>
@@ -749,22 +749,22 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <div class="scroll"><div class="wrap">
   <div class="charts">
     <div class="panel">
-      <h2>Implied $/kW-month <span class="hint">vs date · color = <span class="cby">category</span> · size = MW · circle = single deal · diamond = portfolio benchmark</span></h2>
+      <h2>Implied $/kW-month <span class="hint">vs date · color = <span class="cby">deal type</span> · size = MW · circle = single deal · diamond = portfolio benchmark</span></h2>
       <div class="chart-box"><canvas id="kwmoChart"></canvas></div>
       <div class="note" id="kwmoNote"></div>
     </div>
     <div class="panel">
-      <h2>Capex / equipment $/kW <span class="hint">vs date · color = <span class="cby">category</span> · size = MW · circle = single deal · diamond = portfolio benchmark</span></h2>
+      <h2>Capex / equipment $/kW <span class="hint">vs date · color = <span class="cby">deal type</span> · size = MW · circle = single deal · diamond = portfolio benchmark</span></h2>
       <div class="chart-box"><canvas id="capexChart"></canvas></div>
       <div class="note" id="capexNote"></div>
     </div>
     <div class="panel">
-      <h2>Contract term (years) <span class="hint">vs date · color = <span class="cby">category</span> · size = MW</span></h2>
+      <h2>Contract term (years) <span class="hint">vs date · color = <span class="cby">deal type</span> · size = MW</span></h2>
       <div class="chart-box"><canvas id="termChart"></canvas></div>
       <div class="note" id="termNote"></div>
     </div>
     <div class="panel">
-      <h2>Deal size (MW, log scale) <span class="hint">vs date · color = <span class="cby">category</span></span></h2>
+      <h2>Deal size (MW, log scale) <span class="hint">vs date · color = <span class="cby">deal type</span></span></h2>
       <div class="chart-box"><canvas id="sizeChart"></canvas></div>
       <div class="note" id="sizeNote"></div>
     </div>
@@ -805,7 +805,7 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
       <div class="note" id="cmpNote"></div>
     </div>
     <div class="panel span2">
-      <h2>Deal map <span class="hint">US sites · color = <span class="cby">category</span> · size = MW · scroll to zoom, drag to pan, hover for detail</span></h2>
+      <h2>Deal map <span class="hint">US sites · color = <span class="cby">deal type</span> · size = MW · scroll to zoom, drag to pan, hover for detail</span></h2>
       <div class="map-box" id="mapBox">
         <svg id="dealMap" viewBox="0 0 975 610" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of US behind-the-meter power deal sites"></svg>
         <div class="map-tip" id="mapTip" hidden></div>
@@ -819,7 +819,7 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
       <div class="note" id="mapNote"></div>
     </div>
     <div class="panel span2">
-      <h2>MW by deal <span class="hint">all filtered deals · color = <span class="cby">category</span> · faint = not binding</span></h2>
+      <h2>MW by deal <span class="hint">all filtered deals · color = <span class="cby">deal type</span> · faint = not binding</span></h2>
       <div class="chart-box tall" id="barBox"><canvas id="barChart"></canvas></div>
       <div class="note" id="barLegend"></div>
     </div>
@@ -1300,7 +1300,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
   // ---------- Render ----------
   function render() {
     const rows = filtered();
-    const cbyLabel = { cat: "category", tech: "technology", ctype: "customer type", firm: "firmness" }[els.colorBy.value];
+    const cbyLabel = els.colorBy.selectedOptions[0].textContent.trim().toLowerCase();
     document.querySelectorAll(".cby").forEach(s => { s.textContent = cbyLabel; });
     renderKpis(rows);
     scatter("kwmoChart", "kwmoNote", rows, "kwmo", "$ per kW-month", { prefix: "$", filter: d => num(d.kwmo) >= 10, note: "bases differ — see the basis column; management-fee-only rows omitted" });
