@@ -100,14 +100,4 @@
   workspace.before(frame);
   frame.append(rail, workspace);
 
-  document.addEventListener("keydown", event => {
-    if (!["term1", "term2"].includes(document.documentElement.dataset.skin) || event.key !== "/" ||
-        event.altKey || event.ctrlKey || event.metaKey ||
-        event.target.closest("input, select, textarea, [contenteditable], dialog") ||
-        document.querySelector("dialog[open], .panel-max, #uxInsp.open")) return;
-    const search = document.getElementById("q");
-    if (!search?.getClientRects().length) return;
-    event.preventDefault();
-    search.focus();
-  });
 })();

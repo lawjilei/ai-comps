@@ -700,8 +700,11 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <link rel="stylesheet" href="../assets/deal-table-source.css?v=2">
 <script src="../assets/deal-table-source.js?v=2"></script>
 <script src="../assets/deal-color-palette.js?v=1"></script>
-<script src="../assets/terminal-deal-rail.js?v=source-icon-1" defer></script>
-<script src="../assets/dashboard-navigation.js?v=term2" defer></script>
+<script src="../assets/terminal-deal-rail.js?v=research-1" defer></script>
+<link rel="stylesheet" href="../assets/research-desk.css?v=1">
+<script src="../assets/research-data.js?v=1" defer></script>
+<script src="../assets/dashboard-navigation.js?v=research-1" defer></script>
+<script src="../assets/research-desk.js?v=1" defer></script>
 <script src="../assets/deal-color-controls.js?v=2" defer></script>
 </head>
 <body>
@@ -2341,7 +2344,10 @@ const uxJoin = a => a.filter(x => x != null && x !== "").join(" + ") || null;
   document.body.appendChild(tab);
   function showTab(on) { tab.hidden = !on; if (on) tab.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span>' + esc(sel || "Inspector") + "</span>"; }
   function hideInspector() { insp.classList.remove("open"); showTab(true); }
-  function closeInspector() { insp.classList.remove("open"); showTab(false); clearSel(); }
+  function closeInspector() {
+    insp.classList.remove("open"); showTab(false); clearSel();
+    document.dispatchEvent(new Event("deal-inspector-closed"));
+  }
   tab.addEventListener("click", () => { showTab(false); insp.classList.add("open"); });
   document.getElementById("uxInspH").addEventListener("click", hideInspector);
   document.getElementById("uxInspW").addEventListener("click", () => {
@@ -2414,6 +2420,7 @@ const uxJoin = a => a.filter(x => x != null && x !== "").join(" + ") || null;
     const b = document.getElementById("uxInspB"); b.innerHTML = h; b.scrollTop = 0;
     if (!tab.hidden) { showTab(true); tab.classList.remove("pulse"); void tab.offsetWidth; tab.classList.add("pulse"); }   // hidden: load quietly, relabel the tab and pulse it
     else insp.classList.add("open");
+    document.dispatchEvent(new CustomEvent("deal-inspected", { detail: d }));
   }
 
   // ---------- Table: heatmap + quality icons (re-applied whenever the page re-renders the table) ----------
@@ -2472,6 +2479,7 @@ const uxJoin = a => a.filter(x => x != null && x !== "").join(" + ") || null;
     let all = false, raf = 0;
     function fit() {
       raf = 0; st.textContent = ""; wrap.classList.remove("cols-fit"); tab.hidden = true;
+      if (table.dataset.columnLayout) return;
       const ths = table.querySelectorAll("thead th");
       if (!ths.length || pane.getAttribute("data-state") === "collapsed" || window.matchMedia("(max-width: 980px)").matches) return;
       if (!all) wrap.scrollLeft = 0;
@@ -2488,6 +2496,7 @@ const uxJoin = a => a.filter(x => x != null && x !== "").join(" + ") || null;
     }
     const queue = () => { if (!raf) raf = requestAnimationFrame(fit); };
     tab.addEventListener("click", () => { all = !all; fit(); });
+    window.addEventListener("dealcolumnlayout", queue);
     window.addEventListener("resize", queue); window.addEventListener("skinchange", () => setTimeout(queue, 60)); window.addEventListener("densityhandover", queue);
     if (typeof MutationObserver !== "undefined") {
       new MutationObserver(queue).observe(table, { childList: true, subtree: true });
