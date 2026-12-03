@@ -4,7 +4,6 @@
   const icons = {
     pin: '<path d="M6 2h8l-2 3v3l3 3v1H5v-1l3-3V5L6 2Zm4 10v5"/>',
     unpin: '<path d="M9 2h5l-2 3v3l3 3v1h-2m-3 0H5v-1l3-3V6m2 6v5M3 3l14 14"/>',
-    group: '<path d="M3 3h4v4H3zM3 11h4v4H3zM10 5h7m-7 8h7"/>',
     move: '<path d="M7 4h.01m6 0h.01M7 9h.01m6 0h.01M7 14h.01m6 0h.01" stroke-width="2.6"/>',
     close: '<path d="m5 5 10 10M15 5 5 15"/>'
   };
@@ -72,13 +71,9 @@
     const head = section.querySelector(".deal-rail-head");
     const heading = head.querySelector("span");
     const lists = section.querySelector(".deal-rail-lists");
-    const grouping = iconButton("group", "Group by category");
     const pin = iconButton("pin", "Pin deals");
-    pin.append("Pin deals");
-    grouping.setAttribute("aria-haspopup", "dialog");
     pin.setAttribute("aria-haspopup", "dialog");
-    head.append(grouping);
-    head.after(pin);
+    head.append(pin);
     rail.append(section);
 
     const tablePin = pin.cloneNode(true);
@@ -87,30 +82,19 @@
 
     const picker = openDialog("Pin deals", '<div class="deal-picker-controls">' +
       '<label>Search deals in the table<input type="search" placeholder="Deal or category…" autofocus></label>' +
+      '<label>Group by<select><option value="">Ungrouped</option></select></label>' +
       '<output class="deal-pin-count" aria-live="polite"></output></div>' +
       '<div class="deal-picker-list" aria-label="Deals in the table"></div>' +
       '<footer><button class="deal-unpin-all" type="button">Unpin all</button>' +
       '<button class="deal-use-last-ten" type="button" title="Replace your current pins with the ten latest announced deals">Use Last 10</button>' +
       '<form method="dialog"><button class="deal-dialog-done">Done</button></form></footer>');
     const search = picker.querySelector("input");
+    const grouping = picker.querySelector("select");
+    for (const option of groupOptions) grouping.add(new Option(option, option));
     const checkboxList = picker.querySelector(".deal-picker-list");
     const counter = picker.querySelector("output");
     const unpinAll = picker.querySelector(".deal-unpin-all");
     const useLastTen = picker.querySelector(".deal-use-last-ten");
-    const menu = openDialog("Group by category", '<div class="deal-group-options" role="group" aria-label="Grouping dimensions"></div>');
-    const groupButtons = new Map();
-    for (const option of ["", ...groupOptions]) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = option || "Ungrouped";
-      button.addEventListener("click", () => {
-        group = option;
-        save();
-        menu.close();
-      });
-      groupButtons.set(option, button);
-      menu.querySelector(".deal-group-options").append(button);
-    }
 
     function tableNames() {
       return Array.from(rows.rows, row => row.cells[0]?.querySelector(".deal-link")?.textContent.trim() ||
@@ -137,7 +121,7 @@
     function save() {
       try { localStorage.setItem(storageKey, JSON.stringify({ pins, group })); } catch {}
       render();
-      if (picker.open) syncPicker();
+      if (picker.open) refreshPicker();
     }
 
     function setPinned(name, selected) {
@@ -223,13 +207,8 @@
       return row;
     }
 
-    function buildList(names) {
-      const items = document.createElement("div");
-      items.className = "deal-rail-items";
-      if (!names.length) {
-        items.textContent = "No pinned deals";
-        return items;
-      }
+    function groupedItems(names, makeItem) {
+      const items = document.createDocumentFragment();
       const groups = new Map();
       for (const name of names) {
         const key = groupFor(name);
@@ -238,11 +217,12 @@
       }
       for (const [key, members] of groups) {
         if (key) {
-          const heading = document.createElement("h4");
-          heading.textContent = key;
-          items.append(heading);
+          const label = document.createElement("h3");
+          label.className = "deal-group-heading";
+          label.textContent = key;
+          items.append(label);
         }
-        items.append(...members.map(makeRow));
+        items.append(...members.map(makeItem));
       }
       return items;
     }
@@ -253,11 +233,12 @@
       heading.textContent = title;
       section.setAttribute("aria-label", title);
       const scrollTop = lists.firstElementChild?.scrollTop || 0;
-      const items = buildList(pinnedNames());
+      const items = document.createElement("div");
+      items.className = "deal-rail-items";
+      const names = pinnedNames();
+      items.append(names.length ? groupedItems(names, makeRow) : "No pinned deals");
       lists.replaceChildren(items);
       items.scrollTop = scrollTop;
-      grouping.dataset.active = String(Boolean(group));
-      for (const [option, button] of groupButtons) button.setAttribute("aria-pressed", String(option === group));
     }
 
     function syncPicker() {
@@ -271,39 +252,51 @@
       }
     }
 
+    function makeCheckbox(name) {
+      const label = document.createElement("label");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = name;
+      checkbox.setAttribute("aria-label", name);
+      checkbox.addEventListener("change", () => setPinned(name, checkbox.checked));
+      const text = document.createElement("span");
+      text.textContent = name;
+      text.title = name;
+      label.append(checkbox, swatch(categoryFor(name)), text);
+      return label;
+    }
+
+    let displayedGroup;
     function renderPicker() {
+      grouping.value = group;
+      displayedGroup = group;
       const query = search.value.trim().toLowerCase();
-      const names = tableNames().filter(name => (name + " " + categoryFor(name).label).toLowerCase().includes(query));
-      checkboxList.replaceChildren(...names.map(name => {
-        const category = categoryFor(name);
-        const label = document.createElement("label");
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.value = name;
-        checkbox.setAttribute("aria-label", name);
-        checkbox.addEventListener("change", () => setPinned(name, checkbox.checked));
-        const text = document.createElement("span");
-        text.textContent = name;
-        text.title = name;
-        label.append(checkbox, swatch(category), text);
-        return label;
-      }));
-      if (!names.length) checkboxList.textContent = "No matching deals in the table.";
+      const names = tableNames().filter(name => {
+        const text = name + " " + categoryFor(name).label + " " + groupFor(name);
+        return text.toLowerCase().includes(query);
+      });
+      checkboxList.replaceChildren(names.length ? groupedItems(names, makeCheckbox) : "No matching deals in the table.");
       syncPicker();
     }
 
-    function show(dialog) {
-      if (active() && desktop.matches && !document.querySelector("dialog[open]")) dialog.showModal();
+    function refreshPicker() {
+      if (displayedGroup === group) syncPicker();
+      else {
+        renderPicker();
+        checkboxList.scrollTop = 0;
+      }
     }
 
     function openPicker() {
+      if (!active() || !desktop.matches || document.querySelector("dialog[open]")) return;
       search.value = "";
       renderPicker();
-      show(picker);
+      checkboxList.scrollTop = 0;
+      picker.showModal();
     }
     pin.addEventListener("click", openPicker);
     tablePin.addEventListener("click", openPicker);
-    grouping.addEventListener("click", () => show(menu));
+    grouping.addEventListener("change", () => { group = grouping.value; save(); });
     search.addEventListener("input", renderPicker);
     unpinAll.addEventListener("click", () => { pins = []; save(); search.focus(); });
     useLastTen.addEventListener("click", () => { pins = null; save(); search.focus(); });
@@ -311,10 +304,7 @@
       if (picker.open) renderPicker();
     }).observe(rows, { childList: true });
     function syncAvailability() {
-      if (!active() || !desktop.matches) {
-        if (picker.open) picker.close();
-        if (menu.open) menu.close();
-      }
+      if (picker.open && (!active() || !desktop.matches)) picker.close();
       render();
     }
     desktop.addEventListener("change", syncAvailability);
@@ -334,7 +324,7 @@
       if (event.key !== storageKey) return;
       ({ pins, group } = readPreferences());
       render();
-      if (picker.open) syncPicker();
+      if (picker.open) refreshPicker();
     });
     render();
     return true;
