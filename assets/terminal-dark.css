@@ -40,10 +40,14 @@ html[data-skin^="term"] {
   --term-red-bar: #b51123;
   --term-key: linear-gradient(176deg, #263746, #16212c 62%, #101822);
   --term-key-depth: inset 0 1px 0 #ddefff18, 0 2px 5px #03050970;
+  --term-content-ink: #ffad62;
+}
+
+html[data-skin="term1"] {
+  --rail-accent: var(--term-content-ink);
 }
 
 html[data-skin="term2"] {
-  --term-content-ink: #ffad62;
   --term-title-ink: #dce3e9;
   --chart-ink: var(--term-content-ink);
   --rail-accent: var(--term-title-ink);
@@ -492,6 +496,13 @@ html[data-skin^="term"] .forge2-home footer { color: #a7bdcb; }
   html[data-skin^="term"] [data-forge2-mobile] .panel:not(.panel-max) h2 { margin: 0 -9px 6px; }
   html[data-skin^="term"] [data-forge2-mobile] .kpi .val { font-size: .94rem; }
   html[data-skin^="term"] [data-forge2-mobile] .bottom-bar { gap: 5px; }
+}
+
+html[data-skin="term1"] :is(.nav > button, .nav-menu a.current, label.f,
+  .kpi:first-child .val, .panel h2, #dealTable th, #dealTable th.sorted,
+  #uxInsp .ih h3, #uxInsp h4, #uxInsp .ih button.lbl, .bottom-bar .heatbtn.on,
+  .bottom-bar .seg button:not(.on), .terminal-sectors a:not([aria-current]):hover) {
+  color: var(--term-content-ink);
 }
 
 html[data-skin="term2"] :is(.nav > button, .kpi .lbl, .panel h2, #dealTable th,
