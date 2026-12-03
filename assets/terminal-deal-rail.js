@@ -34,7 +34,7 @@
     return dialog;
   }
 
-  window.mountTerminalDealRail = (rail, rows) => {
+  window.mountDealRail = (rail, rows) => {
     const profile = window.UX_PAGE;
     const config = window.DEAL_RAIL;
     if (!profile?.selectDeal || !config || !window.HTMLDialogElement?.prototype.showModal) return false;
@@ -45,7 +45,6 @@
       .slice(0, defaultLimit).map(({ name }) => name);
     const storageKey = "aiComps:dealRail:" + PAGE_ID;
     const desktop = matchMedia("(min-width: 1120px) and (hover: hover)");
-    const active = () => document.documentElement.dataset.skin === "term1";
     const groupOptions = Object.keys(config.groups);
 
     function readPreferences() {
@@ -65,7 +64,7 @@
     let dragged = null;
     let dropMarker = null;
     const section = document.createElement("section");
-    section.className = "terminal-deal-rail";
+    section.className = "deal-rail";
     section.innerHTML = '<div class="dashboard-rail-heading deal-rail-head"><span></span></div>' +
       '<div class="deal-rail-lists"></div>';
     const head = section.querySelector(".deal-rail-head");
@@ -228,7 +227,6 @@
     }
 
     function render() {
-      if (!active()) return;
       const title = pins === null ? "Last 10 Deals" : "Pinned Deals";
       heading.textContent = title;
       section.setAttribute("aria-label", title);
@@ -288,7 +286,7 @@
     }
 
     function openPicker() {
-      if (!active() || !desktop.matches || document.querySelector("dialog[open]")) return;
+      if (!desktop.matches || document.querySelector("dialog[open]")) return;
       search.value = "";
       renderPicker();
       checkboxList.scrollTop = 0;
@@ -303,12 +301,10 @@
     new MutationObserver(() => {
       if (picker.open) renderPicker();
     }).observe(rows, { childList: true });
-    function syncAvailability() {
-      if (picker.open && (!active() || !desktop.matches)) picker.close();
-      render();
-    }
-    desktop.addEventListener("change", syncAvailability);
-    window.addEventListener("skinchange", syncAvailability);
+    desktop.addEventListener("change", () => {
+      if (picker.open && !desktop.matches) picker.close();
+    });
+    window.addEventListener("skinchange", render);
     const colorSelect = config.colorBy?.select;
     if (colorSelect) {
       let colorMode = colorSelect.value;

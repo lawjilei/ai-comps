@@ -19,6 +19,12 @@
   key.className = "deal-color-popover deal-color-legend";
   key.setAttribute("role", "tooltip");
   key.hidden = true;
+  const touchLegend = document.createElement("details");
+  touchLegend.className = "deal-color-touch-legend";
+  const touchSummary = document.createElement("summary");
+  const touchList = document.createElement("ul");
+  touchSummary.textContent = "Current legend";
+  touchLegend.append(touchSummary, touchList);
   document.body.append(options, key);
 
   let menuTrigger = null;
@@ -49,12 +55,8 @@
     key.hidden = true;
   }
 
-  function showLegend(trigger) {
-    if (menuTrigger) return;
-    hideLegend();
-    const label = document.createElement("strong");
-    label.textContent = "Color By · " + select.selectedOptions[0].textContent.trim();
-    const entries = document.createElement("ul");
+  function legendItems() {
+    const entries = document.createDocumentFragment();
     for (const { color, label } of legend()) {
       const item = document.createElement("li");
       const square = document.createElement("span");
@@ -64,6 +66,16 @@
       item.append(square, label);
       entries.append(item);
     }
+    return entries;
+  }
+
+  function showLegend(trigger) {
+    if (menuTrigger) return;
+    hideLegend();
+    const label = document.createElement("strong");
+    label.textContent = "Color By · " + select.selectedOptions[0].textContent.trim();
+    const entries = document.createElement("ul");
+    entries.append(legendItems());
     key.replaceChildren(label, entries);
     key.hidden = false;
     legendTrigger = trigger;
@@ -82,6 +94,7 @@
     menuTrigger = null;
     trigger.setAttribute("aria-expanded", "false");
     options.hidden = true;
+    touchLegend.open = false;
     if (restoreFocus) {
       attachTableTrigger();
       trigger.focus({ preventScroll: true });
@@ -93,6 +106,7 @@
     for (const button of options.querySelectorAll("button")) {
       button.setAttribute("aria-pressed", String(button.value === select.value));
     }
+    if (touchLegend.open) touchList.replaceChildren(legendItems());
     if (legendTrigger) showLegend(legendTrigger);
   }
 
@@ -113,6 +127,12 @@
     });
     options.append(button);
   }
+  options.append(touchLegend);
+  touchLegend.addEventListener("toggle", () => {
+    if (!touchLegend.open) return;
+    touchList.replaceChildren(legendItems());
+    reposition();
+  });
 
   function dismissLegendSoon() {
     clearTimeout(closeTimer);
