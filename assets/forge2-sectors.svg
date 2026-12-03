@@ -17,4 +17,11 @@
       <path d="m26 12-11 15h9l-2 9 11-15h-9Z"/>
     </g>
   </symbol>
+
+  <symbol id="projects" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m24 16 9 5v10l-9 5-9-5V21zM15 21l9 5 9-5m-9 5v10M24 16V8m9 18h8m-26 0H7m17 10v5"/>
+      <path d="M21 3h6v5h-6zM41 23h5v6h-5zM2 23h5v6H2zM21 41h6v5h-6z"/>
+    </g>
+  </symbol>
 </svg>

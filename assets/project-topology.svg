@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 308" fill="none">
+  <defs>
+    <pattern id="mesh" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#9cb5c9" stroke-opacity=".13"/></pattern>
+    <radialGradient id="halo"><stop stop-color="#b9def2" stop-opacity=".22"/><stop offset="1" stop-color="#b9def2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="block" x1="292" y1="93" x2="417" y2="218" gradientUnits="userSpaceOnUse"><stop stop-color="#4b5966"/><stop offset="1" stop-color="#121923"/></linearGradient>
+    <linearGradient id="edge" x1="261" y1="90" x2="419" y2="229" gradientUnits="userSpaceOnUse"><stop stop-color="#cadae3"/><stop offset="1" stop-color="#627687" stop-opacity=".15"/></linearGradient>
+    <linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".28" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="veil"><rect width="620" height="308" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#veil)">
+    <path d="M20 23H594V283H20z" fill="url(#mesh)"/>
+    <path d="M95 28H485l59 36v175l-59 38H95m32-233h352l45 29v154l-45 29H127m-83-3h79m391-119h62m-67 11h41m-46 11h33M51 62h88m-84 10h38" stroke="#99b4ca" stroke-opacity=".27"/>
+    <ellipse cx="344" cy="148" rx="208" ry="144" fill="url(#halo)"/>
+    <path d="M284 138 165 77H57m227 79H74m218 19-127 66H57" stroke="#0d131a" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M284 138 165 77H57" stroke="#7fbfff" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M284 156H74" stroke="#69e2b5" stroke-width="2"/>
+    <path d="m292 175-127 66H57" stroke="#fca758" stroke-width="2" stroke-linejoin="round"/>
+    <g fill="#141d28" stroke-width="2">
+      <rect x="46" y="67" width="20" height="20" rx="2" stroke="#7fbfff"/><path d="M52 81h8m-7-8h6v4h-6z" stroke="#7fbfff"/>
+      <rect x="62" y="146" width="20" height="20" rx="2" stroke="#69e2b5"/><path d="M68 152h8v8h-8z" stroke="#69e2b5"/>
+      <rect x="46" y="231" width="20" height="20" rx="2" stroke="#fca758"/><path d="m58 235-6 7h5l-2 6 6-8h-5z" fill="#fca758" stroke="none"/>
+    </g>
+    <path d="M270 121 347 85l87 43v75l-77 39-87-44z" fill="#0b1118" fill-opacity=".82"/>
+    <path d="M270 105 347 69l87 43v76l-77 39-87-44z" fill="url(#block)" stroke="url(#edge)"/>
+    <path d="M270 105l87 44 77-37m-77 37v78" stroke="#9eb6cb" stroke-opacity=".56"/>
+    <path d="m284 106 63-30 72 36-62 31z" fill="#9fb3c5" fill-opacity=".1" stroke="#9fb3c5" stroke-opacity=".45"/>
+    <path d="m301 105 48-23 52 27-47 23z" fill="#222f3d" stroke="#92a9bc" stroke-opacity=".6"/>
+    <path d="m312 105 38-18 40 21-36 18z" fill="#465d72" stroke="#a1bacb" stroke-opacity=".72"/>
+    <path d="m303 132 34 17m-34-10 34 17m-34-10 34 17m-34-10 34 17m-34-10 34 17" stroke="#89a7c0" stroke-opacity=".58"/>
+    <path d="m280 169 67 34m16 3 61-31" stroke="#88a4bb" stroke-opacity=".55" stroke-width="2"/>
+    <path d="m374 158 41-21m-41 27 41-21m-41 27 41-21m-41 27 41-21" stroke="#b9d4e9" stroke-opacity=".48"/>
+    <path d="M434 162h36l22-13h43" stroke="#7896ad" stroke-opacity=".64"/>
+    <path d="M470 162h62" stroke="#7896ad" stroke-opacity=".47" stroke-dasharray="3 4"/>
+    <path d="M439 206h109M435 212h93" stroke="#7896ad" stroke-opacity=".29"/>
+    <g fill="#ffd396"><circle cx="331" cy="224" r="2"/><circle cx="382" cy="224" r="2"/><circle cx="477" cy="168" r="2"/></g>
+  </g>
+</svg>
