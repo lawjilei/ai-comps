@@ -319,6 +319,17 @@
     }
     desktop.addEventListener("change", syncAvailability);
     window.addEventListener("skinchange", syncAvailability);
+    const colorSelect = config.colorBy?.select;
+    if (colorSelect) {
+      let colorMode = colorSelect.value;
+      function syncColors() {
+        if (colorMode === colorSelect.value) return;
+        colorMode = colorSelect.value;
+        render();
+      }
+      colorSelect.addEventListener("input", syncColors);
+      colorSelect.addEventListener("change", syncColors);
+    }
     window.addEventListener("storage", event => {
       if (event.key !== storageKey) return;
       ({ pins, group } = readPreferences());
