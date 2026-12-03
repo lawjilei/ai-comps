@@ -3,6 +3,7 @@
   const defaultLimit = 10;
   const icons = {
     pin: '<path d="M6 2h8l-2 3v3l3 3v1H5v-1l3-3V5L6 2Zm4 10v5"/>',
+    compare: '<path d="M3 15h14M5 12V7m5 5V4m5 8V9"/>',
     unpin: '<path d="M9 2h5l-2 3v3l3 3v1h-2m-3 0H5v-1l3-3V6m2 6v5M3 3l14 14"/>',
     move: '<path d="M7 4h.01m6 0h.01M7 9h.01m6 0h.01M7 14h.01m6 0h.01" stroke-width="2.6"/>',
     close: '<path d="m5 5 10 10M15 5 5 15"/>'
@@ -168,6 +169,13 @@
 
       const handle = iconButton("move", "Reorder " + name, "Drag to reorder or use ↑ and ↓");
       handle.draggable = true;
+      const inCompare = window.researchDesk?.inCompare(name) || false;
+      const compare = iconButton("compare", (inCompare ? "Remove from comparison " : "Compare ") + name,
+        inCompare ? "Remove from comparison" : "Add to comparison");
+      compare.classList.add("research-pin-compare");
+      compare.dataset.deal = name;
+      compare.setAttribute("aria-pressed", String(inCompare));
+      compare.addEventListener("click", () => window.researchDesk?.toggleCompare(name));
       const remove = iconButton("unpin", "Unpin " + name);
       remove.addEventListener("click", () => {
         setPinned(name, false);
@@ -211,7 +219,7 @@
         dragged = null;
         clearDropMarker();
       });
-      row.append(handle, open, remove);
+      row.append(handle, open, compare, remove);
       return row;
     }
 
