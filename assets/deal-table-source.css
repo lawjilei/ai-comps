@@ -24,11 +24,13 @@
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+.deal-source-link, .deal-source-slot {
+  flex: 0 0 20px;
+  height: 20px;
+}
 .deal-source-link {
   display: inline-grid;
-  flex: 0 0 20px;
   place-items: center;
-  height: 20px;
   box-sizing: border-box;
   border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
   border-radius: 3px;
@@ -58,5 +60,5 @@
 }
 
 @media (pointer: coarse) {
-  .deal-source-link { flex-basis: 28px; height: 28px; }
+  .deal-source-link, .deal-source-slot { flex-basis: 28px; height: 28px; }
 }
