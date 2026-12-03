@@ -106,8 +106,7 @@
     const useLastTen = picker.querySelector(".deal-use-last-ten");
 
     function tableNames() {
-      return Array.from(rows.rows, row => row.cells[0]?.querySelector(".deal-link")?.textContent.trim() ||
-        row.cells[0]?.textContent.trim()).filter(name => deals.has(name));
+      return Array.from(rows.rows, dealTableSource.rowName).filter(name => deals.has(name));
     }
 
     function categoryFor(name) {

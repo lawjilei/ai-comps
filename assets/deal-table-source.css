@@ -1,0 +1,62 @@
+#dealTable .deal { max-width: 300px; }
+
+.deal-table-entry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.deal-table-entry .dot { flex: none; margin-right: 0; }
+
+#dealTable .deal-name {
+  all: unset;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+#dealTable .deal-name:hover { color: var(--accent2); }
+#dealTable .deal-name:focus-visible, .deal-source-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.deal-source-link {
+  display: inline-grid;
+  flex: 0 0 20px;
+  place-items: center;
+  height: 20px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent);
+}
+.deal-source-link:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 19%, var(--panel));
+  color: var(--text);
+}
+.deal-source-icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.deal-source-key { white-space: nowrap; }
+.deal-source-key .deal-source-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--accent);
+  vertical-align: -3px;
+}
+
+@media (pointer: coarse) {
+  .deal-source-link { flex-basis: 28px; height: 28px; }
+}
