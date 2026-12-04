@@ -1,0 +1,39 @@
+.company-marks {
+  --company-mark-size: 20px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 3px;
+  vertical-align: middle;
+  align-items: center;
+}
+.company-marks[data-size="lead"] { --company-mark-size: 38px; }
+.company-marks[data-size="party"] { --company-mark-size: 24px; }
+.company-marks[hidden] { display: none; }
+.company-mark {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: var(--company-mark-size);
+  block-size: var(--company-mark-size);
+  padding: max(2px, calc(var(--company-mark-size) * .12));
+  border: 1px solid #939ca9;
+  border-radius: max(4px, calc(var(--company-mark-size) * .18));
+  background: linear-gradient(155deg, #fff, #e7ebf0);
+  box-shadow: inset 0 1px 0 #fff, 0 1px 3px #11161d33;
+}
+.company-mark[data-tone="dark"] {
+  border-color: #596575;
+  background: linear-gradient(155deg, #354052, #141a24);
+  box-shadow: inset 0 1px 0 #ffffff29, 0 1px 3px #11161d66;
+}
+.company-mark img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  max-inline-size: unset;
+}
+.project-role dd:has(.company-marks) { align-items: center; }
+.project-role dd > .project-company-name { min-inline-size: 0; }
+.project-gate-owner .company-marks { margin-inline: 4px 3px; }
+#uxInsp .orgv > span:last-child { min-inline-size: 0; }

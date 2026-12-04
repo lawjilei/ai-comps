@@ -684,9 +684,15 @@
     actions.append(compare, follow);
     inspector.prepend(actions);
     syncInspectorProjects();
+    const lead = profile.lead?.(deal);
+    window.companyLogos?.replaceMonogram(document.querySelector("#uxInspL > .mono"), lead?.name, "lead");
     const rows = new Map(profile.sections(deal).flatMap(section => section.rows).map(row => [row[0], row]));
     for (const title of inspector.querySelectorAll(".secs section > dl > dt")) {
       const row = rows.get(title.textContent);
+      if (row?.[4] === "org") {
+        const monogram = title.nextElementSibling?.querySelector(".orgv > .mono");
+        window.companyLogos?.replaceMonogram(monogram, row[1]);
+      }
       if (!row || !data.usable(row[1]) || (!row[2] && !row[3] && !data.excerpt(deal, row[0]))) continue;
       addEvidence(title.nextElementSibling, deal, row);
     }

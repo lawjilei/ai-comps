@@ -240,13 +240,16 @@
 
   function renderRoles(project) {
     const panel = section("Who does what", "");
+    panel.id = "profile-companies";
     const list = node("dl", "project-roles");
     for (const item of project.roles) {
       const row = node("div", "project-role");
       row.dataset.track = item.track;
       const role = node("dt", "", item.role);
-      const value = node("dd", "", item.name);
-      value.append(sourceLink(project, item.source, true));
+      const value = node("dd");
+      const marks = window.companyLogos?.create(item.name, "party");
+      if (marks) value.append(marks);
+      value.append(node("span", "project-company-name", item.name), sourceLink(project, item.source, true));
       row.append(role, value);
       list.append(row);
     }
@@ -307,9 +310,10 @@
       }
       card.append(badge);
       if (item.owner) {
-        const text = (item.owner.estimated ? "Likely lead · " : "Lead · ") + item.owner.name;
-        const owner = node("p", "project-gate-owner", text);
-        owner.append(sourceLink(project, item.owner.source, true));
+        const owner = node("p", "project-gate-owner", item.owner.estimated ? "Likely lead · " : "Lead · ");
+        const marks = window.companyLogos?.create(item.owner.name);
+        if (marks) owner.append(marks);
+        owner.append(item.owner.name, sourceLink(project, item.owner.source, true));
         card.append(owner);
       }
       const prerequisite = item.requires && project.milestones.find(event => event.id === item.requires);
@@ -497,7 +501,7 @@
     const shortcuts = node("nav", "profile-shortcuts");
     shortcuts.setAttribute("aria-label", "Project inspector sections");
     for (const [title, id] of [["Overview", summary.id], ["Gates", gates.id], ["Schedule", schedulePanel.id], ["Capacity", capacity.id], ["Milestones", timeline.id],
-      ["Site intel", "site-intelligence"]]) {
+      ["Companies", "profile-companies"], ["Site intel", "site-intelligence"]]) {
       if (id === "site-intelligence" && !campus) continue;
       shortcuts.append(button(title, () => document.getElementById(id)?.scrollIntoView({ block: "start" })));
     }
