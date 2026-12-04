@@ -1220,6 +1220,1160 @@
           "note": "Letter of intent remains a proposal in the cited filing."
         }
       ]
+    },
+    {
+      "id": "stargate-abilene",
+      "name": "Stargate Abilene",
+      "location": "Abilene, Texas",
+      "summary": "Crusoe’s flagship Stargate build for Oracle Cloud Infrastructure and OpenAI. The initial campus began running workloads in 2025, with six additional buildings in the expansion.",
+      "aliases": [
+        "Stargate I",
+        "Lancium Clean Campus",
+        "Taylor County",
+        "OCI",
+        "Oracle OpenAI"
+      ],
+      "roles": [
+        {
+          "role": "Data center developer",
+          "name": "Crusoe",
+          "track": "shell",
+          "source": "expansion"
+        },
+        {
+          "role": "Site and power infrastructure",
+          "name": "Lancium",
+          "track": "power",
+          "source": "campus"
+        },
+        {
+          "role": "Cloud infrastructure operator",
+          "name": "Oracle Cloud Infrastructure",
+          "track": "compute",
+          "source": "early-workloads"
+        },
+        {
+          "role": "AI customer",
+          "name": "OpenAI",
+          "track": "compute",
+          "source": "early-workloads"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Campus power plan",
+          "value": "1.2 GW",
+          "basis": "Total campus power capacity across the eight-building plan",
+          "track": "power",
+          "source": "expansion"
+        },
+        {
+          "label": "Initial build",
+          "value": "2 buildings",
+          "basis": "First of eight buildings in Crusoe’s expansion plan",
+          "track": "shell",
+          "source": "live"
+        }
+      ],
+      "phases": [
+        {
+          "id": "initial",
+          "label": "Initial two buildings"
+        },
+        {
+          "id": "expansion",
+          "label": "Six-building expansion"
+        }
+      ],
+      "sources": {
+        "campus": [
+          "Crusoe · Campus and power plan",
+          "https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts"
+        ],
+        "expansion": [
+          "Crusoe · Phase 2 joint venture",
+          "https://www.crusoe.ai/resources/newsroom/crusoe-blue-owl-capital-and-primary-digital-infrastructure-enter-joint-venture"
+        ],
+        "early-workloads": [
+          "OpenAI · First racks and early workloads",
+          "https://openai.com/index/stargate-advances-with-partnership-with-oracle/"
+        ],
+        "live": [
+          "Crusoe · Initial Abilene phase live",
+          "https://www.crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live"
+        ],
+        "update": [
+          "Oracle · November 2026 campus progress",
+          "https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "Stargate Abilene",
+          "scope": "Campus",
+          "source": "live",
+          "note": "This row covers the original Oracle/OpenAI campus at Lancium. Crusoe’s separate Abilene campus for Microsoft has a different customer and power scope."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "initial-build",
+          "phase": "initial",
+          "track": "shell",
+          "date": "2024-06-01",
+          "status": "achieved",
+          "title": "Construction begins on initial two buildings",
+          "detail": "Crusoe identifies June 2024 as the start of the original build at Lancium Clean Campus.",
+          "source": "campus",
+          "when": "Jun 2024",
+          "deal": "Stargate Abilene"
+        },
+        {
+          "id": "expansion-build",
+          "phase": "expansion",
+          "track": "shell",
+          "date": "2025-03-01",
+          "status": "achieved",
+          "title": "Second construction phase begins",
+          "detail": "Crusoe reports that work on six additional data center buildings began in March.",
+          "source": "expansion",
+          "when": "Mar 2025",
+          "deal": "Stargate Abilene"
+        },
+        {
+          "id": "early-workloads",
+          "phase": "initial",
+          "track": "compute",
+          "date": "2025-07-22",
+          "status": "achieved",
+          "title": "Early OpenAI training and inference underway",
+          "detail": "OpenAI says Oracle began delivering NVIDIA GB200 racks in June and early workloads had begun by its July update.",
+          "source": "early-workloads",
+          "deal": "Stargate Abilene"
+        },
+        {
+          "id": "first-power",
+          "phase": "initial",
+          "track": "power",
+          "date": "2025-06-30",
+          "status": "achieved",
+          "title": "First two buildings confirmed energized",
+          "detail": "Crusoe confirms the two original buildings energized within the first year of the build. The date shown is the date of the confirmation.",
+          "source": "live",
+          "deal": "Stargate Abilene",
+          "when": "By Jun 2025",
+          "reported": "2025-09-30"
+        },
+        {
+          "id": "first-phase-live",
+          "phase": "initial",
+          "track": "compute",
+          "date": "2025-09-30",
+          "status": "achieved",
+          "title": "Initial phase live on Oracle Cloud",
+          "detail": "Crusoe confirms the flagship first phase is up and running on OCI.",
+          "source": "live",
+          "deal": "Stargate Abilene"
+        },
+        {
+          "id": "completion-update",
+          "phase": "expansion",
+          "track": "shell",
+          "date": "2026-11-20",
+          "status": "announced",
+          "title": "Oracle describes campus as nearly complete",
+          "detail": "Oracle’s November statement describes the campus as nearly complete and confirms it has already supported OpenAI training.",
+          "source": "update"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "initial",
+          "label": "Initial phase · OCI service",
+          "milestone": "first-phase-live"
+        },
+        {
+          "phase": "expansion",
+          "label": "Full eight-building campus service",
+          "note": "Oracle’s November update described the campus as nearly complete and gave no full-campus handover date."
+        }
+      ]
+    },
+    {
+      "id": "stargate-shackelford",
+      "name": "Stargate Shackelford",
+      "location": "Shackelford County, Texas",
+      "summary": "Vantage’s Frontier campus pairs Oracle and OpenAI compute with separately permitted gas generation. The campus and power plant have different capacity figures.",
+      "aliases": [
+        "Frontier",
+        "Vantage Frontier",
+        "TX3",
+        "ABI-1",
+        "Stargate",
+        "Albany",
+        "OCI",
+        "VoltaGrid"
+      ],
+      "roles": [
+        {
+          "role": "Data center developer",
+          "name": "Vantage Data Centers",
+          "track": "shell",
+          "source": "frontier"
+        },
+        {
+          "role": "Cloud infrastructure operator",
+          "name": "Oracle Cloud Infrastructure",
+          "track": "compute",
+          "source": "stargate"
+        },
+        {
+          "role": "AI customer",
+          "name": "OpenAI",
+          "track": "compute",
+          "source": "stargate"
+        },
+        {
+          "role": "Adjacent generation developer",
+          "name": "VoltaGrid",
+          "track": "power",
+          "source": "review"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Frontier campus plan",
+          "value": "1.4 GW",
+          "basis": "Campus capacity in Vantage’s announcement",
+          "track": "shell",
+          "source": "frontier"
+        },
+        {
+          "label": "ABI-1 design",
+          "value": "2,582 MW",
+          "basis": "Proposed baseload generation in the state’s technical review",
+          "track": "power",
+          "source": "review"
+        }
+      ],
+      "phases": [
+        {
+          "id": "frontier",
+          "label": "Frontier campus"
+        },
+        {
+          "id": "abi-1",
+          "label": "ABI-1 generation"
+        }
+      ],
+      "sources": {
+        "frontier": [
+          "Vantage · Frontier campus plan",
+          "https://vantage-dc.com/news/vantage-data-centers-unveils-plans-for-frontier-a-25b-mega-campus-in-texas-to-meet-unprecedented-ai-demand/"
+        ],
+        "stargate": [
+          "OpenAI · Shackelford Stargate announcement",
+          "https://openai.com/index/five-new-stargate-sites/"
+        ],
+        "review": [
+          "TCEQ · ABI-1 construction permit technical review",
+          "https://www.enr.com/ext/resources/2026/11/25/AIR-NSR_AirPermits-402091_Permits_Public_20261119_Technical-Review_8714272_.pdf#page=6"
+        ],
+        "portfolio": [
+          "VoltaGrid · Multi-site Oracle power announcement",
+          "https://voltagrid.com/voltagrid-collaborates-with-oracle-to-power-next-gen-ai-data-centers"
+        ],
+        "update": [
+          "Oracle · November 2026 campus progress",
+          "https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "Stargate Shackelford (Vantage Frontier)",
+          "scope": "Campus",
+          "source": "frontier",
+          "note": "This row covers the Vantage Frontier development. It is a separate campus from the original Stargate project in Abilene."
+        },
+        {
+          "sector": "btm-power",
+          "deal": "VoltaGrid / Oracle",
+          "scope": "Campus",
+          "source": "review",
+          "note": "The TCEQ review ties ABI-1 to Vantage. The linked VoltaGrid/Oracle row describes a multi-site deal, so its full capacity cannot be assigned to Frontier."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "frontier-announced",
+          "phase": "frontier",
+          "track": "shell",
+          "date": "2025-08-19",
+          "status": "announced",
+          "title": "Vantage unveils Frontier campus",
+          "detail": "Vantage publishes a 1.4 GW campus plan in Shackelford County.",
+          "source": "frontier",
+          "deal": "Stargate Shackelford (Vantage Frontier)"
+        },
+        {
+          "id": "stargate-site",
+          "phase": "frontier",
+          "track": "compute",
+          "date": "2025-09-23",
+          "status": "announced",
+          "title": "OpenAI names Shackelford as a Stargate site",
+          "detail": "OpenAI identifies Shackelford County as one of three additional sites under its Oracle expansion.",
+          "source": "stargate",
+          "deal": "Stargate Shackelford (Vantage Frontier)"
+        },
+        {
+          "id": "portfolio-agreement",
+          "phase": "abi-1",
+          "track": "power",
+          "date": "2025-10-15",
+          "status": "announced",
+          "title": "VoltaGrid announces multi-site Oracle power deal",
+          "detail": "The 2.3 GW announced figure covers Oracle facilities across multiple sites. The plant-specific capacity is tracked in the state review.",
+          "source": "portfolio",
+          "deal": "VoltaGrid / Oracle"
+        },
+        {
+          "id": "plant-review",
+          "phase": "abi-1",
+          "track": "power",
+          "date": "2026-11-19",
+          "status": "reported",
+          "title": "TCEQ technical review details ABI-1 expansion",
+          "detail": "The state review names Vantage as a nearby power recipient and describes the expanded plant’s 2,582 MW baseload design.",
+          "source": "review",
+          "deal": "VoltaGrid / Oracle"
+        },
+        {
+          "id": "permitting-update",
+          "phase": "frontier",
+          "track": "shell",
+          "date": "2026-11-20",
+          "status": "achieved",
+          "title": "Oracle reports the campus is fully permitted",
+          "detail": "Oracle distinguishes the fully permitted Shackelford campus from its Abilene campus, which was described as nearly complete.",
+          "source": "update"
+        },
+        {
+          "id": "first-building",
+          "phase": "frontier",
+          "track": "shell",
+          "date": "2026-12-31",
+          "when": "H2 2026",
+          "status": "target",
+          "title": "Vantage targets first building delivery",
+          "detail": "Vantage scheduled initial building delivery in the second half of 2026. Oracle separately tracks hardware handover.",
+          "source": "frontier",
+          "deal": "Stargate Shackelford (Vantage Frontier)"
+        },
+        {
+          "id": "rack-handover",
+          "phase": "frontier",
+          "track": "compute",
+          "date": "2026-12-31",
+          "status": "target",
+          "title": "First Vera Rubin rack handover",
+          "detail": "Oracle’s November 20 update targeted rack handover in the coming weeks. A handover is a hardware milestone ahead of service.",
+          "source": "update",
+          "when": "Weeks after Nov 20, 2026"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "frontier",
+          "label": "First building delivery",
+          "milestone": "first-building"
+        },
+        {
+          "phase": "frontier",
+          "label": "First rack handover",
+          "milestone": "rack-handover"
+        },
+        {
+          "phase": "frontier",
+          "label": "Compute service"
+        },
+        {
+          "phase": "abi-1",
+          "label": "Expanded power plant in service",
+          "note": "The technical review describes design capacity and permitting, with no commercial service date."
+        }
+      ],
+      "watch": "rack-handover"
+    },
+    {
+      "id": "galaxy-helios",
+      "name": "Galaxy Helios",
+      "location": "Dickens County, Texas",
+      "summary": "Galaxy’s conversion of the existing Helios site for CoreWeave has three contracted phases. The first 133 MW of critical IT load has been delivered.",
+      "aliases": [
+        "Helios I",
+        "Helios II",
+        "Afton",
+        "GLXY",
+        "CRWV",
+        "CoreWeave"
+      ],
+      "roles": [
+        {
+          "role": "Data center developer and lessor",
+          "name": "Galaxy",
+          "track": "shell",
+          "source": "phase2"
+        },
+        {
+          "role": "AI infrastructure tenant",
+          "name": "CoreWeave",
+          "track": "compute",
+          "source": "phase2"
+        },
+        {
+          "role": "Site power infrastructure",
+          "name": "Galaxy’s private substation",
+          "track": "power",
+          "source": "phase2"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "CoreWeave commitment",
+          "value": "526 MW",
+          "basis": "Critical IT load across three phases",
+          "track": "shell",
+          "source": "lease-filing"
+        },
+        {
+          "label": "Initial substation",
+          "value": "800 MW",
+          "basis": "Gross power capacity at the existing substation, per April 2025 disclosure",
+          "track": "power",
+          "source": "phase2"
+        }
+      ],
+      "phases": [
+        {
+          "id": "phase-1",
+          "label": "Phase I · 133 MW"
+        },
+        {
+          "id": "phase-2",
+          "label": "Phase II · 260 MW"
+        },
+        {
+          "id": "phase-3",
+          "label": "Phase III · 133 MW"
+        }
+      ],
+      "sources": {
+        "phase2": [
+          "Galaxy · CoreWeave exercises first expansion option",
+          "https://investor.galaxy.com/news-releases/news-release-details/galaxy-announces-commitment-coreweave-host-additional-artificial"
+        ],
+        "financing": [
+          "Galaxy · Phase I financing and CoreWeave commitments",
+          "https://www.galaxy.com/newsroom/galaxy-closes-helios-project-financing"
+        ],
+        "delivered": [
+          "Galaxy · Phase I capacity delivery",
+          "https://www.galaxy.com/newsroom/galaxy-completes-phase-i-of-its-helios-data-center-campus"
+        ],
+        "update": [
+          "Galaxy · Q3 2026 earnings and construction schedule",
+          "https://investor.galaxy.com/news-releases/news-release-details/galaxy-announces-third-quarter-2026-financial-results"
+        ],
+        "lease-filing": [
+          "Galaxy · 10-K on Phase II and III lease execution and delivery",
+          "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000016/glxy-20251231.htm"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "GLXY Helios 1",
+          "scope": "Phase",
+          "phase": "phase-1",
+          "source": "delivered",
+          "note": "The initial 133 MW of contracted critical IT load was delivered to CoreWeave."
+        },
+        {
+          "sector": "colo",
+          "deal": "GLXY Helios 2",
+          "scope": "Phase",
+          "phase": "phase-2",
+          "source": "phase2",
+          "note": "The first expansion option corresponds to approximately 260 MW of incremental critical IT load."
+        },
+        {
+          "sector": "colo",
+          "deal": "GLXY Helios 3",
+          "scope": "Phase",
+          "phase": "phase-3",
+          "source": "lease-filing",
+          "note": "Galaxy reports an August 2025 option exercise followed by execution of the 133 MW Phase III lease in January 2026."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "lease-one",
+          "phase": "phase-1",
+          "track": "shell",
+          "date": "2025-03-28",
+          "status": "announced",
+          "title": "First CoreWeave lease disclosed",
+          "detail": "Galaxy announced a 15-year lease for the initial 133 MW of critical IT load.",
+          "source": "phase2",
+          "deal": "GLXY Helios 1"
+        },
+        {
+          "id": "lease-two",
+          "phase": "phase-2",
+          "track": "compute",
+          "date": "2025-04-23",
+          "status": "announced",
+          "title": "CoreWeave exercises 260 MW expansion option",
+          "detail": "The additional commitment brings the first two phases to approximately 393 MW of critical IT load.",
+          "source": "phase2",
+          "deal": "GLXY Helios 2"
+        },
+        {
+          "id": "lease-three",
+          "phase": "phase-3",
+          "track": "compute",
+          "date": "2025-08-15",
+          "status": "announced",
+          "title": "CoreWeave exercises remaining 133 MW option",
+          "detail": "Galaxy’s August financing announcement and later filing describe exercise of the remaining 133 MW option, separately from the January 2026 lease signing.",
+          "source": "financing",
+          "deal": "GLXY Helios 3"
+        },
+        {
+          "id": "lease-three-signed",
+          "phase": "phase-3",
+          "track": "compute",
+          "date": "2026-01-01",
+          "when": "Jan 2026",
+          "status": "announced",
+          "title": "Phase III lease executed",
+          "detail": "Galaxy’s annual filing reports execution of the third-phase CoreWeave lease in January, following the prior option exercise.",
+          "source": "lease-filing",
+          "deal": "GLXY Helios 3",
+          "requires": "lease-three"
+        },
+        {
+          "id": "phase-one-delivery",
+          "phase": "phase-1",
+          "track": "shell",
+          "date": "2026-06-30",
+          "status": "achieved",
+          "title": "All 133 MW of Phase I delivered to CoreWeave",
+          "detail": "Galaxy’s Q3 results confirm the full initial critical IT capacity was handed over by the end of the second quarter.",
+          "source": "update",
+          "when": "By end of Q2 2026",
+          "deal": "GLXY Helios 1",
+          "reported": "2026-10-27",
+          "revision": [
+            "Helios Phase I",
+            "133 MW under lease",
+            "133 MW delivered to CoreWeave by end of Q2 2026"
+          ]
+        },
+        {
+          "id": "phase-two-construction",
+          "phase": "phase-2",
+          "track": "power",
+          "date": "2026-10-27",
+          "status": "achieved",
+          "title": "Phase II buildings and substation underway",
+          "detail": "Galaxy reports construction progressing on the two new buildings and their supporting substation.",
+          "source": "update",
+          "deal": "GLXY Helios 2"
+        },
+        {
+          "id": "phase-two-target",
+          "phase": "phase-2",
+          "track": "shell",
+          "date": "2027-04-01",
+          "status": "target",
+          "title": "Phase II data hall deliveries scheduled to begin",
+          "detail": "Galaxy’s third-quarter update schedules initial hall deliveries for the second quarter of 2027.",
+          "source": "update",
+          "when": "Q2 2027",
+          "deal": "GLXY Helios 2"
+        },
+        {
+          "id": "phase-three-target",
+          "phase": "phase-3",
+          "track": "shell",
+          "date": "2028-12-31",
+          "when": "By 2028",
+          "status": "target",
+          "title": "526 MW of critical IT load expected by 2028",
+          "detail": "Galaxy’s annual filing identified 2028 as the timeframe for total contracted capacity. It did not give a separate commercial service date for the third phase.",
+          "source": "lease-filing",
+          "deal": "GLXY Helios 3"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "phase-1",
+          "label": "Phase I · initial 133 MW handover",
+          "milestone": "phase-one-delivery"
+        },
+        {
+          "phase": "phase-2",
+          "label": "Phase II · first halls",
+          "milestone": "phase-two-target"
+        },
+        {
+          "phase": "phase-3",
+          "label": "Campus delivery · all 526 MW",
+          "note": "Company planning window for combined Phase I–III IT load.",
+          "milestone": "phase-three-target"
+        }
+      ],
+      "watch": "phase-two-target"
+    },
+    {
+      "id": "polaris-forge-1",
+      "name": "Polaris Forge 1",
+      "location": "Ellendale, North Dakota",
+      "summary": "Applied Digital’s three-building Ellendale campus for CoreWeave. The first building entered service in 2025, with more capacity coming online in stages.",
+      "aliases": [
+        "APLD PF1",
+        "Ellendale",
+        "Polaris Forge",
+        "ELN-02",
+        "CoreWeave",
+        "CRWV"
+      ],
+      "roles": [
+        {
+          "role": "Data center developer and lessor",
+          "name": "Applied Digital",
+          "track": "shell",
+          "source": "filing"
+        },
+        {
+          "role": "Cloud infrastructure tenant",
+          "name": "CoreWeave",
+          "track": "compute",
+          "source": "filing"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Total contracted",
+          "value": "400 MW",
+          "basis": "Critical IT capacity across three buildings",
+          "track": "shell",
+          "source": "november"
+        },
+        {
+          "label": "Commercially online by Oct 2",
+          "value": "175 MW",
+          "basis": "100 MW initial building plus 75 MW at the second building",
+          "track": "shell",
+          "source": "online"
+        }
+      ],
+      "phases": [
+        {
+          "id": "first",
+          "label": "First building · 100 MW"
+        },
+        {
+          "id": "second",
+          "label": "Second building · 150 MW"
+        },
+        {
+          "id": "third",
+          "label": "Third building · 150 MW"
+        }
+      ],
+      "sources": {
+        "filing": [
+          "Applied Digital · SEC lease and initial service disclosures",
+          "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000030/apld-20260228.htm"
+        ],
+        "online": [
+          "Applied Digital · Additional 75 MW online",
+          "https://ir.applieddigital.com/news-events/press-releases/detail/161/applied-digital-brings-an-additional-75-mw-of-ai"
+        ],
+        "november": [
+          "Applied Digital · November 2026 building schedule",
+          "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000069/apldpresentation11232026.htm"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "APLD PF1",
+          "scope": "Campus",
+          "source": "filing",
+          "note": "The linked row covers the aggregate 400 MW CoreWeave commitment at Polaris Forge 1. The buildings have separate delivery milestones."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "initial-leases",
+          "phase": "first",
+          "track": "shell",
+          "date": "2025-05-28",
+          "status": "announced",
+          "title": "CoreWeave signs initial 250 MW of leases",
+          "detail": "The initial leases cover the 100 MW first building and 150 MW second building at Ellendale.",
+          "source": "filing",
+          "deal": "APLD PF1"
+        },
+        {
+          "id": "third-lease",
+          "phase": "third",
+          "track": "compute",
+          "date": "2025-08-28",
+          "status": "announced",
+          "title": "Third-building lease lifts campus to 400 MW",
+          "detail": "The third lease commits a further 150 MW at Polaris Forge 1 to CoreWeave.",
+          "source": "filing",
+          "deal": "APLD PF1"
+        },
+        {
+          "id": "first-online",
+          "phase": "first",
+          "track": "shell",
+          "date": "2025-11-01",
+          "status": "achieved",
+          "title": "First 100 MW building enters operation",
+          "detail": "Applied Digital’s filing states that the first building was completed and became operational in November.",
+          "source": "filing",
+          "when": "Nov 2025",
+          "deal": "APLD PF1"
+        },
+        {
+          "id": "second-partial",
+          "phase": "second",
+          "track": "shell",
+          "date": "2026-10-02",
+          "status": "achieved",
+          "title": "First 75 MW of second building online",
+          "detail": "Applied Digital reports that total operating capacity at the campus has reached 175 MW.",
+          "source": "online",
+          "deal": "APLD PF1",
+          "revision": [
+            "Facility capacity online",
+            "100 MW from first building",
+            "175 MW after first 75 MW of second building"
+          ]
+        },
+        {
+          "id": "second-energized",
+          "phase": "second",
+          "track": "power",
+          "date": "2026-11-23",
+          "status": "reported",
+          "title": "Second building shown as energized",
+          "detail": "Applied Digital’s November presentation labels the second building’s 150 MW of critical IT capacity energized. That report is distinct from its October announcement of commercial service for 75 MW.",
+          "source": "november"
+        },
+        {
+          "id": "third-ready",
+          "phase": "third",
+          "track": "shell",
+          "date": "2027-01-01",
+          "status": "target",
+          "title": "Third building delivery targeted in first half of 2027",
+          "detail": "The November presentation shows the final 150 MW building under construction with a first-half 2027 target.",
+          "source": "november",
+          "when": "H1 2027",
+          "deal": "APLD PF1"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "first",
+          "label": "First 100 MW building in operation",
+          "milestone": "first-online"
+        },
+        {
+          "phase": "second",
+          "label": "First 75 MW of second building in operation",
+          "milestone": "second-partial"
+        },
+        {
+          "phase": "second",
+          "label": "Second building fully in commercial service",
+          "note": "The November presentation identifies energization. The October commercial update confirmed an initial 75 MW."
+        },
+        {
+          "phase": "third",
+          "label": "Third building · planned delivery",
+          "milestone": "third-ready"
+        }
+      ],
+      "watch": "third-ready"
+    },
+    {
+      "id": "meta-hyperion",
+      "name": "Meta Hyperion",
+      "location": "Richland Parish, Louisiana",
+      "summary": "Meta’s Hyperion campus links the Blue Owl joint venture to two distinct Entergy grid investment programs. The initial plants are approved. The seven-plant expansion is tracked under a separate regulatory docket.",
+      "aliases": [
+        "Laidley",
+        "Evest",
+        "Franklin Farms",
+        "Holly Ridge",
+        "Meta",
+        "Entergy",
+        "Blue Owl"
+      ],
+      "roles": [
+        {
+          "role": "Compute operator and tenant",
+          "name": "Meta",
+          "track": "compute",
+          "source": "venture"
+        },
+        {
+          "role": "Campus ownership partner",
+          "name": "Blue Owl-managed funds",
+          "track": "shell",
+          "source": "venture"
+        },
+        {
+          "role": "Electric utility",
+          "name": "Entergy Louisiana",
+          "track": "power",
+          "source": "approval"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Initial grid generation",
+          "value": "3 plants",
+          "basis": "Gas-fired power stations approved by the LPSC in August 2025",
+          "track": "power",
+          "source": "approval"
+        },
+        {
+          "label": "Additional generation proposed",
+          "value": "5,278 MW",
+          "basis": "Nameplate capacity of the seven gas-fired plants in the LPSC application",
+          "track": "power",
+          "source": "entergy-10q"
+        }
+      ],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Hyperion campus"
+        },
+        {
+          "id": "initial-power",
+          "label": "Initial utility program"
+        },
+        {
+          "id": "expansion-power",
+          "label": "Additional utility program"
+        }
+      ],
+      "sources": {
+        "venture": [
+          "Meta · Hyperion joint venture with Blue Owl",
+          "https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/"
+        ],
+        "approval": [
+          "Entergy · LPSC approval of initial three plants",
+          "https://www.entergy.com/news/entergy-louisiana-receives-lpsc-approval-for-major-infrastructure-investments-to-support-metas-data-center-and-improve-reliability"
+        ],
+        "timing": [
+          "Entergy · Initial Richland Parish power plan",
+          "https://www.entergy.com/news/entergy-louisiana-power-meta-s-data-center-in-richland-parish"
+        ],
+        "proposal": [
+          "Entergy · Additional Meta electric service agreement",
+          "https://www.entergy.com/news/entergy-louisiana-announces-a-new-agreement-with-meta-that-will-deliver-an-additional-2b-in-customer-savings"
+        ],
+        "docket": [
+          "Louisiana Public Service Commission · Docket U-37882",
+          "https://lpscpubvalence.lpsc.louisiana.gov/portal/PSC/DocketDetails?docketId=32728"
+        ],
+        "civil": [
+          "Meta · Richland Parish construction progress",
+          "https://about.fb.com/news/2025/12/metas-richland-parish-data-center-supports-louisiana-economy-875-million-in-contracts/"
+        ],
+        "entergy-10q": [
+          "Entergy · Q3 SEC filing on Evest generation and hearing",
+          "https://www.sec.gov/Archives/edgar/data/1427437/000006598426000325/etr-20260930.htm"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "Meta Hyperion (Blue Owl JV)",
+          "scope": "Phase",
+          "phase": "campus",
+          "source": "venture",
+          "note": "The joint venture develops and owns the Hyperion campus, where Meta is the anchor tenant."
+        },
+        {
+          "sector": "btm-power",
+          "deal": "Entergy Louisiana / Meta Hyperion (first three plants)",
+          "scope": "Phase",
+          "phase": "initial-power",
+          "source": "approval",
+          "note": "Grid reference for the initially approved three-plant project."
+        },
+        {
+          "sector": "btm-power",
+          "deal": "Entergy Louisiana / Meta Hyperion (expanded to 10 plants)",
+          "scope": "Phase",
+          "phase": "expansion-power",
+          "source": "proposal",
+          "note": "The linked row shows the combined ten-plant program. This phase tracks the seven additional proposed plants, so the two figures overlap."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "grid-approval",
+          "phase": "initial-power",
+          "track": "power",
+          "date": "2025-08-20",
+          "status": "achieved",
+          "title": "Louisiana PSC approves initial utility investments",
+          "detail": "The approval covers three gas-fired plants and supporting transmission infrastructure for service to the campus.",
+          "source": "approval",
+          "deal": "Entergy Louisiana / Meta Hyperion (first three plants)"
+        },
+        {
+          "id": "jv",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2025-10-21",
+          "status": "announced",
+          "title": "Meta and Blue Owl form Hyperion joint venture",
+          "detail": "Meta says funds managed by Blue Owl and Meta will develop and own the campus through a joint venture.",
+          "source": "venture",
+          "deal": "Meta Hyperion (Blue Owl JV)"
+        },
+        {
+          "id": "construction",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2025-12-01",
+          "status": "achieved",
+          "title": "Hyperion site construction underway",
+          "detail": "Meta reports civil work and contracts for the Richland Parish data center in its first-year update.",
+          "source": "civil",
+          "when": "Dec 2025"
+        },
+        {
+          "id": "utility-expansion",
+          "phase": "expansion-power",
+          "track": "power",
+          "date": "2026-03-27",
+          "status": "conditional",
+          "title": "Entergy announces proposal for seven more plants",
+          "detail": "The additional power and transmission facilities form a separate grid investment program for the campus expansion.",
+          "source": "proposal",
+          "deal": "Entergy Louisiana / Meta Hyperion (expanded to 10 plants)"
+        },
+        {
+          "id": "expansion-docket",
+          "phase": "expansion-power",
+          "track": "power",
+          "date": "2026-10-01",
+          "when": "Oct 2026",
+          "status": "achieved",
+          "title": "Louisiana PSC holds expansion hearing",
+          "detail": "Entergy reports that the hearing took place in October. The seven-plant certification request is docket U-37882.",
+          "source": "docket",
+          "requires": "utility-expansion"
+        },
+        {
+          "id": "expansion-decision",
+          "phase": "expansion-power",
+          "track": "power",
+          "date": "2026-12-31",
+          "when": "Dec 2026",
+          "status": "target",
+          "title": "Expansion decision expected",
+          "detail": "Entergy’s quarterly filing expects a Louisiana PSC decision in December after the October hearing. A filed settlement recommends certification.",
+          "source": "entergy-10q",
+          "requires": "expansion-docket"
+        },
+        {
+          "id": "plant-window",
+          "phase": "initial-power",
+          "track": "power",
+          "date": "2028-01-01",
+          "status": "target",
+          "title": "Initial generators expected to come online",
+          "detail": "Entergy’s initial project plan gives a 2028–29 start window for the first three generators. This window concerns utility generation.",
+          "source": "timing",
+          "when": "2028–29",
+          "requires": "grid-approval"
+        },
+        {
+          "id": "expansion-plant-window",
+          "phase": "expansion-power",
+          "track": "power",
+          "date": "2030-01-01",
+          "when": "2030–31",
+          "status": "target",
+          "title": "Proposed generators have estimated in-service dates",
+          "detail": "Entergy’s filing estimates staggered service dates in 2030 and 2031 for the seven additional units. Construction requires PSC approval.",
+          "source": "entergy-10q",
+          "requires": "expansion-decision"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "initial-power",
+          "label": "Initial generators in service",
+          "milestone": "plant-window"
+        },
+        {
+          "phase": "expansion-power",
+          "label": "Expansion plants in service",
+          "note": "Proposed generation dates are contingent on regulatory approval.",
+          "milestone": "expansion-plant-window"
+        },
+        {
+          "phase": "campus",
+          "label": "Campus compute service",
+          "note": "The published generation window does not establish a compute service date."
+        }
+      ],
+      "watch": "expansion-decision"
+    },
+    {
+      "id": "project-rainier",
+      "name": "Project Rainier",
+      "location": "New Carlisle, Indiana / U.S. multi-site",
+      "summary": "AWS and Anthropic’s distributed Trainium2 compute cluster includes AWS’s Northern Indiana campus. The cluster’s chip count covers multiple sites.",
+      "aliases": [
+        "Amazon",
+        "AWS",
+        "Anthropic",
+        "Claude",
+        "Trainium2",
+        "St. Joseph County",
+        "New Carlisle"
+      ],
+      "roles": [
+        {
+          "role": "Campus developer and cloud operator",
+          "name": "Amazon Web Services",
+          "track": "shell",
+          "source": "indiana"
+        },
+        {
+          "role": "Compute customer and co-developer",
+          "name": "Anthropic",
+          "track": "compute",
+          "source": "launch"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Reported cluster scale",
+          "value": "500,000+ chips",
+          "basis": "Trainium2 accelerators across the Rainier cluster, per Amazon’s Q4 report",
+          "track": "compute",
+          "source": "earnings"
+        },
+        {
+          "label": "Northern Indiana campus plan",
+          "value": "$11B",
+          "basis": "Investment announced for the St. Joseph County campus",
+          "track": "shell",
+          "source": "indiana"
+        }
+      ],
+      "phases": [
+        {
+          "id": "indiana",
+          "label": "Northern Indiana campus"
+        },
+        {
+          "id": "cluster",
+          "label": "Multi-site cluster"
+        }
+      ],
+      "sources": {
+        "indiana": [
+          "Indiana Economic Development Corporation · AWS campus announcement",
+          "https://iedc.in.gov/events/news/details/2024/04/25/gov.-holcomb-announces-amazon-web-services-plans-to-invest-11b-to-create-a-new-data-center-campus-in-northern-indiana"
+        ],
+        "launch": [
+          "AWS · Rainier operating update and campus scope",
+          "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster"
+        ],
+        "earnings": [
+          "Amazon · Q4 2025 earnings release",
+          "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/default.aspx"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "Amazon Project Rainier",
+          "scope": "Campus",
+          "source": "launch",
+          "note": "The colocation row references the AWS project. AWS identifies the St. Joseph County site as one part of a distributed cluster."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "indiana-announcement",
+          "phase": "indiana",
+          "track": "shell",
+          "date": "2024-04-25",
+          "status": "announced",
+          "title": "AWS announces Northern Indiana data center campus",
+          "detail": "Indiana and AWS announced the St. Joseph County campus investment in April 2024.",
+          "source": "indiana",
+          "deal": "Amazon Project Rainier"
+        },
+        {
+          "id": "rainier-live",
+          "phase": "cluster",
+          "track": "compute",
+          "date": "2025-10-29",
+          "status": "achieved",
+          "title": "AWS reports Project Rainier fully operational",
+          "detail": "AWS identifies St. Joseph County as one site and says the Rainier cluster is fully operational by its October update.",
+          "source": "launch",
+          "deal": "Amazon Project Rainier"
+        },
+        {
+          "id": "cluster-scale",
+          "phase": "cluster",
+          "track": "compute",
+          "date": "2026-02-05",
+          "status": "reported",
+          "title": "Amazon reports 500,000+ Trainium2 chips in operation",
+          "detail": "Amazon says Anthropic is using Rainier to train Claude. The chip count is cluster-wide.",
+          "source": "earnings"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "indiana",
+          "label": "Individual campus handover",
+          "note": "AWS gives an operating milestone for the distributed cluster."
+        },
+        {
+          "phase": "cluster",
+          "label": "Rainier compute cluster operational",
+          "milestone": "rainier-live"
+        }
+      ]
     }
   ]
 }
