@@ -32,8 +32,7 @@ html[data-skin^="term"] .project-dashboard .research-button {
 html[data-skin^="term"] .project-dashboard .research-button[aria-pressed="true"] {
   background: color-mix(in srgb, var(--panel2) 65%, var(--accent)); border-color: var(--accent);
 }
-html[data-skin^="term"] .project-dashboard .portfolio-chart,
-html[data-skin^="term"] .project-dashboard .workspace-sort { font-family: var(--term-mono); }
+html[data-skin^="term"] .project-dashboard :is(.portfolio-chart,.workspace-sort) { font-family: var(--term-mono); }
 html[data-skin="term2"] .project-dashboard .portfolio-chart { color: var(--term-content-ink); }
 
 .project-dashboard .dashboard-rail .rail-selected .dashboard-rail-deal { border-color: var(--rail-key-edge,var(--accent)); box-shadow: inset 0 0 0 1px var(--rail-key-edge,var(--accent)); }
@@ -43,6 +42,49 @@ html[data-skin="term2"] .project-dashboard .portfolio-chart { color: var(--term-
 .project-dashboard #dealTable .deal-table-entry .deal-name { flex: 1; }
 .project-dashboard #dealTable .deal-table-entry svg, .workspace-source-key svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 .project-dashboard #dealTable .research-table-compare { flex: none; }
+#dealTable :is(th,td)[data-k="comps"] { width: 1%; text-align: center; }
+.project-comp-shortcuts {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px;
+}
+.profile-summary-text .project-comp-shortcuts { margin-top: 8px; }
+.project-comp-link[data-sector="colo"] { --comp-color: #83bcff; }
+.project-comp-link[data-sector="neocloud"] { --comp-color: #6cdeb0; }
+.project-comp-link[data-sector="btm-power"] { --comp-color: #ffbd7b; }
+html:is([data-skin="light1"],[data-skin="hookem1"]) .project-comp-link[data-sector="colo"],
+html[data-skin="ember3"] .inspector-body .project-comp-link[data-sector="colo"] { --comp-color: #235c9d; }
+html:is([data-skin="light1"],[data-skin="hookem1"]) .project-comp-link[data-sector="neocloud"],
+html[data-skin="ember3"] .inspector-body .project-comp-link[data-sector="neocloud"] { --comp-color: #116b4e; }
+html:is([data-skin="light1"],[data-skin="hookem1"]) .project-comp-link[data-sector="btm-power"],
+html[data-skin="ember3"] .inspector-body .project-comp-link[data-sector="btm-power"] { --comp-color: #a24b13; }
+.project-dashboard .project-comp-link {
+  display: inline-flex; align-items: center; justify-content: flex-start; gap: 5px;
+  min-height: 22px; width: fit-content; max-width: 100%; padding: 2px 6px;
+  border: 1px solid color-mix(in srgb,var(--comp-color) 50%,var(--border));
+  border-radius: 4px;
+  background: linear-gradient(150deg,color-mix(in srgb,var(--comp-color) 15%,transparent),transparent);
+  color: var(--comp-color); text-decoration: none; font-size: .71rem; font-weight: 650;
+}
+.project-comp-link svg {
+  width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.65;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.project-dashboard .project-comp-link:is(a:hover,a:focus-visible) {
+  border-color: var(--comp-color);
+  background: color-mix(in srgb,var(--comp-color) 23%,transparent);
+  text-decoration: none;
+}
+.project-comp-icons { flex-wrap: nowrap; }
+.project-dashboard .project-comp-icons .project-comp-link { width: 23px; justify-content: center; padding: 0; }
+.project-dashboard .project-comp-icons span.project-comp-link {
+  color: color-mix(in srgb,var(--muted) 63%,var(--panel));
+  border-color: color-mix(in srgb,var(--muted) 19%,var(--panel));
+  background: transparent;
+  cursor: default;
+}
+@media (pointer: coarse) {
+  .project-dashboard .project-comp-icons .project-comp-link { width: 27px; min-height: 28px; }
+}
+
 .workspace-sort { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; font-weight: inherit; cursor: pointer; }
 .workspace-sort:hover { color: var(--text); }
 #dealTable th.sorted { color: var(--accent); }
@@ -170,6 +212,28 @@ html[data-skin="term2"] .project-dashboard #dealTable .deal-name { color: var(--
   animation: project-inspector-enter 180ms ease-out;
 }
 .project-inspector[data-expanded] { width: min(1280px,94vw); }
+.project-inspector[data-collapsed] { visibility: hidden; pointer-events: none; animation: none; }
+.project-dashboard #project-inspector-tab {
+  position: fixed; inset: 50% 0 auto auto; z-index: 160; transform: translateY(-50%);
+  display: inline-flex; flex-direction: column; align-items: center; gap: 7px;
+  max-height: 48dvh; padding: 10px 6px;
+  border: 1px solid var(--accent); border-right: 0;
+  border-radius: 8px 0 0 8px;
+  background: linear-gradient(160deg,var(--panel2),var(--panel));
+  color: var(--text); box-shadow: -6px 1px 18px #0006;
+}
+#project-inspector-tab svg { color: var(--accent); }
+#project-inspector-tab span {
+  writing-mode: vertical-rl; max-height: 36dvh; overflow: hidden;
+  white-space: nowrap; text-overflow: ellipsis;
+}
+html[data-skin^="term"] .project-dashboard #project-inspector-tab {
+  background: var(--term-key); border-color: #a87850;
+}
+@media (pointer: coarse) {
+  .project-dashboard #project-inspector-tab { min-width: 35px; }
+}
+
 @keyframes project-inspector-enter { from { transform: translateX(100%); } to { transform: none; } }
 .inspector-header {
   flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -180,6 +244,8 @@ html[data-skin="term2"] .project-dashboard #dealTable .deal-name { color: var(--
 .inspector-header h2 { margin: 2px 0 0; font-size: clamp(1rem,2vw,1.34rem); overflow-wrap: anywhere; }
 .inspector-header span { font: 650 .62rem/1.2 var(--dash-mono); text-transform: uppercase; letter-spacing: .09em; color: var(--accent); }
 .inspector-actions { display: flex; gap: 5px; flex: none; }
+.inspector-actions .research-button { display: inline-flex; align-items: center; gap: 4px; }
+#project-inspector-hide svg { color: var(--accent); }
 .inspector-body {
   flex: auto; overflow: auto; overscroll-behavior: contain; scroll-padding-top: 45px;
   padding: 0 12px 20px; background: var(--page); color: var(--ink);
@@ -202,6 +268,17 @@ html[data-skin="term2"] .project-dashboard #dealTable .deal-name { color: var(--
   background: color-mix(in srgb,var(--panel) 91%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--edge);
+}
+html[data-skin^="term"] .profile-shortcuts {
+  background: var(--term-red-bar);
+  border-bottom-color: #dd3b4a;
+  box-shadow: 0 2px 9px #ef1c3c43;
+}
+html[data-skin^="term"] .profile-shortcuts .project-button {
+  color: #fff5f4; background: #32080f62; border-color: #ffdfdf69; box-shadow: none;
+}
+html[data-skin^="term"] .profile-shortcuts .project-button:is(:hover,:focus-visible) {
+  background: #32080fc4; border-color: #ffe6e6;
 }
 .profile-shortcuts .project-button, .profile-summary-text .project-button { min-height: 26px; padding: 3px 7px; font-size: .71rem; }
 .inspector-body .project-summary { padding: 10px 12px; }
@@ -260,8 +337,8 @@ html[data-skin="hookem1"] .inspector-header :is(h2,span) { color: #fff7e4; }
 @media (max-width: 680px) {
   .project-dashboard .bottom-bar { gap: 5px; }
   .project-dashboard .bottom-bar .deal-table-pin-mobile { display: inline-grid; }
-  .project-dashboard[data-forge2-mobile]:has(.project-inspector:not([hidden])) .forge2-mobile-toolbar { display: none; }
-  .project-dashboard:has(.project-inspector:not([hidden])) { overflow: hidden; }
+  .project-dashboard[data-forge2-mobile]:has(.project-inspector:not([hidden],[data-collapsed])) .forge2-mobile-toolbar { display: none; }
+  .project-dashboard:has(.project-inspector:not([hidden],[data-collapsed])) { overflow: hidden; }
   .project-dashboard #dealTable [data-k="project"] { min-width: 171px; max-width: 200px; }
   .project-dashboard .portfolio-chart { min-height: 190px; }
   .portfolio-activity { --plot-height: 166px; }
@@ -291,6 +368,9 @@ html[data-skin^="term"] .project-dashboard .top .filters input[type="search"] {
   .profile-shortcuts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
   .profile-shortcuts .project-button { flex: none; }
   .project-dashboard .inspector-header .research-button { padding-inline: 6px; }
+}
+@media (max-width: 370px) {
+  #project-inspector-hide { font-size: 0; gap: 0; }
 }
 
 #portfolio-capacity .portfolio-chart, #portfolio-delivery .portfolio-chart,

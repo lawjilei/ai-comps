@@ -43,6 +43,7 @@
 
   const columns = [
     ["project","Project", x=>x.project.name],
+    ["comps","Comps", null, x=>profile.compShortcuts(x.project, true)],
     ["first","First recorded", x=>x.first?.date, x=>x.first && eventDate(x.first)],
     ["location","Location", x=>x.project.location],
     ["stage","Project stage", x=>visuals.stages[x.stage]],
@@ -74,6 +75,9 @@
     for (const anchor of document.querySelectorAll("[data-route]")) {
       const route = anchor.dataset.route;
       anchor.href = data.urlFor(route, { view:anchor.dataset.view }, route ? density.value : "standard");
+    }
+    for (const anchor of document.querySelectorAll("a[data-comp-deal]")) {
+      anchor.href = data.dealUrl(anchor.dataset.sector, anchor.dataset.compDeal);
     }
   }
 
@@ -159,13 +163,18 @@
       cell.scope="col";
       cell.dataset.k=key;
       cell.hidden=optional.has(key) && !showAllColumns;
-      const sort = button(label, ()=>{
-        sorter = { key, direction:sorter.key===key ? -sorter.direction : ["first","watch","it","power","links","evidence","latest","approvals"].includes(key) ? -1 : 1 };
-        syncHead();
-        drawRows();
-      });
-      sort.className="workspace-sort";
-      cell.append(sort);
+      if (key === "comps") {
+        cell.textContent = label;
+        cell.title = "Linked Colocation, Neocloud and BTM Power comps";
+      } else {
+        const sort = button(label, ()=>{
+          sorter = { key, direction:sorter.key===key ? -sorter.direction : ["first","watch","it","power","links","evidence","latest","approvals"].includes(key) ? -1 : 1 };
+          syncHead();
+          drawRows();
+        });
+        sort.className="workspace-sort";
+        cell.append(sort);
+      }
       if (key==="project") {
         const guide=node("span","workspace-source-key");
         guide.append(icon("chain"));
@@ -527,9 +536,21 @@
     return value;
   }
 
+  const inspectorTab = byId("project-inspector-tab");
+  const hideButton = byId("project-inspector-hide");
   const sizeButton=byId("project-inspector-size");
   const closeButton=byId("project-inspector-close");
   const inspectorCompare=byId("project-inspector-compare");
+  inspectorTab.prepend(icon("back"));
+  hideButton.prepend(icon("hide"));
+  hideButton.addEventListener("click", () => {
+    setInspectorCollapsed(true);
+    inspectorTab.focus({ preventScroll: true });
+  });
+  inspectorTab.addEventListener("click", () => {
+    setInspectorCollapsed(false);
+    inspectorTitle.focus({ preventScroll: true });
+  });
   sizeButton.append(icon("expand"));
   closeButton.append(icon("close"));
   sizeButton.addEventListener("click",()=>{
@@ -553,28 +574,40 @@
 
   function syncInspectorContext() {
     for (const region of document.querySelectorAll(".project-dashboard > :is(.top,.dashboard-workspace,.bottom,.forge2-mobile-toolbar)")) {
-      region.inert=mobileInspector.matches && !inspector.hidden;
+      region.inert=mobileInspector.matches && !inspector.hidden && inspectorTab.hidden;
     }
   }
   mobileInspector.addEventListener("change",syncInspectorContext);
 
+  function setInspectorCollapsed(collapsed) {
+    inspector.toggleAttribute("data-collapsed", collapsed);
+    inspector.inert = collapsed;
+    inspectorTab.hidden = !collapsed;
+    if (collapsed) {
+      inspectorTab.querySelector("span").textContent = current.name;
+      inspectorTab.setAttribute("aria-label", "Reopen project inspector for " + current.name);
+    }
+    syncInspectorContext();
+  }
+
   function showInspector(project, { phaseId, eventId, targetSection } = {}) {
+    const collapsed = !inspectorTab.hidden;
     current=project;
     inspectorTitle.textContent=project.name;
     inspectorCompare.dataset.projectCompare=project.id;
     inspectorBody.replaceChildren(profile.render(project,{ asOf:catalog.asOf, phaseId, eventId, onFollow:refresh }));
     inspector.hidden=false;
-    syncInspectorContext();
+    setInspectorCollapsed(collapsed);
     inspectorBody.scrollTop=0;
     syncSelection();
     syncCompared();
-    inspectorTitle.focus({preventScroll:true});
+    if (!collapsed) inspectorTitle.focus({preventScroll:true});
     const target=targetSection || (eventId ? "event-"+eventId : "");
     if (target) requestAnimationFrame(()=>{
       const el=document.getElementById(target);
       if (el && inspectorBody.contains(el)) {
         el.scrollIntoView({block:"start",inline:"nearest"});
-        if (el.tabIndex===-1 && target.startsWith("event-")) el.focus({preventScroll:true});
+        if (inspectorTab.hidden && el.tabIndex===-1 && target.startsWith("event-")) el.focus({preventScroll:true});
       }
     });
   }
@@ -598,7 +631,7 @@
     if (!current) return;
     current=null;
     inspector.hidden=true;
-    syncInspectorContext();
+    setInspectorCollapsed(false);
     inspectorBody.replaceChildren();
     syncSelection();
     if (restoreFocus?.isConnected) restoreFocus.focus({preventScroll:true});
@@ -639,14 +672,14 @@
     openInspector(project.id,anchor,{ phaseId:target.searchParams.get("phase"),eventId:target.searchParams.get("event"),targetSection:target.searchParams.get("section") });
   });
   tableBody.addEventListener("click", event=>{
-    if (event.target.closest("a,button,input")) return;
+    if (event.target.closest("a,button,input,.project-comp-shortcuts")) return;
     const row=event.target.closest("[data-project]");
     if (row) openInspector(row.dataset.project,row.querySelector(".deal-name"));
   });
   document.addEventListener("keydown", event=>{
     if (event.key!=="Escape" || event.defaultPrevented || document.querySelector("dialog[open]")) return;
     if (!navMenu.hidden) { navOpen(false); navButton.focus(); }
-    else if (current) closeInspector();
+    else if (current && inspectorTab.hidden) closeInspector();
     else closePanel();
   });
 

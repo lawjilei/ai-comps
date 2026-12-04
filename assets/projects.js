@@ -16,6 +16,7 @@
     calendar: "M4 5h16v15H4zM4 10h16M8 3v4m8-4v4M8 14h3",
     lanes: "M3 5h18M3 12h18M3 19h18M6 4v2m8 5v2m-5 5v2",
     close: "m6 6 12 12M18 6 6 18",
+    hide: "m7 6 6 6-6 6M17 5v14",
     compare: "M4 19h16M7 15V8m5 7V4m5 11v-5",
     chain: "m10 14 4-4m-6 6-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-2 2-2a3 3 0 0 0-4-4l-4 4a3 3 0 0 0 0 4",
     collapse: "M4 8h4V4m8 0v4h4M8 20v-4H4m16 0h-4v4",
@@ -68,6 +69,33 @@
     el.append(icon(track), data.tracks[track]);
     return el;
   }
+  const sectorGlyphs = { colo: "shell", neocloud: "compute", "btm-power": "power" };
+
+  function compLink(item, sector, label = "") {
+    const name = data.sectors[sector];
+    const el = item
+      ? link(label, data.dealUrl(sector, item.deal), "project-comp-link")
+      : node("span", "project-comp-link");
+    el.dataset.sector = sector;
+    el.prepend(icon(sectorGlyphs[sector]));
+    el.title = item ? name + " · " + item.deal : "No linked " + name + " deal";
+    if (!item) el.setAttribute("role", "img");
+    el.setAttribute("aria-label", el.title);
+    if (item) el.dataset.compDeal = item.deal;
+    return el;
+  }
+
+  function compShortcuts(project, iconOnly = false) {
+    const rail = node("span", "project-comp-shortcuts" + (iconOnly ? " project-comp-icons" : ""));
+    rail.setAttribute("role", "group");
+    rail.setAttribute("aria-label", "Linked comparisons");
+    for (const [sector, label] of Object.entries(data.sectors)) {
+      const match = project.links.find(item => item.sector === sector);
+      if (match || iconOnly) rail.append(compLink(match, sector, iconOnly ? "" : label));
+    }
+    return rail;
+  }
+
   function statusChip(status) {
     const el = node("span", "project-status", data.statuses[status]);
     el.dataset.status = status;
@@ -169,7 +197,7 @@
       const evidence = node("div", "project-event-source");
       evidence.append(sourceLink(project, item.source));
       const deal = project.links.find(linked => linked.deal === item.deal);
-      if (deal) evidence.append(link("Open deal", data.dealUrl(deal.sector, deal.deal), "project-inline-link", "arrow"));
+      if (deal) evidence.append(compLink(deal, deal.sector, "Open in " + data.sectors[deal.sector]));
       if (item.reported) evidence.append(node("span", "project-event-reported", "Disclosed " + data.dateLabel({ date: item.reported })));
       entry.append(evidence);
       event.append(stamp, entry);
@@ -200,7 +228,8 @@
     const list = node("ul", "project-deals");
     for (const item of project.links) {
       const row = node("li", "project-deal");
-      const title = link(item.deal, data.dealUrl(item.sector, item.deal), "project-deal-link", "arrow");
+      const title = compLink(item, item.sector, item.deal);
+      title.classList.add("project-deal-link");
       const meta = node("div", "project-deal-meta");
       meta.append(node("span", "", data.sectors[item.sector]), node("span", "project-scope", item.scope + " link"));
       if (item.phase) meta.append(node("span", "", project.phases.find(phase => phase.id === item.phase).label));
@@ -218,6 +247,7 @@
     summary.id = "profile-overview";
     const summaryText = node("div", "profile-summary-text");
     summaryText.append(node("p", "project-kicker", project.location), node("p", "project-lead", project.summary), projectRibbon(project));
+    if (project.links.length) summaryText.append(compShortcuts(project));
     const actions = node("div", "project-actions");
     const feedback = node("span", "project-feedback");
     feedback.setAttribute("role", "status");
@@ -270,7 +300,15 @@
     }
     const figures = node("div", "project-figures");
     figures.setAttribute("aria-label", "Capacity and commitments");
-    for (const item of project.metrics) figures.append(figureRow(item.label, item.value, item.basis, item.track, sourceLink(project, item.source, true)));
+    for (const item of project.metrics) {
+      const figure = figureRow(item.label, item.value, item.basis, item.track, sourceLink(project, item.source, true));
+      const related = project.links.filter(deal => deal.source === item.source && sectorGlyphs[deal.sector] === item.track);
+      if (related.length === 1) {
+        const deal = related[0];
+        figure.append(compLink(deal, deal.sector, data.sectors[deal.sector]));
+      }
+      figures.append(figure);
+    }
 
     const schedulePanel = node("section", "project-record-schedule");
     schedulePanel.id = "profile-schedule";
@@ -309,5 +347,5 @@
     return fragment;
   }
 
-  window.projectProfile = { node, icon, button, link, sourceLink, eventDate, statusChip, schedule, render };
+  window.projectProfile = { node, icon, button, link, sourceLink, eventDate, statusChip, schedule, render, compShortcuts };
 })();

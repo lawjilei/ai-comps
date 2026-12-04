@@ -20,17 +20,17 @@
   <link rel="stylesheet" href="../assets/deal-table-source.css?v=2">
   <link rel="stylesheet" href="../assets/research-desk.css?v=campus-1">
   <link rel="stylesheet" href="../assets/campus-evidence.css?v=1">
-  <link rel="stylesheet" href="../assets/project-workspace-layout.css?v=1">
+  <link rel="stylesheet" href="../assets/project-workspace-layout.css?v=project-links-1">
   <script src="../assets/project-records.js?v=campus-1"></script>
   <script>document.documentElement.dataset.skin = projectRecords.themeFromUrl().skin;</script>
   <script src="../assets/campus-evidence.js?v=1" defer></script>
   <script src="../assets/project-schedule.js?v=workspace-1" defer></script>
-  <script src="../assets/projects.js?v=workspace-1" defer></script>
+  <script src="../assets/projects.js?v=project-links-1" defer></script>
   <script src="../assets/terminal-deal-rail.js?v=projects-1" defer></script>
   <script src="../assets/dashboard-mobile.js?v=projects-1" defer></script>
   <script src="../assets/project-portfolio-charts.js?v=1" defer></script>
   <script src="../assets/deal-color-controls.js?v=projects-1" defer></script>
-  <script src="../assets/project-workspace.js?v=1" defer></script>
+  <script src="../assets/project-workspace.js?v=project-links-1" defer></script>
 </head>
 <body class="project-dashboard" data-dashboard-entity="Projects">
   <a class="project-skip" href="#project-main">Skip to charts</a>
@@ -112,12 +112,14 @@
       <div><span>Project inspector</span><h2 id="project-inspector-title" tabindex="-1"></h2></div>
       <div class="inspector-actions">
         <button type="button" class="research-button" id="project-inspector-compare">Compare</button>
+        <button type="button" class="research-button" id="project-inspector-hide" aria-label="Collapse project inspector" title="Hide the inspector and keep the project selected">Hide</button>
         <button type="button" class="research-button" id="project-inspector-size" aria-label="Expand project inspector" aria-pressed="false"></button>
         <button type="button" class="research-button" id="project-inspector-close" aria-label="Close project inspector"></button>
       </div>
     </div>
     <div class="inspector-body project-profile"></div>
   </aside>
+  <button type="button" id="project-inspector-tab" class="research-button" aria-controls="project-inspector" aria-expanded="false" title="Reopen the project inspector" hidden><span></span></button>
   <span class="research-notice" id="project-notice" role="status"></span>
 </body>
 </html>
