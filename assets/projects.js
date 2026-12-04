@@ -15,7 +15,12 @@
     back: "M20 12H5m6 6-6-6 6-6",
     bookmark: "M6 5h12v16l-6-4-6 4z",
     share: "M9 7h11v14H9zM15 7V3H4v14h5",
-    external: "M13 4h7v7m0-7-8 8m7 1v7H4V5h7"
+    external: "M13 4h7v7m0-7-8 8m7 1v7H4V5h7",
+    expand: "M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4",
+    chevron: "m9 5 7 7-7 7",
+    calendar: "M4 5h16v15H4zM4 10h16M8 3v4m8-4v4M8 14h3",
+    lanes: "M3 5h18M3 12h18M3 19h18M6 4v2m8 5v2m-5 5v2",
+    close: "m6 6 12 12M18 6 6 18"
   };
 
   let catalog;
@@ -25,6 +30,8 @@
   let evidenceFilter = "";
   let timelineView = params.get("view") === "timeline";
   let refreshCatalog;
+  const portfolioState = { expanded: new Set() };
+  const recordState = { expanded: new Set() };
 
   function node(tag, className = "", content) {
     const element = document.createElement(tag);
@@ -57,7 +64,10 @@
   function sourceLink(project, key, concise = false) {
     const [name, url] = project.sources[key];
     const el = link(concise ? "Source" : name, url, "project-source-link", "external");
-    if (concise) el.setAttribute("aria-label", name);
+    if (concise) {
+      el.setAttribute("aria-label", name);
+      el.title = name;
+    }
     el.target = "_blank";
     el.rel = "noopener noreferrer";
     return el;
@@ -158,53 +168,10 @@
     return list;
   }
 
-  function portfolioTimeline(projects) {
-    const eventsByProject = new Map(projects.map(project => [project.id,
-      sortedMilestones(project).filter(item => !coverage || item.track === coverage)]));
-    const years = [...new Set([...eventsByProject.values()].flatMap(events => events.map(item => item.date.slice(0, 4))))].sort();
-    const frame = node("div", "project-portfolio");
-    const yearHead = node("div", "project-portfolio-row project-portfolio-head");
-    yearHead.setAttribute("aria-hidden", "true");
-    yearHead.append(node("span", "", "Campus"), ...years.map(year => node("span", "", year)), node("span", "", "Path to operations"));
-    frame.style.setProperty("--years", years.length);
-    frame.append(yearHead);
-    for (const project of projects) {
-      const row = node("section", "project-portfolio-row");
-      const projectCell = node("div", "project-portfolio-campus");
-      const title = node("h3");
-      title.append(link(project.name, data.projectUrl(project.id), "project-inline-link", "arrow"));
-      projectCell.append(title, node("p", "project-location", project.location));
-      row.append(projectCell);
-      const events = eventsByProject.get(project.id);
-      for (const year of years) {
-        const column = node("div", "project-portfolio-year");
-        const entries = events.filter(item => item.date.startsWith(year));
-        if (!entries.length) column.classList.add("project-portfolio-year-empty");
-        column.append(node("h4", "project-portfolio-mobile-label", year));
-        const list = node("ul", "project-portfolio-events");
-        for (const item of entries) {
-          const marker = node("li", "project-portfolio-event");
-          marker.dataset.track = item.track;
-          marker.dataset.status = item.status;
-          const top = node("div", "project-portfolio-event-top");
-          const glyph = icon(item.track);
-          glyph.removeAttribute("aria-hidden");
-          glyph.setAttribute("role", "img");
-          glyph.setAttribute("aria-label", data.tracks[item.track]);
-          top.append(eventDate(item), glyph);
-          marker.append(top, link(item.title, data.projectUrl(project.id, item.phase, item.id), "project-portfolio-event-link"),
-            statusChip(item.status));
-          list.append(marker);
-        }
-        column.append(list);
-        row.append(column);
-      }
-      const outcome = node("div", "project-portfolio-outcome");
-      outcome.append(node("h4", "project-portfolio-mobile-label", "Path to operations"), operationMarkers(project));
-      row.append(outcome);
-      frame.append(row);
-    }
-    return frame;
+  function projectSchedule(projects, extra) {
+    return window.projectSchedule.create(projects, {
+      data, node, link, button, sourceLink, eventDate, statusChip, asOf: catalog.asOf, ...extra
+    });
   }
 
   function renderDirectory() {
@@ -273,7 +240,9 @@
         : "Track the leases, compute deployments, and power agreements behind each campus.";
       hero.classList.toggle("project-hero-compact", timelineView);
       list.className = timelineView ? "project-timeline-results" : "project-grid";
-      list.replaceChildren(...(timelineView && projects.length ? [portfolioTimeline(projects)] : projects.map(projectCard)));
+      signals.hidden = timelineView;
+      list.replaceChildren(...(timelineView && projects.length
+        ? [projectSchedule(projects, { coverage, state: portfolioState })] : projects.map(projectCard)));
       if (!projects.length) list.append(node("p", "project-empty", followingOnly && !searchText && !coverage && !evidenceFilter
         ? "Follow a campus from its project record to see it here." : "No projects match your filters."));
       count.textContent = projects.length + " of " + catalog.projects.length + " campuses";
@@ -468,7 +437,9 @@
     }
     if (project.links.length) sidebar.append(renderDeals(project));
     workspace.append(renderTimeline(project, phase, electedEvent), sidebar);
-    body.append(figures, workspace);
+    const schedule = node("section", "project-record-schedule");
+    schedule.append(node("h2", "", "Delivery schedule"), projectSchedule([project], { single: true, phase: phase?.id, state: recordState }));
+    body.append(figures, schedule, workspace);
     const breadcrumb = node("nav", "project-breadcrumb");
     breadcrumb.setAttribute("aria-label", "Project hierarchy");
     const back = link("All projects", data.projectUrl(), "project-back");
@@ -476,6 +447,9 @@
     breadcrumb.append(back, node("span", "", project.name), link("Portfolio timeline", data.urlFor("projects", { view: "timeline" }), "project-back project-portfolio-jump"));
     main.replaceChildren(breadcrumb, hero, body);
     if (electedEvent) document.getElementById("event-" + electedEvent.id)?.focus();
+    else if (params.get("section") === "site-intelligence") {
+      document.getElementById("site-intelligence")?.scrollIntoView();
+    }
   }
 
   function render() {

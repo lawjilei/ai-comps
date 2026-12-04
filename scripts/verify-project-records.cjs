@@ -6,6 +6,8 @@ const { asOf, projects } = require("../projects/records.json");
 
 global.window = {};
 require("../assets/research-data.js");
+require("../assets/project-schedule.js");
+const { workstreams, timing } = window.projectSchedule;
 const { sectors, readPage } = window.dealResearchData;
 const dealNames = Object.fromEntries(Object.keys(sectors).map(sector => [
   sector,
@@ -71,6 +73,10 @@ for (const project of projects) {
   }
   for (const event of project.milestones) {
     assert(statuses.has(event.status) && isDate(event.date) && phases.has(event.phase), "Invalid milestone " + event.id);
+    assert(Object.hasOwn(workstreams, event.workstream), project.id + " has an unknown workstream for " + event.id);
+    if (event.endDate) assert(isDate(event.endDate) && event.endDate >= event.date, "Invalid work window for " + event.id);
+    const { from, to } = timing(event);
+    assert(Number.isFinite(from) && Number.isFinite(to) && to >= from, "Invalid Gantt position for " + event.id);
     if (event.reported) assert(isDate(event.reported) && event.reported >= event.date, "Invalid disclosure date " + event.id);
     if (event.deal) assert(linked.has(event.deal), event.id + " needs an explicit deal link");
     if (event.requires) {
@@ -94,4 +100,4 @@ for (const project of projects) {
     if (phase.watch) assert(project.milestones.some(event => event.id === phase.watch && event.phase === phase.id && event.status === "target"));
   }
 }
-console.log(projects.length + " projects with valid deal links, phase references, dates, and evidence.");
+console.log(projects.length + " projects with valid deal links, phase references, dates, workstreams, and evidence.");
