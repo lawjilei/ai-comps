@@ -9,6 +9,9 @@
   if (!data || !profile?.selectDeal || !table || !tableWrap || !inspector || !window.HTMLDialogElement?.prototype.showModal) return;
 
   const sector = PAGE_ID;
+  const queryParams = new URLSearchParams(location.search);
+  const fromProject = queryParams.get("fromProject");
+  let projectContext;
   const storage = "aiComps:research:";
   const names = new Map(profile.deals().map(deal => [deal.n || deal.deal, deal]));
   const records = { [sector]: data.snapshot(sector, profile.deals()) };
@@ -125,6 +128,7 @@
     if (!dialog.open && document.querySelector("dialog[open]")) return;
     if (mode !== key) section.scrollTop = 0;
     mode = key;
+    heading.textContent = key === "projectDeals" ? projectContext.name + " · Linked deals" : "Deal research";
     if (from) opener = from;
     else if (!dialog.open) opener = document.activeElement;
     for (const [id, tab] of navButtons) tab.setAttribute("aria-pressed", String(id === key));
@@ -137,7 +141,7 @@
     refreshFind = refreshInbox = refreshSite = null;
     const scroll = section.scrollTop;
     section.replaceChildren();
-    ({ find: renderFind, compare: renderCompare, site: renderSite, changes: renderInbox, columns: renderColumns })[mode]?.();
+    ({ find: renderFind, compare: renderCompare, site: renderSite, changes: renderInbox, columns: renderColumns, projectDeals: renderProjectDeals })[mode]?.();
     section.scrollTop = scroll;
   }
 
@@ -197,6 +201,42 @@
     search.addEventListener("input", () => { siteQuery = search.value; refreshSite(); });
     coverage.addEventListener("change", () => { siteCoverage = coverage.value; refreshSite(); });
     refreshSite();
+  }
+
+  function projectReturnLink() {
+    const link = element("a", "research-button research-project-return", "← Back to Projects");
+    link.href = atlas.returnUrl(projectContext.id);
+    link.title = "Return to " + projectContext.name + " and restore the Projects workspace";
+    link.addEventListener("click", () => { link.href = atlas.returnUrl(projectContext.id); });
+    return link;
+  }
+
+  function renderProjectDeals() {
+    const matches = projectContext.links.filter(item => item.sector === sector && names.has(item.deal));
+    const list = element("ul", "research-results");
+    for (const item of matches) {
+      const row = element("li");
+      const entry = button(item.deal, () => reveal(item.deal), "research-result");
+      const phase = projectContext.phases.find(phase => phase.id === item.phase)?.label;
+      entry.append(element("small", "", [phase || "Campus", item.note].filter(Boolean).join(" · ")));
+      row.append(entry);
+      list.append(row);
+    }
+    section.append(element("p", "research-caption", data.sectors[sector] + " · " + matches.length + " linked deals"), list, projectReturnLink());
+  }
+
+  function installProjectContext() {
+    projectContext = projects.find(project => project.id === fromProject
+      && project.links.some(item => item.sector === sector && names.has(item.deal)));
+    if (!projectContext) return;
+    const context = element("nav", "research-project-context");
+    context.setAttribute("aria-label", "Project navigation");
+    context.append(projectReturnLink());
+    const list = button("Linked deals", event => open("projectDeals", event.currentTarget));
+    list.setAttribute("aria-haspopup", "dialog");
+    context.append(list);
+    document.querySelector(".top header")?.append(context);
+    if (!queryParams.get("deal")) open("projectDeals", list);
   }
 
   function reveal(name, id = sector) {
@@ -481,7 +521,11 @@
           entry.append(details);
         }
         const links = element("div", "research-inline");
-        const link = sourceLink(item.url);
+        const link = sourceLink(item.url, item.priorUrl ? "Updated source" : "Source");
+        if (item.priorUrl) {
+          const prior = sourceLink(item.priorUrl, "Previous source");
+          if (prior) links.append(prior);
+        }
         if (link) links.append(link);
         if (/^[a-f0-9]{40}$/.test(item.revision || "")) {
           links.append(sourceLink("https://github.com/lawjilei/ai-comps/commit/" + item.revision, "Published revision"));
@@ -651,6 +695,8 @@
 
   function syncInspectorProjects() {
     if (!atlas || !inspected) return;
+    const actions = inspector.querySelector(".research-inspector-tools");
+    if (projectContext && actions && !actions.querySelector(".research-project-return")) actions.prepend(projectReturnLink());
     inspector.querySelector(".research-project-links")?.remove();
     const related = atlas.related(projects, sector, inspected.n || inspected.deal);
     if (!related.length) return;
@@ -733,7 +779,7 @@
 
   applyLayout();
   syncCompare();
-  const initial = new URLSearchParams(location.search).get("deal");
+  const initial = queryParams.get("deal");
   if (initial && names.has(initial)) profile.selectDeal(initial);
   else {
     const current = names.get(document.getElementById("uxInspT")?.textContent);
@@ -754,6 +800,7 @@
   });
   atlas?.load().then(result => { projects = result.projects; }).catch(() => {}).finally(() => {
     projectIndexReady = true;
+    installProjectContext();
     syncInspectorProjects();
     refreshFind?.();
     refreshInbox?.();

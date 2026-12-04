@@ -172,7 +172,12 @@
           "detail": "Hut 8 is targeting initial campus and substation energization in Q1 2027.",
           "source": "progress",
           "when": "Q1 2027",
-          "workstream": "energization"
+          "workstream": "energization",
+          "owner": {
+            "name": "Hut 8 / AEP Texas",
+            "source": "delivery-partners",
+            "estimated": true
+          }
         },
         {
           "id": "first-halls",
@@ -185,7 +190,11 @@
           "source": "q3-filing",
           "when": "Q3 2027",
           "deal": "HUT Beacon Point 1",
-          "workstream": "shell"
+          "workstream": "shell",
+          "owner": {
+            "name": "Hut 8",
+            "source": "q3-filing"
+          }
         },
         {
           "id": "second-halls",
@@ -198,7 +207,11 @@
           "source": "q3-filing",
           "when": "Q2 2028",
           "deal": "HUT Beacon Point 2",
-          "workstream": "shell"
+          "workstream": "shell",
+          "owner": {
+            "name": "Hut 8",
+            "source": "q3-filing"
+          }
         },
         {
           "id": "site-control",
@@ -329,6 +342,29 @@
           "source": "delivery-partners",
           "phase": "utility"
         }
+      ],
+      "capacityStages": [
+        {
+          "phase": "utility",
+          "stage": "utility",
+          "mw": 1000,
+          "source": "delivery-partners",
+          "basis": "Campus interconnection agreement with AEP Texas"
+        },
+        {
+          "phase": "phase-1",
+          "stage": "contracted",
+          "mw": 352,
+          "source": "phase1",
+          "basis": "Critical IT capacity under lease"
+        },
+        {
+          "phase": "phase-2",
+          "stage": "contracted",
+          "mw": 352,
+          "source": "phase2",
+          "basis": "Critical IT capacity under lease"
+        }
       ]
     },
     {
@@ -400,6 +436,10 @@
         "gpu-install": [
           "IREN · Q3 FY26 results transcript",
           "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000028/irentranscript.htm"
+        ],
+        "handover-sec": [
+          "IREN · Horizon 1 delivery and acceptance",
+          "https://www.sec.gov/Archives/edgar/data/1878848/000114036126032638/ef20080141_ex99-1.htm"
         ]
       },
       "links": [
@@ -447,7 +487,11 @@
           "source": "filing",
           "when": "Q4 2026",
           "deal": "IREN MSFT",
-          "workstream": "operations"
+          "workstream": "operations",
+          "owner": {
+            "name": "IREN",
+            "source": "filing"
+          }
         },
         {
           "id": "late-stage",
@@ -501,6 +545,22 @@
           "status": "operating",
           "source": "delivery",
           "phase": "horizon-1"
+        }
+      ],
+      "capacityStages": [
+        {
+          "phase": "horizon-1",
+          "stage": "contracted",
+          "mw": 50,
+          "source": "handover-sec",
+          "basis": "First deployment under the Microsoft agreement"
+        },
+        {
+          "phase": "horizon-2-4",
+          "stage": "contracted",
+          "mw": 150,
+          "source": "handover-sec",
+          "basis": "Calculated from three remaining 50 MW deployments"
         }
       ]
     },
@@ -674,6 +734,22 @@
           "source": "filing",
           "phase": "initial"
         }
+      ],
+      "capacityStages": [
+        {
+          "phase": "initial",
+          "stage": "contracted",
+          "mw": 40,
+          "source": "lease",
+          "basis": "Critical IT load under initial Nscale contract"
+        },
+        {
+          "phase": "initial",
+          "stage": "live",
+          "mw": 40,
+          "source": "filing",
+          "basis": "Initial phase reported operational in November"
+        }
       ]
     },
     {
@@ -809,7 +885,11 @@
           "source": "lease",
           "when": "Q2 2027",
           "deal": "HUT River Bend",
-          "workstream": "commissioning"
+          "workstream": "commissioning",
+          "owner": {
+            "name": "Hut 8",
+            "source": "lease"
+          }
         },
         {
           "id": "works-underway",
@@ -871,6 +951,22 @@
           "status": "contracted",
           "source": "lease",
           "phase": "initial"
+        }
+      ],
+      "capacityStages": [
+        {
+          "phase": "initial",
+          "stage": "contracted",
+          "mw": 245,
+          "source": "lease",
+          "basis": "Critical IT load under the Fluidstack lease"
+        },
+        {
+          "phase": "initial",
+          "stage": "utility",
+          "mw": 330,
+          "source": "lease",
+          "basis": "Gross utility capacity supporting the initial lease"
         }
       ]
     },
@@ -1041,7 +1137,12 @@
           "source": "generators",
           "deal": "Caterpillar / American Intelligence & Power (Monarch)",
           "requires": "generator-order",
-          "workstream": "procurement"
+          "workstream": "procurement",
+          "owner": {
+            "name": "Caterpillar / Boyd CAT",
+            "source": "generators",
+            "estimated": true
+          }
         }
       ],
       "operations": [
@@ -1258,6 +1359,17 @@
           "status": "target",
           "source": "power",
           "phase": "microgrid"
+        }
+      ],
+      "capacityStages": [
+        {
+          "phase": "microgrid",
+          "stage": "utility",
+          "mw": 2450,
+          "source": "power",
+          "basis": "Planned fuel-cell generation rating",
+          "estimated": true,
+          "qualifier": "Up to"
         }
       ]
     },
@@ -1959,7 +2071,11 @@
           "detail": "Vantage scheduled initial building delivery in the second half of 2026. Oracle separately tracks hardware handover.",
           "source": "frontier",
           "deal": "Stargate Shackelford (Vantage Frontier)",
-          "workstream": "shell"
+          "workstream": "shell",
+          "owner": {
+            "name": "Vantage Data Centers",
+            "source": "frontier"
+          }
         },
         {
           "id": "rack-handover",
@@ -1971,7 +2087,12 @@
           "detail": "Oracle’s November 20 update targeted rack handover in the coming weeks. A handover is a hardware milestone ahead of service.",
           "source": "update",
           "when": "Weeks after Nov 20, 2026",
-          "workstream": "it"
+          "workstream": "it",
+          "owner": {
+            "name": "Oracle Cloud Infrastructure",
+            "source": "update",
+            "estimated": true
+          }
         },
         {
           "id": "frontier-construction",
@@ -2091,6 +2212,22 @@
         "lease-filing": [
           "Galaxy · 10-K on Phase II and III lease execution and delivery",
           "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000016/glxy-20251231.htm"
+        ],
+        "q2-26": [
+          "Galaxy · Q2 2026 results and revised Phase II delivery guidance",
+          "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000084/glxy-20260630xpressrelease.htm"
+        ],
+        "q4-25": [
+          "Galaxy · Q4 2025 results and first-hall target",
+          "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000009/glxy-20251231xpressrelease_.htm"
+        ],
+        "q1-26": [
+          "Galaxy · Q1 2026 results and April first-hall delivery",
+          "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000047/glxy-2026331xpressrelease.htm"
+        ],
+        "capacity-by-phase": [
+          "Galaxy · Phase-by-phase lease and gross power schedule",
+          "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000009/exhibit992-glxyq42025ove.htm"
         ]
       },
       "links": [
@@ -2208,11 +2345,24 @@
           "date": "2027-04-01",
           "status": "target",
           "title": "Phase II data hall deliveries scheduled to begin",
-          "detail": "Galaxy’s third-quarter update schedules initial hall deliveries for the second quarter of 2027.",
-          "source": "update",
+          "detail": "Galaxy narrowed its initial hall delivery target to the second quarter of 2027 in August and reaffirmed it in October.",
+          "source": "q2-26",
           "when": "Q2 2027",
           "deal": "GLXY Helios 2",
-          "workstream": "shell"
+          "workstream": "shell",
+          "revisedOn": "2026-08-05",
+          "scheduleHistory": [
+            {
+              "date": "2027-01-01",
+              "when": "H1 2027",
+              "source": "q1-26",
+              "note": "The prior update guided to initial Phase II hall deliveries in the first half of 2027. The Q2 window narrows that guidance."
+            }
+          ],
+          "owner": {
+            "name": "Galaxy",
+            "source": "update"
+          }
         },
         {
           "id": "phase-three-target",
@@ -2225,7 +2375,11 @@
           "detail": "Galaxy’s annual filing identified 2028 as the timeframe for total contracted capacity. It did not give a separate commercial service date for the third phase.",
           "source": "lease-filing",
           "deal": "GLXY Helios 3",
-          "workstream": "shell"
+          "workstream": "shell",
+          "owner": {
+            "name": "Galaxy",
+            "source": "lease-filing"
+          }
         },
         {
           "id": "phase-two-sitework",
@@ -2238,6 +2392,30 @@
           "detail": "Galaxy confirmed civil and structural work was underway for the 260 MW Phase II expansion.",
           "source": "delivered",
           "deal": "GLXY Helios 2"
+        },
+        {
+          "id": "first-phase-one-hall",
+          "phase": "phase-1",
+          "track": "shell",
+          "workstream": "shell",
+          "status": "achieved",
+          "title": "First Phase I data hall delivered to CoreWeave",
+          "chartLabel": "First Phase I hall delivered",
+          "date": "2026-04-01",
+          "when": "Apr 2026",
+          "source": "q1-26",
+          "deal": "GLXY Helios 1",
+          "detail": "Galaxy reported that the first hall was delivered in April. The original Q1 target applied to this hall. Full Phase I capacity is tracked separately.",
+          "revisedOn": "2026-04-28",
+          "scheduleHistory": [
+            {
+              "date": "2026-01-01",
+              "when": "Q1 2026",
+              "source": "q4-25",
+              "note": "Galaxy expected the first Phase I hall to be delivered in Q1."
+            }
+          ],
+          "reported": "2026-04-28"
         }
       ],
       "operations": [
@@ -2277,6 +2455,68 @@
           "source": "update",
           "phase": "phase-1"
         }
+      ],
+      "capacityStages": [
+        {
+          "phase": "phase-1",
+          "stage": "contracted",
+          "mw": 133,
+          "source": "capacity-by-phase",
+          "basis": "Critical IT capacity leased to CoreWeave"
+        },
+        {
+          "phase": "phase-1",
+          "stage": "utility",
+          "mw": 200,
+          "source": "capacity-by-phase",
+          "basis": "Approximately 200 MW gross power for Phase I",
+          "estimated": true
+        },
+        {
+          "phase": "phase-1",
+          "stage": "energized",
+          "mw": 200,
+          "source": "delivered",
+          "basis": "Approximately 200 MW of gross power delivered",
+          "estimated": true
+        },
+        {
+          "phase": "phase-1",
+          "stage": "live",
+          "mw": 133,
+          "source": "update",
+          "basis": "Operational critical IT load delivered to CoreWeave"
+        },
+        {
+          "phase": "phase-2",
+          "stage": "contracted",
+          "mw": 260,
+          "source": "capacity-by-phase",
+          "basis": "Critical IT capacity leased to CoreWeave"
+        },
+        {
+          "phase": "phase-2",
+          "stage": "utility",
+          "mw": 400,
+          "source": "capacity-by-phase",
+          "basis": "Approximately 400 MW gross power allocated to Phase II",
+          "estimated": true
+        },
+        {
+          "phase": "phase-3",
+          "stage": "contracted",
+          "mw": 133,
+          "source": "capacity-by-phase",
+          "basis": "Critical IT capacity leased to CoreWeave"
+        },
+        {
+          "phase": "phase-3",
+          "stage": "utility",
+          "mw": 200,
+          "source": "capacity-by-phase",
+          "basis": "Approximately 200 MW gross power allocated to Phase III",
+          "estimated": true
+        }
       ]
     },
     {
@@ -2315,11 +2555,11 @@
           "source": "november"
         },
         {
-          "label": "Commercially online by Oct 2",
-          "value": "175 MW",
-          "basis": "100 MW initial building plus 75 MW at the second building",
+          "label": "Operational critical IT load",
+          "value": "250 MW",
+          "basis": "Two buildings in service by October 1, 2026",
           "track": "shell",
-          "source": "online"
+          "source": "q1-27"
         }
       ],
       "phases": [
@@ -2348,6 +2588,14 @@
         "november": [
           "Applied Digital · November 2026 building schedule",
           "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001144879-26-000069/apldpresentation11232026.htm"
+        ],
+        "q1-27": [
+          "Applied Digital · Q1 FY2027 results and Building 2 handovers",
+          "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000057/apldq127earningsrelease.htm"
+        ],
+        "initial-lease-target": [
+          "Applied Digital · August 2025 third lease Form 8-K",
+          "https://ir.applieddigital.com/sec-filings/all-sec-filings/content/0001493152-25-012458/form8-k.htm"
         ]
       },
       "links": [
@@ -2401,18 +2649,19 @@
           "id": "second-partial",
           "phase": "second",
           "track": "shell",
-          "date": "2026-10-02",
+          "date": "2026-07-01",
           "status": "achieved",
           "title": "First 75 MW of second building online",
-          "detail": "Applied Digital reports that total operating capacity at the campus has reached 175 MW.",
-          "source": "online",
+          "detail": "The first 75 MW tranche was delivered July 1, bringing campus live capacity to 175 MW at that point.",
+          "source": "q1-27",
           "deal": "APLD PF1",
           "revision": [
             "Facility capacity online",
             "100 MW from first building",
             "175 MW after first 75 MW of second building"
           ],
-          "workstream": "operations"
+          "workstream": "operations",
+          "reported": "2026-10-07"
         },
         {
           "id": "second-energized",
@@ -2421,7 +2670,7 @@
           "date": "2026-11-23",
           "status": "reported",
           "title": "Second building shown as energized",
-          "detail": "Applied Digital’s November presentation labels the second building’s 150 MW of critical IT capacity energized. That report is distinct from its October announcement of commercial service for 75 MW.",
+          "detail": "Applied Digital’s November presentation labels the second building’s 150 MW of critical IT capacity energized. An earlier quarterly release confirms that both 75 MW tranches were delivered.",
           "source": "november",
           "workstream": "energization"
         },
@@ -2431,12 +2680,43 @@
           "track": "shell",
           "date": "2027-01-01",
           "status": "target",
-          "title": "Third building delivery targeted in first half of 2027",
-          "detail": "The November presentation shows the final 150 MW building under construction with a first-half 2027 target.",
+          "title": "Third building targets initial ready-for-service in H1 2027",
+          "detail": "The November schedule shows an initial ready-for-service window in the first half of 2027. The prior lease filing called for mid-2027.",
           "source": "november",
           "when": "H1 2027",
           "deal": "APLD PF1",
-          "workstream": "shell"
+          "workstream": "shell",
+          "owner": {
+            "name": "Applied Digital",
+            "source": "november"
+          },
+          "revisedOn": "2026-11-27",
+          "scheduleHistory": [
+            {
+              "date": "2027-06-01",
+              "when": "Mid-2027",
+              "source": "initial-lease-target",
+              "note": "The lease filing gave mid-2027 for ready-for-service. The plotted anchor represents that approximate wording."
+            }
+          ]
+        },
+        {
+          "id": "second-full",
+          "phase": "second",
+          "track": "shell",
+          "workstream": "operations",
+          "status": "achieved",
+          "date": "2026-10-01",
+          "reported": "2026-10-07",
+          "title": "Second building reaches full 150 MW in service",
+          "detail": "The second 75 MW tranche was ready for service on October 1, bringing campus operating critical IT capacity to 250 MW.",
+          "source": "q1-27",
+          "deal": "APLD PF1",
+          "revision": [
+            "Operational critical IT load",
+            "175 MW after first Building 2 tranche",
+            "250 MW after both Building 2 tranches"
+          ]
         }
       ],
       "operations": [
@@ -2453,7 +2733,8 @@
         {
           "phase": "second",
           "label": "Second building fully in commercial service",
-          "note": "The November presentation identifies energization. The October commercial update confirmed an initial 75 MW."
+          "note": "The November presentation identifies energization. The October commercial update confirmed an initial 75 MW.",
+          "milestone": "second-full"
         },
         {
           "phase": "third",
@@ -2461,7 +2742,44 @@
           "milestone": "third-ready"
         }
       ],
-      "watch": "third-ready"
+      "watch": "third-ready",
+      "capacityStages": [
+        {
+          "phase": "first",
+          "stage": "contracted",
+          "mw": 100,
+          "source": "filing",
+          "basis": "Critical IT load leased to CoreWeave"
+        },
+        {
+          "phase": "first",
+          "stage": "live",
+          "mw": 100,
+          "source": "q1-27",
+          "basis": "First building in service"
+        },
+        {
+          "phase": "second",
+          "stage": "contracted",
+          "mw": 150,
+          "source": "filing",
+          "basis": "Critical IT load leased to CoreWeave"
+        },
+        {
+          "phase": "second",
+          "stage": "live",
+          "mw": 150,
+          "source": "q1-27",
+          "basis": "Both 75 MW tranches in service by October 1"
+        },
+        {
+          "phase": "third",
+          "stage": "contracted",
+          "mw": 150,
+          "source": "initial-lease-target",
+          "basis": "Critical IT load under the third lease"
+        }
+      ]
     },
     {
       "id": "meta-hyperion",
@@ -2752,6 +3070,16 @@
           "status": "proposed",
           "source": "entergy-10q",
           "phase": "expansion-power"
+        }
+      ],
+      "capacityStages": [
+        {
+          "phase": "expansion-power",
+          "stage": "utility",
+          "mw": 5278,
+          "source": "entergy-10q",
+          "basis": "Proposed additional grid generation for the campus",
+          "estimated": true
         }
       ]
     },
@@ -3073,6 +3401,15 @@
           "basis": "Data center load cited by the Michigan PSC in its storage-contract announcement.",
           "status": "contracted",
           "source": "storage"
+        }
+      ],
+      "capacityStages": [
+        {
+          "phase": "campus",
+          "stage": "utility",
+          "mw": 1383,
+          "source": "storage",
+          "basis": "DTE’s contracted electric service"
         }
       ]
     },
@@ -3626,7 +3963,12 @@
           "detail": "Meta’s venture announcement targets bringing the first capacity online in 2028.",
           "source": "venture",
           "when": "2028",
-          "workstream": "operations"
+          "workstream": "operations",
+          "owner": {
+            "name": "Meta / BlackRock-managed funds",
+            "source": "venture",
+            "estimated": true
+          }
         }
       ],
       "operations": [
@@ -3825,7 +4167,12 @@
           "source": "turbines",
           "when": "Early 2028",
           "requires": "air-approval",
-          "workstream": "energization"
+          "workstream": "energization",
+          "owner": {
+            "name": "Homer City Redevelopment",
+            "source": "turbines",
+            "estimated": true
+          }
         }
       ],
       "operations": [
@@ -3968,7 +4315,12 @@
           "detail": "Frontier describes a target for long-term power plant operations and PJM interconnection.",
           "source": "power",
           "when": "2029",
-          "workstream": "power"
+          "workstream": "power",
+          "owner": {
+            "name": "Frontier Group of Companies",
+            "source": "power",
+            "estimated": true
+          }
         }
       ],
       "operations": [
@@ -4012,6 +4364,16 @@
           "source": "power",
           "phase": "plant",
           "when": "2029 interconnection target"
+        }
+      ],
+      "capacityStages": [
+        {
+          "phase": "plant",
+          "stage": "utility",
+          "mw": 2550,
+          "source": "power",
+          "basis": "Published firm PJM delivery target",
+          "estimated": true
         }
       ]
     },

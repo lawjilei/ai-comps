@@ -226,3 +226,16 @@
 .research-project-chip:is(:hover, :focus-visible) strong { color: var(--accent, #eaab75); }
 .research-project-result { border-inline-start: 2px solid var(--accent, #eaab75); }
 .research-project-event-summary { margin-top: 4px; }
+
+.research-project-context {
+  display: inline-flex; gap: 4px; align-items: center; flex: 0 0 auto;
+  order: 4;
+}
+.research-project-return { display: inline-flex; align-items: center; text-decoration: none; }
+.research-body > .research-project-return { margin-top: 10px; }
+html[data-skin^="term"] .research-project-context .research-button {
+  color: var(--text); background: var(--term-key); border-color: #8c673e;
+}
+html[data-skin="ember3"] .research-project-context .research-button {
+  color: #fcf0e2; background: var(--forge-recess);
+}

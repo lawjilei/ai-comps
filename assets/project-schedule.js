@@ -97,7 +97,15 @@
       }
     }
     return all.filter(item => (!coverage || item.track === coverage) && (!phase || !item.phase || item.phase === phase))
-      .map(item => ({ ...item, ...timing(item) })).sort((a, b) => a.from - b.from || a.to - b.to);
+      .flatMap(item => [
+        { ...item, ...timing(item) },
+        ...(item.scheduleHistory || []).map((prior, index) => ({
+          id: item.id + "-previous-" + index, title: item.title, chartLabel: "Prior · " + (item.chartLabel || item.title),
+          phase: item.phase, track: item.track, workstream: item.workstream, status: "target",
+          date: prior.date, when: prior.when, source: prior.source, detail: prior.note,
+          previous: true, currentId: item.id, label: "Previous guidance", ...timing(prior)
+        }))
+      ]).sort((a, b) => a.from - b.from || a.to - b.to);
   }
 
   function create(projects, options) {
@@ -197,6 +205,11 @@
       key.dataset.kind = kind;
       legend.append(key);
     }
+    if (tracked.some(item => item.previous)) {
+      const prior = node("span", "schedule-key", "Prior guidance");
+      prior.dataset.kind = "previous";
+      legend.append(prior);
+    }
     const navLabel = node("span", "schedule-visible-months");
     const method = link("GR1D phase guide", guide, "project-source-link", "external");
     method.target = "_blank";
@@ -231,8 +244,20 @@
       }
       const evidence = node("div", "schedule-inspector-source");
       evidence.append(sourceLink(project, item.source));
-      if (item.reported) evidence.append(node("small", "", "Disclosed " + data.dateLabel({ date: item.reported })));
-      const recordLink = item.permit ? data.projectUrl(project.id, item.phase) : data.projectUrl(project.id, item.phase, item.id);
+      if (item.reported || item.revisedOn) {
+        evidence.append(node("small", "", "Disclosed " + data.dateLabel({ date: item.reported || item.revisedOn })));
+      }
+      if (item.previous) {
+        const current = project.milestones.find(event => event.id === item.currentId);
+        evidence.append(sourceLink(project, current.source));
+      } else {
+        for (const prior of item.scheduleHistory || []) {
+          const previousSource = sourceLink(project, prior.source);
+          previousSource.textContent = "Prior guidance · " + data.dateLabel(prior);
+          evidence.append(previousSource);
+        }
+      }
+      const recordLink = item.permit ? data.projectUrl(project.id, item.phase) : data.projectUrl(project.id, item.phase, item.currentId || item.id);
       if (item.permit) {
         const url = new URL(recordLink);
         url.searchParams.set("section", "site-intelligence");
@@ -329,6 +354,7 @@
       event.className = "schedule-event";
       event.dataset.kind = item.kind;
       event.dataset.status = item.status;
+      if (item.previous) event.dataset.previous = "";
       event.style.setProperty("--offset", item.from - min);
       event.style.setProperty("--length", item.to - item.from);
       event.style.setProperty("--slot", top);
@@ -404,6 +430,7 @@
         mark.dataset.group = groups.find(([, , rows]) => rows.some(([id]) => id === item.workstream))[0];
         mark.dataset.status = item.status;
         mark.dataset.kind = item.kind;
+        if (item.previous) mark.dataset.previous = "";
         mark.style.setProperty("--offset", item.from - min);
         mark.style.setProperty("--length", item.to - item.from);
         summary.append(mark);

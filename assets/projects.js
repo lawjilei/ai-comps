@@ -1,10 +1,5 @@
 (() => {
   const data = window.projectRecords;
-  const main = document.getElementById("project-main");
-  const skin = document.getElementById("project-skin");
-  const params = new URLSearchParams(location.search);
-  const requested = params.get("project");
-  const theme = data.themeFromUrl();
   const svgNamespace = "http://www.w3.org/2000/svg";
   const icons = {
     shell: "M3 21h18M5 21V7l7-4 7 4v14M9 11h6m-6 4h6m-6 4h6",
@@ -20,18 +15,14 @@
     chevron: "m9 5 7 7-7 7",
     calendar: "M4 5h16v15H4zM4 10h16M8 3v4m8-4v4M8 14h3",
     lanes: "M3 5h18M3 12h18M3 19h18M6 4v2m8 5v2m-5 5v2",
-    close: "m6 6 12 12M18 6 6 18"
+    close: "m6 6 12 12M18 6 6 18",
+    hide: "m7 6 6 6-6 6M17 5v14",
+    compare: "M4 19h16M7 15V8m5 7V4m5 11v-5",
+    chain: "m10 14 4-4m-6 6-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m6-2 2-2a3 3 0 0 0-4-4l-4 4a3 3 0 0 0 0 4",
+    collapse: "M4 8h4V4m8 0v4h4M8 20v-4H4m16 0h-4v4",
+    down: "m5 7 7 7 7-7M5 19h14",
+    up: "m5 17 7-7 7 7M5 5h14"
   };
-
-  let catalog;
-  let searchText = "";
-  let followingOnly = false;
-  let coverage = "";
-  let evidenceFilter = "";
-  let timelineView = params.get("view") === "timeline";
-  let refreshCatalog;
-  const portfolioState = { expanded: new Set() };
-  const recordState = { expanded: new Set() };
 
   function node(tag, className = "", content) {
     const element = document.createElement(tag);
@@ -78,13 +69,68 @@
     el.append(icon(track), data.tracks[track]);
     return el;
   }
+  const sectorGlyphs = { colo: "shell", neocloud: "compute", "btm-power": "power" };
+
+  function compLink(project, item, sector, label = "") {
+    const name = data.sectors[sector];
+    const el = item
+      ? link(label, data.compUrl(project.id, sector, item.deal), "project-comp-link")
+      : node("span", "project-comp-link");
+    el.dataset.sector = sector;
+    el.prepend(icon(sectorGlyphs[sector]));
+    el.title = item ? name + " · " + item.deal : "No linked " + name + " deal";
+    if (!item) el.setAttribute("role", "img");
+    el.setAttribute("aria-label", el.title);
+    if (item) {
+      el.dataset.compDeal = item.deal;
+      el.dataset.compProject = project.id;
+    }
+    return el;
+  }
+
+  function openCompChooser(project, sector, matches) {
+    const dialog = node("dialog", "research-dialog project-comp-chooser");
+    dialog.setAttribute("aria-label", data.sectors[sector] + " links for " + project.name);
+    const head = node("div", "research-dialog-header");
+    const close = button("Close", () => dialog.close(), "close");
+    head.append(node("h2", "", data.sectors[sector] + " · " + project.name), close);
+    const list = node("div", "research-body project-comp-chooser-list");
+    for (const item of matches) list.append(compLink(project, item, sector, item.deal));
+    const all = link("View all linked deals", data.compUrl(project.id, sector), "project-inline-link", "arrow");
+    all.dataset.sector = sector;
+    all.dataset.compProject = project.id;
+    list.append(all);
+    dialog.append(head, list);
+    document.body.append(dialog);
+    dialog.addEventListener("close", () => dialog.remove(), { once: true });
+    dialog.showModal();
+  }
+
+  function compShortcuts(project, iconOnly = false) {
+    const rail = node("span", "project-comp-shortcuts" + (iconOnly ? " project-comp-icons" : ""));
+    rail.setAttribute("role", "group");
+    rail.setAttribute("aria-label", "Linked comps");
+    for (const [sector, label] of Object.entries(data.sectors)) {
+      const matches = project.links.filter(item => item.sector === sector);
+      if (matches.length > 1) {
+        const trigger = button(iconOnly ? "" : label, () => openCompChooser(project, sector, matches), sectorGlyphs[sector]);
+        trigger.className = "project-comp-link";
+        trigger.dataset.sector = sector;
+        trigger.title = label + " · " + matches.length + " linked deals";
+        trigger.setAttribute("aria-label", trigger.title);
+        trigger.setAttribute("aria-haspopup", "dialog");
+        rail.append(trigger);
+      } else if (matches.length || iconOnly) {
+        rail.append(compLink(project, matches[0], sector, iconOnly ? "" : label));
+      }
+    }
+    return rail;
+  }
+
   function statusChip(status) {
     const el = node("span", "project-status", data.statuses[status]);
     el.dataset.status = status;
     return el;
-  }
-  function counts(project) {
-    return project.links.length + (project.links.length === 1 ? " linked deal" : " linked deals");
   }
   function sortedMilestones(project, phase) {
     return project.milestones.filter(item => !phase || item.phase === phase).sort((a, b) => a.date.localeCompare(b.date));
@@ -122,33 +168,6 @@
     return block;
   }
 
-  function projectCard(project) {
-    const article = node("article", "project-card");
-    const top = node("div", "project-card-top");
-    top.append(node("span", "project-location", project.location), projectRibbon(project));
-    const title = node("h3");
-    title.append(link(project.name, data.projectUrl(project.id), "project-card-link", "arrow"));
-    const preview = node("div", "project-card-preview");
-    const watch = data.target(project);
-    const latest = sortedMilestones(project).filter(item => item.status !== "target").at(-1);
-    const item = watch || latest;
-    if (item) {
-      preview.dataset.track = item.track;
-      const label = node("div", "project-card-marker");
-      label.append(node("span", "", watch ? "Delivery target" : "Latest recorded event"), eventDate(item));
-      preview.append(label, node("strong", "", item.title), statusChip(item.status));
-    }
-    const foot = node("div", "project-card-foot");
-    foot.append(node("span", "", counts(project) + " · " + project.milestones.length + " milestones"));
-    if (data.follows(project.id)) {
-      const watched = node("span", "project-card-followed", "Following");
-      watched.prepend(icon("bookmark"));
-      foot.append(watched);
-    }
-    article.append(top, title, node("p", "project-card-summary", project.summary), preview, foot);
-    return article;
-  }
-
   function operationMarkers(project, phase) {
     const list = node("ul", "project-operation-markers");
     for (const item of operations(project, phase)) {
@@ -168,111 +187,10 @@
     return list;
   }
 
-  function projectSchedule(projects, extra) {
+  function schedule(projects, extra) {
     return window.projectSchedule.create(projects, {
-      data, node, link, button, sourceLink, eventDate, statusChip, asOf: catalog.asOf, ...extra
+      data, node, link, button, sourceLink, eventDate, statusChip, ...extra
     });
-  }
-
-  function renderDirectory() {
-    document.title = "Projects | HLJ Capital Advisors";
-    const hero = node("section", "project-hero project-directory-hero");
-    const copy = node("div", "project-hero-copy");
-    const lead = node("p", "project-lead");
-    copy.append(node("p", "project-kicker", "AI infrastructure research"), node("h1", "", "Projects"), lead);
-    const signals = node("div", "project-track-ribbon project-hero-tracks");
-    for (const track of Object.keys(data.tracks)) signals.append(trackChip(track));
-    copy.append(signals);
-    const diagram = node("div", "project-topology");
-    diagram.setAttribute("aria-hidden", "true");
-    diagram.append(node("div", "project-topology-signal"));
-    hero.append(copy, diagram);
-
-    const roster = node("section", "project-roster");
-    const controls = node("div", "project-roster-controls");
-    const opener = node("div", "project-roster-heading");
-    const search = node("label", "project-search");
-    const input = node("input", "");
-    input.type = "search";
-    input.placeholder = "Search campus, company, or region";
-    input.setAttribute("aria-label", "Search projects");
-    input.value = searchText;
-    search.append(icon("search"), input);
-
-    const filters = node("div", "project-roster-filters");
-    const follow = button("Following", () => {
-      followingOnly = !followingOnly;
-      refreshCatalog();
-    }, "bookmark");
-    follow.classList.add("project-follow-filter");
-    const select = node("select", "project-coverage");
-    select.setAttribute("aria-label", "Coverage");
-    select.add(new Option("All tracks", ""));
-    for (const [id, label] of Object.entries(data.tracks)) select.add(new Option("Has " + label.toLowerCase(), id));
-    select.value = coverage;
-    const evidence = node("select", "project-coverage");
-    evidence.setAttribute("aria-label", "Site evidence");
-    evidence.add(new Option("All evidence", ""));
-    for (const [id, label] of Object.entries(data.coverage)) if (id !== "all") evidence.add(new Option(label, id));
-    evidence.value = evidenceFilter;
-    filters.append(select, evidence, follow);
-    controls.append(search, filters);
-
-    const count = node("span", "project-count");
-    count.setAttribute("role", "status");
-    const title = node("h2");
-    opener.append(title, count);
-    const views = node("div", "project-view-switch");
-    views.setAttribute("role", "group");
-    views.setAttribute("aria-label", "Project view");
-    const directoryButton = button("Directory", () => setView(false));
-    const timelineButton = button("Timeline", () => setView(true));
-    views.append(directoryButton, timelineButton);
-    filters.prepend(views);
-    const list = node("div");
-    refreshCatalog = () => {
-      const projects = catalog.projects.filter(project => data.matches(project, searchText)
-        && (!followingOnly || data.follows(project.id))
-        && (!coverage || project.milestones.some(item => item.track === coverage))
-        && data.hasCoverage(project, evidenceFilter));
-      title.textContent = timelineView ? "Portfolio timeline" : "Campus directory";
-      lead.textContent = timelineView ? "Follow each campus from announcement to operation."
-        : "Track the leases, compute deployments, and power agreements behind each campus.";
-      hero.classList.toggle("project-hero-compact", timelineView);
-      list.className = timelineView ? "project-timeline-results" : "project-grid";
-      signals.hidden = timelineView;
-      list.replaceChildren(...(timelineView && projects.length
-        ? [projectSchedule(projects, { coverage, state: portfolioState })] : projects.map(projectCard)));
-      if (!projects.length) list.append(node("p", "project-empty", followingOnly && !searchText && !coverage && !evidenceFilter
-        ? "Follow a campus from its project record to see it here." : "No projects match your filters."));
-      count.textContent = projects.length + " of " + catalog.projects.length + " campuses";
-      follow.setAttribute("aria-pressed", String(followingOnly));
-      directoryButton.setAttribute("aria-pressed", String(!timelineView));
-      timelineButton.setAttribute("aria-pressed", String(timelineView));
-    };
-    function setView(timeline) {
-      timelineView = timeline;
-      const url = new URL(location.href);
-      if (timeline) url.searchParams.set("view", "timeline");
-      else url.searchParams.delete("view");
-      history.replaceState(null, "", url);
-      refreshCatalog();
-    }
-    input.addEventListener("input", () => {
-      searchText = input.value;
-      refreshCatalog();
-    });
-    select.addEventListener("change", () => {
-      coverage = select.value;
-      refreshCatalog();
-    });
-    evidence.addEventListener("change", () => {
-      evidenceFilter = evidence.value;
-      refreshCatalog();
-    });
-    roster.append(opener, controls, list);
-    main.replaceChildren(hero, roster);
-    refreshCatalog();
   }
 
   function renderTimeline(project, selectedPhase, electedEvent) {
@@ -310,7 +228,7 @@
       const evidence = node("div", "project-event-source");
       evidence.append(sourceLink(project, item.source));
       const deal = project.links.find(linked => linked.deal === item.deal);
-      if (deal) evidence.append(link("Open deal", data.dealUrl(deal.sector, deal.deal), "project-inline-link", "arrow"));
+      if (deal) evidence.append(compLink(project, deal, deal.sector, "Open in " + data.sectors[deal.sector]));
       if (item.reported) evidence.append(node("span", "project-event-reported", "Disclosed " + data.dateLabel({ date: item.reported })));
       entry.append(evidence);
       event.append(stamp, entry);
@@ -341,7 +259,8 @@
     const list = node("ul", "project-deals");
     for (const item of project.links) {
       const row = node("li", "project-deal");
-      const title = link(item.deal, data.dealUrl(item.sector, item.deal), "project-deal-link", "arrow");
+      const title = compLink(project, item, item.sector, item.deal);
+      title.classList.add("project-deal-link");
       const meta = node("div", "project-deal-meta");
       meta.append(node("span", "", data.sectors[item.sector]), node("span", "project-scope", item.scope + " link"));
       if (item.phase) meta.append(node("span", "", project.phases.find(phase => phase.id === item.phase).label));
@@ -352,26 +271,150 @@
     return panel;
   }
 
-  function renderProject(project) {
-    document.title = project.name + " | HLJ Capital Advisors";
-    const electedEvent = project.milestones.find(item => item.id === params.get("event"));
-    const phase = project.phases.find(item => item.id === (electedEvent?.phase || params.get("phase")));
-    const hero = node("section", "project-hero project-detail-hero");
-    const copy = node("div", "project-hero-copy");
-    copy.append(node("p", "project-kicker", project.location), node("h1", "", project.name),
-      node("p", "project-lead", project.summary), projectRibbon(project));
+  function nextGates(project, phase, asOf) {
+    const panel = node("section", "project-readiness");
+    panel.id = "profile-gates";
+    const head = node("div", "project-readiness-head");
+    head.append(node("h3", "", "Delivery gates"),
+      node("span", "", "Evidence through " + data.dateLabel({ date: asOf })));
+    panel.append(head);
+    const milestones = sortedMilestones(project, phase);
+    const outcomeIds = new Set(operations(project, phase).map(item => item.milestone));
+    const targets = milestones.filter(item => item.status === "target" && !item.endDate);
+    const actual = milestones.filter(item => outcomeIds.has(item.id) && ["achieved", "reported"].includes(item.status));
+    const now = window.projectSchedule.timing({ date: new Date().toISOString().slice(0, 10) }).from;
+    const group = item => {
+      if (item.status !== "target") return 2;
+      return elapsed(item) ? 0 : 1;
+    };
+    const elapsed = item => item.status === "target"
+      && (window.projectSchedule.timing(item).kind !== "approximate" || /^By\b/.test(item.when || ""))
+      && window.projectSchedule.timing(item).to < now;
+    const order = (left, right) => group(left) - group(right) || left.date.localeCompare(right.date);
+    const gates = [...targets, ...actual].sort(order).slice(0, 4);
+    const cards = node("div", "project-gate-grid");
+    for (const [index, item] of gates.entries()) {
+      const card = node("article", "project-gate");
+      card.dataset.state = elapsed(item) ? "unconfirmed" : item.status;
+      const phaseName = project.phases.find(entry => entry.id === item.phase)?.label;
+      const eyebrow = index === 0 && item.status === "target" ? "Next gate" : phaseName;
+      card.append(node("span", "project-gate-kicker", eyebrow), eventDate(item));
+      card.append(link(item.title, data.projectUrl(project.id, item.phase, item.id), "project-gate-link", "arrow"));
+      const badge = statusChip(item.status);
+      if (elapsed(item)) {
+        badge.textContent = "Awaiting confirmation";
+        badge.title = "The published target window elapsed. No dated completion for this gate is recorded.";
+      }
+      card.append(badge);
+      if (item.owner) {
+        const text = (item.owner.estimated ? "Likely lead · " : "Lead · ") + item.owner.name;
+        const owner = node("p", "project-gate-owner", text);
+        owner.append(sourceLink(project, item.owner.source, true));
+        card.append(owner);
+      }
+      const prerequisite = item.requires && project.milestones.find(event => event.id === item.requires);
+      if (prerequisite) {
+        const depends = node("p", "project-gate-owner", "Depends on ");
+        depends.append(link(prerequisite.title, data.projectUrl(project.id, prerequisite.phase, prerequisite.id), "project-inline-link"));
+        card.append(depends);
+      }
+      if (item.blocker) {
+        const blocker = node("p", "project-gate-blocker", item.blocker.note);
+        blocker.append(sourceLink(project, item.blocker.source, true));
+        card.append(blocker);
+      }
+      const evidence = sourceLink(project, item.source);
+      evidence.textContent = item.status === "target" ? "Target source" : "Milestone source";
+      evidence.title = project.sources[item.source][0];
+      card.append(evidence);
+      cards.append(card);
+    }
+    if (!gates.length) {
+      const outstanding = (project.permits || []).filter(item => (!phase || !item.phase || item.phase === phase)
+        && ["pending", "conditional", "appealed"].includes(item.status));
+      for (const permit of outstanding.slice(0, 3)) {
+        const card = node("article", "project-gate");
+        card.dataset.state = "unconfirmed";
+        card.append(node("span", "project-gate-kicker", data.approvalStatuses[permit.status]),
+          node("strong", "", permit.name), node("p", "project-gate-owner", permit.authority),
+          sourceLink(project, permit.source, true));
+        cards.append(card);
+      }
+    }
+    if (!cards.childElementCount) cards.append(node("p", "project-gate-empty", "No dated delivery gate is recorded."));
+    panel.append(cards);
+    return panel;
+  }
+
+  const capacityStages = {
+    contracted: "Contracted IT MW",
+    utility: "Utility / gross MW",
+    energized: "Energized MW",
+    live: "Live IT MW"
+  };
+
+  function capacityByPhase(project, phase) {
+    const panel = node("section", "project-phase-capacity");
+    panel.id = "profile-capacity";
+    panel.append(node("h3", "", "Capacity by phase"));
+    const scoped = (project.capacityStages || []).filter(item => !phase || item.phase === phase);
+    if (!scoped.length) {
+      panel.append(node("p", "project-gate-empty", "No comparable phase-level MW figures are recorded for this view. See the published figures above."));
+      return panel;
+    }
+    panel.append(node("p", "project-capacity-note", "Each column has its own measurement basis. A dash indicates no comparable disclosed figure."));
+    const wrap = node("div", "project-capacity-scroll");
+    wrap.tabIndex = 0;
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", "Capacity by phase");
+    const table = node("table", "project-capacity-table");
+    const head = table.createTHead().insertRow();
+    for (const label of ["Phase", ...Object.values(capacityStages)]) {
+      const cell = node("th", "", label);
+      cell.scope = "col";
+      head.append(cell);
+    }
+    const body = table.createTBody();
+    for (const item of project.phases.filter(item => !phase || item.id === phase)) {
+      const row = body.insertRow();
+      const title = node("th", "", item.label);
+      title.scope = "row";
+      row.append(title);
+      for (const stage of Object.keys(capacityStages)) {
+        const cell = row.insertCell();
+        cell.dataset.stage = stage;
+        const dataPoint = scoped.find(point => point.phase === item.id && point.stage === stage);
+        if (dataPoint) {
+          cell.append(node("strong", "", (dataPoint.qualifier ? dataPoint.qualifier + " " : dataPoint.estimated ? "≈" : "") + dataPoint.mw.toLocaleString("en-US")),
+            node("small", "", dataPoint.basis), sourceLink(project, dataPoint.source, true));
+        } else {
+          cell.append(node("span", "project-capacity-unknown", "—"));
+        }
+      }
+    }
+    wrap.append(table);
+    panel.append(wrap);
+    return panel;
+  }
+
+  function render(project, { asOf, phaseId, eventId, onFollow }) {
+    const selected = project.milestones.find(item => item.id === eventId);
+    const phase = project.phases.find(item => item.id === (selected?.phase || phaseId));
+    const summary = node("section", "profile-intro");
+    summary.id = "profile-overview";
+    const summaryText = node("div", "profile-summary-text");
+    summaryText.append(node("p", "project-kicker", project.location), node("p", "project-lead", project.summary), projectRibbon(project));
+    if (project.links.length) summaryText.append(compShortcuts(project));
     const actions = node("div", "project-actions");
-    const feedback = node("div", "project-feedback");
-    const status = node("span", "", "");
-    status.setAttribute("role", "status");
-    feedback.append(status);
+    const feedback = node("span", "project-feedback");
+    feedback.setAttribute("role", "status");
     const follow = button("", () => {
       const saved = data.toggleFollow(project);
       syncFollow();
-      status.textContent = !saved ? "This browser couldn’t save your follow."
-        : data.follows(project.id) ? "Following in the Changes inbox." : "Project removed from your follows.";
+      feedback.textContent = saved ? (data.follows(project.id) ? "Following in the Changes inbox." : "Project removed from your follows.")
+        : "This browser couldn’t save your follow.";
+      if (saved) onFollow();
     }, "bookmark");
-    follow.classList.add("project-follow-button");
     const followLabel = node("span");
     follow.append(followLabel);
     function syncFollow() {
@@ -382,124 +425,86 @@
     }
     syncFollow();
     const share = button("Copy link", async () => {
-      const url = data.projectUrl(project.id, phase?.id, electedEvent?.id);
+      const url = data.projectUrl(project.id, phase?.id, selected?.id);
       try {
         await navigator.clipboard.writeText(url);
-        status.textContent = "Project link copied.";
+        feedback.textContent = "Project link copied.";
       } catch {
-        status.textContent = "Select and copy the project link.";
         const field = node("input", "project-share-link");
-        field.readOnly = true;
         field.value = url;
+        field.readOnly = true;
         field.setAttribute("aria-label", "Project link");
-        feedback.querySelector("input")?.remove();
-        feedback.append(field);
+        summaryText.querySelector(".project-share-link")?.remove();
+        summaryText.append(field);
         field.select();
       }
     }, "share");
-    actions.append(follow, share);
-    copy.append(actions, feedback);
-    hero.append(copy);
-    const summary = node("div", "project-summary");
+    actions.append(follow, share, feedback);
+    summaryText.append(actions);
+    summary.append(summaryText);
+
     const latest = sortedMilestones(project, phase?.id).filter(item => item.status !== "target").at(-1);
     const watch = data.target(project, phase?.id);
     const callout = watch || latest;
     if (callout) {
-      summary.dataset.track = callout.track;
-      summary.append(node("p", "project-kicker", watch ? "Delivery to watch" : "Latest recorded event"));
+      const focus = node("div", "project-summary");
+      focus.dataset.track = callout.track;
       const date = node("div", "project-summary-date");
       date.append(eventDate(callout), statusChip(callout.status));
-      summary.append(date, link(callout.title, data.projectUrl(project.id, callout.phase, callout.id), "project-summary-link", "arrow"));
-    } else {
-      summary.append(node("p", "project-kicker", "Delivery timing"), node("p", "", "A target has not been recorded for this phase."));
+      focus.append(node("p", "project-kicker", watch ? "Delivery to watch" : "Latest recorded event"), date,
+        link(callout.title, data.projectUrl(project.id, callout.phase, callout.id), "project-summary-link", "arrow"));
+      summary.append(focus);
     }
-    summary.append(node("p", "project-summary-note", "Evidence checked " + data.dateLabel({ date: catalog.asOf })));
-    hero.append(summary);
-
-    const body = node("div", "project-detail-body");
     const figures = node("div", "project-figures");
     figures.setAttribute("aria-label", "Capacity and commitments");
-    for (const item of project.metrics) figures.append(figureRow(item.label, item.value, item.basis, item.track, sourceLink(project, item.source, true)));
+    for (const item of project.metrics) {
+      const figure = figureRow(item.label, item.value, item.basis, item.track, sourceLink(project, item.source, true));
+      const related = project.links.filter(deal => deal.source === item.source && sectorGlyphs[deal.sector] === item.track);
+      if (related.length === 1) {
+        const deal = related[0];
+        figure.append(compLink(project, deal, deal.sector, data.sectors[deal.sector]));
+      }
+      figures.append(figure);
+    }
+
+    const schedulePanel = node("section", "project-record-schedule");
+    schedulePanel.id = "profile-schedule";
+    schedulePanel.append(node("h3", "", "Delivery schedule"),
+      schedule([project], { single: true, asOf, phase: phase?.id, state: { expanded: new Set([project.id]) } }));
+
     const workspace = node("div", "project-workspace");
-    const sidebar = node("aside", "project-side");
-    sidebar.setAttribute("aria-label", "Project evidence");
+    const side = node("aside", "project-side");
+    side.setAttribute("aria-label", "Project evidence");
     const path = section("Path to operations", "Facility delivery and compute service may have separate dates.", "project-path");
     const markerList = operationMarkers(project, phase?.id);
     if (markerList.children.length) path.append(markerList);
     else path.append(node("p", "project-operation-unknown", "No operating milestone recorded for this phase."));
-    sidebar.append(path, renderRoles(project));
+    side.append(path, renderRoles(project));
     const campus = window.campusEvidence.render(project, phase?.id);
     if (campus) {
-      const panel = section("Site intelligence", "", "project-campus-evidence");
-      panel.id = "site-intelligence";
-      panel.append(campus);
-      sidebar.append(panel);
+      const evidence = section("Site intelligence", "", "project-campus-evidence");
+      evidence.id = "site-intelligence";
+      evidence.append(campus);
+      side.append(evidence);
     }
-    if (project.links.length) sidebar.append(renderDeals(project));
-    workspace.append(renderTimeline(project, phase, electedEvent), sidebar);
-    const schedule = node("section", "project-record-schedule");
-    schedule.append(node("h2", "", "Delivery schedule"), projectSchedule([project], { single: true, phase: phase?.id, state: recordState }));
-    body.append(figures, schedule, workspace);
-    const breadcrumb = node("nav", "project-breadcrumb");
-    breadcrumb.setAttribute("aria-label", "Project hierarchy");
-    const back = link("All projects", data.projectUrl(), "project-back");
-    back.prepend(icon("back"));
-    breadcrumb.append(back, node("span", "", project.name), link("Portfolio timeline", data.urlFor("projects", { view: "timeline" }), "project-back project-portfolio-jump"));
-    main.replaceChildren(breadcrumb, hero, body);
-    if (electedEvent) document.getElementById("event-" + electedEvent.id)?.focus();
-    else if (params.get("section") === "site-intelligence") {
-      document.getElementById("site-intelligence")?.scrollIntoView();
+    if (project.links.length) side.append(renderDeals(project));
+    const timeline = renderTimeline(project, phase, selected);
+    timeline.id = "profile-milestones";
+    workspace.append(timeline, side);
+
+    const gates = nextGates(project, phase?.id, asOf);
+    const capacity = capacityByPhase(project, phase?.id);
+    const shortcuts = node("nav", "profile-shortcuts");
+    shortcuts.setAttribute("aria-label", "Project inspector sections");
+    for (const [title, id] of [["Overview", summary.id], ["Gates", gates.id], ["Schedule", schedulePanel.id], ["Capacity", capacity.id], ["Milestones", timeline.id],
+      ["Site intel", "site-intelligence"]]) {
+      if (id === "site-intelligence" && !campus) continue;
+      shortcuts.append(button(title, () => document.getElementById(id)?.scrollIntoView({ block: "start" })));
     }
+    const fragment = document.createDocumentFragment();
+    fragment.append(shortcuts, gates, summary, figures, capacity, schedulePanel, workspace);
+    return fragment;
   }
 
-  function render() {
-    refreshCatalog = null;
-    const project = catalog.projects.find(item => item.id === requested);
-    if (project) renderProject(project);
-    else {
-      renderDirectory();
-      if (requested) main.prepend(node("p", "project-empty", "This project record couldn’t be found."));
-    }
-    main.setAttribute("aria-busy", "false");
-  }
-
-  function restampNavigation() {
-    for (const anchor of document.querySelectorAll("[data-route]")) {
-      const route = anchor.dataset.route;
-      anchor.href = data.urlFor(route, {}, route ? theme.density : "standard");
-    }
-  }
-
-  for (const [id, label] of Object.entries(data.skins)) skin.add(new Option(label, id));
-  skin.value = theme.skin;
-  document.body.dataset.density = theme.density;
-  skin.addEventListener("change", () => {
-    document.documentElement.dataset.skin = skin.value;
-    data.storage.set("aiComps:skin", skin.value);
-    history.replaceState(null, "", "#" + data.themeHash());
-    restampNavigation();
-    if (catalog) render();
-  });
-  window.addEventListener("storage", event => {
-    if (catalog && event.key === data.watchKey) requested ? render() : refreshCatalog?.();
-  });
-  restampNavigation();
-
-  function load() {
-    data.load().then(result => {
-      catalog = result;
-      render();
-    }).catch(() => {
-      main.setAttribute("aria-busy", "false");
-      const error = node("section", "project-empty");
-      error.append(node("h1", "", "Project records are unavailable"),
-        button("Retry", () => {
-          main.setAttribute("aria-busy", "true");
-          main.replaceChildren(node("p", "project-loading", "Loading project records…"));
-          load();
-        }));
-      main.replaceChildren(error);
-    });
-  }
-  load();
+  window.projectProfile = { node, icon, button, link, sourceLink, eventDate, statusChip, schedule, render, compShortcuts };
 })();

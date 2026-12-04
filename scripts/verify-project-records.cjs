@@ -71,6 +71,16 @@ for (const project of projects) {
     assert(link.scope === "Phase" ? phases.has(link.phase) : link.scope === "Campus" && !link.phase,
       project.id + " needs a campus or phase scope");
   }
+  const capacityKeys = new Set();
+  for (const point of project.capacityStages || []) {
+    const key = point.phase + ":" + point.stage;
+    assert(!capacityKeys.has(key), "Duplicate phase capacity for " + project.id + " " + key);
+    capacityKeys.add(key);
+    assert(phases.has(point.phase) && ["contracted","utility","energized","live"].includes(point.stage),
+      "Invalid phase capacity for " + project.id);
+    assert(Number.isFinite(point.mw) && point.mw >= 0 && point.basis && Object.hasOwn(project.sources, point.source),
+      "Uncited phase capacity for " + project.id);
+  }
   for (const event of project.milestones) {
     assert(statuses.has(event.status) && isDate(event.date) && phases.has(event.phase), "Invalid milestone " + event.id);
     assert(Object.hasOwn(workstreams, event.workstream), project.id + " has an unknown workstream for " + event.id);
@@ -78,6 +88,17 @@ for (const project of projects) {
     const { from, to } = timing(event);
     assert(Number.isFinite(from) && Number.isFinite(to) && to >= from, "Invalid Gantt position for " + event.id);
     if (event.reported) assert(isDate(event.reported) && event.reported >= event.date, "Invalid disclosure date " + event.id);
+    for (const attribution of [event.owner, event.blocker].filter(Boolean)) {
+      assert(Object.hasOwn(project.sources, attribution.source), "Uncited gate information for " + event.id);
+    }
+    if (event.scheduleHistory?.length) {
+      assert(isDate(event.revisedOn) && event.revisedOn <= asOf, "Invalid schedule revision date for " + event.id);
+      for (const prior of event.scheduleHistory) {
+        assert(isDate(prior.date) && prior.note && Object.hasOwn(project.sources, prior.source),
+          "Uncited prior schedule for " + event.id);
+        assert(Number.isFinite(timing(prior).from), "Invalid prior Gantt position for " + event.id);
+      }
+    }
     if (event.deal) assert(linked.has(event.deal), event.id + " needs an explicit deal link");
     if (event.requires) {
       assert(milestones.has(event.requires) && event.requires !== event.id, "Invalid dependency for " + event.id);
@@ -100,4 +121,4 @@ for (const project of projects) {
     if (phase.watch) assert(project.milestones.some(event => event.id === phase.watch && event.phase === phase.id && event.status === "target"));
   }
 }
-console.log(projects.length + " projects with valid deal links, phase references, dates, workstreams, and evidence.");
+console.log(projects.length + " projects with valid deal links, phase references, dates, workstreams, capacity, and schedule evidence.");

@@ -1,4 +1,5 @@
 (() => {
+  const entity = document.body.dataset.dashboardEntity;
   const width = matchMedia("(max-width: 680px)");
   const filters = document.querySelector(".top .filters");
   const display = document.querySelector(".top .hdr-tools");
@@ -37,6 +38,8 @@
     <button type="button" data-action="display" aria-haspopup="dialog" aria-controls="forge2-mobile-sheet">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 4v4m6 2v4M9 16v4"/></svg>Display
     </button>`;
+
+  if (entity) toolbar.querySelector('[data-action="deals"]').lastChild.textContent = entity;
 
   const indexLinks = [desktop.querySelector(".dashboard-index-link"), toolbar.querySelector(".dashboard-index-link")];
   function updateIndex() {
@@ -81,7 +84,7 @@
     placeholder = document.createComment("Dashboard control position");
     mounted.before(placeholder);
     slot.append(mounted);
-    title.textContent = action === "filters" ? "Deal filters" : "Display settings";
+    title.textContent = action === "filters" ? (entity ? entity.replace(/s$/, "") : "Deal") + " filters" : "Display settings";
     sheet.showModal();
   }
 
