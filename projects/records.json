@@ -314,6 +314,22 @@
           "milestone": "later-horizons",
           "note": "Published delivery target, pending handover confirmation."
         }
+      ],
+      "siting": {
+        "precision": "campus",
+        "note": "IREN’s SEC filing names its Childress campus as the location for the Microsoft Horizon facilities.",
+        "source": "filing"
+      },
+      "utilities": [
+        {
+          "name": "Phase 1 IT capacity",
+          "value": "50 MW",
+          "party": "IREN",
+          "basis": "Horizon 1 critical IT load delivered to Microsoft.",
+          "status": "operating",
+          "source": "delivery",
+          "phase": "horizon-1"
+        }
       ]
     },
     {
@@ -465,6 +481,22 @@
           "label": "GPU service",
           "note": "Facility operations and compute handover have separate evidence."
         }
+      ],
+      "siting": {
+        "precision": "permit",
+        "note": "WhiteFiber's SEC filing identifies the physical NC-1 facility at 805 Island Drive in Madison.",
+        "source": "filing"
+      },
+      "utilities": [
+        {
+          "name": "Electric service",
+          "value": null,
+          "party": "Duke Energy Carolinas",
+          "basis": "Existing electric service agreement assigned to the project subsidiary.",
+          "status": "contracted",
+          "source": "filing",
+          "phase": "initial"
+        }
       ]
     },
     {
@@ -602,6 +634,17 @@
           "phase": "initial",
           "label": "Fluidstack compute service"
         }
+      ],
+      "utilities": [
+        {
+          "name": "Initial utility service",
+          "value": "330 MW",
+          "party": "Entergy Louisiana",
+          "basis": "Gross utility capacity supporting the initial 245 MW critical IT lease.",
+          "status": "contracted",
+          "source": "lease",
+          "phase": "initial"
+        }
       ]
     },
     {
@@ -685,6 +728,14 @@
         "generators": [
           "Caterpillar · 2 GW equipment order",
           "https://www.caterpillar.com/en/news/corporate-press-releases/h/aip-boyd-cat.html"
+        ],
+        "air": [
+          "West Virginia DEP · Monarch generation permit notice",
+          "https://dep.wv.gov/news/Pages/Public-Comment-Period-and-Public-Participation-Opportunities-for-Monarch-Cloud-Campus.aspx"
+        ],
+        "air-design": [
+          "West Virginia DEP · Monarch preliminary air determination",
+          "https://dep.wv.gov/news/SiteAssets/Pages/Public-Comment-Period-and-Public-Participation-Opportunities-for-Monarch-Cloud-Campus/Preliminary%20Determination%20R14-0042.pdf"
         ]
       },
       "links": [
@@ -776,6 +827,45 @@
           "phase": "anthropic",
           "label": "Anthropic compute service",
           "note": "Service is subject to financing and tranche delivery requirements disclosed in the filing."
+        }
+      ],
+      "utilities": [
+        {
+          "name": "Initial generator-set order",
+          "value": "2 GW",
+          "party": "Caterpillar and Boyd CAT",
+          "basis": "Announced equipment capacity for the first phase, separate from energized load.",
+          "status": "contracted",
+          "source": "generators",
+          "phase": "campus"
+        },
+        {
+          "name": "Proposed off-grid generation",
+          "value": "2.16 GW",
+          "party": "Monarch Cloud Campus LLC",
+          "basis": "Gas-fired generation design in the preliminary environmental determination.",
+          "source": "air-design",
+          "status": "proposed"
+        }
+      ],
+      "siting": {
+        "precision": "permit",
+        "source": "air",
+        "note": "The agency identifies the proposed off-grid power facility at 30 Monarch Way, near the former Mason County Airport.",
+        "coordinates": [
+          38.914258,
+          -82.100935
+        ]
+      },
+      "permits": [
+        {
+          "name": "Air construction permit for off-grid generation",
+          "authority": "West Virginia DEP, Division of Air Quality",
+          "docket": "R14-0042",
+          "date": "2026-04-17",
+          "status": "pending",
+          "source": "air",
+          "note": "The agency's notice concerns an off-grid power facility serving the campus. The listed public comment deadline was November 13, 2026."
         }
       ]
     },
@@ -906,6 +996,33 @@
         {
           "phase": "microgrid",
           "label": "Fuel-cell commercial operation"
+        }
+      ],
+      "siting": {
+        "precision": "campus",
+        "note": "Oracle’s statement separates the data center campus from the adjacent microgrid site.",
+        "source": "permits"
+      },
+      "permits": [
+        {
+          "name": "Adjacent microgrid air review",
+          "authority": "New Mexico Environment Department",
+          "status": "pending",
+          "source": "permits",
+          "date": "2026-09-14",
+          "phase": "microgrid",
+          "note": "Oracle’s September update describes a microgrid permit application separate from campus construction."
+        }
+      ],
+      "utilities": [
+        {
+          "name": "Fuel-cell generation",
+          "value": "Up to 2.45 GW",
+          "party": "Bloom Energy",
+          "basis": "Installed fuel-cell capacity in the power announcement.",
+          "status": "target",
+          "source": "power",
+          "phase": "microgrid"
         }
       ]
     },
@@ -1065,7 +1182,12 @@
           "label": "Colossus 2 · permanent on-site generation",
           "note": "The temporary plant and permanent installation are separate."
         }
-      ]
+      ],
+      "siting": {
+        "precision": "campus",
+        "note": "SpaceX describes separate Memphis and Southaven facilities. The court complaint identifies a separate temporary power installation.",
+        "source": "sites"
+      }
     },
     {
       "id": "project-matador",
@@ -1837,7 +1959,26 @@
           "milestone": "phase-three-target"
         }
       ],
-      "watch": "phase-two-target"
+      "watch": "phase-two-target",
+      "utilities": [
+        {
+          "name": "Existing substation",
+          "value": "800 MW",
+          "party": "Galaxy",
+          "basis": "Gross capacity at the existing substation in Galaxy’s April 2025 disclosure.",
+          "status": "reported",
+          "source": "phase2"
+        },
+        {
+          "name": "Phase I handover",
+          "value": "133 MW",
+          "party": "Galaxy and CoreWeave",
+          "basis": "Delivered critical IT load, distinct from gross supply.",
+          "status": "operating",
+          "source": "update",
+          "phase": "phase-1"
+        }
+      ]
     },
     {
       "id": "polaris-forge-1",
@@ -2249,7 +2390,57 @@
           "note": "The published generation window does not establish a compute service date."
         }
       ],
-      "watch": "expansion-decision"
+      "watch": "expansion-decision",
+      "siting": {
+        "precision": "campus",
+        "note": "Meta identifies the Hyperion data center campus in Richland Parish. Several generation assets are elsewhere on the grid.",
+        "source": "venture"
+      },
+      "permits": [
+        {
+          "name": "Initial utility generation and transmission",
+          "authority": "Louisiana Public Service Commission",
+          "status": "approved",
+          "source": "approval",
+          "date": "2025-08-20",
+          "docket": "U-37425",
+          "phase": "initial-power"
+        },
+        {
+          "name": "Additional Evest generation and transmission",
+          "authority": "Louisiana Public Service Commission",
+          "status": "pending",
+          "source": "docket",
+          "docket": "U-37882",
+          "phase": "expansion-power",
+          "next": {
+            "date": "2026-12-31",
+            "when": "Dec 2026",
+            "what": "Decision expected"
+          },
+          "note": "Entergy’s quarterly filing expects a decision after the October hearing."
+        }
+      ],
+      "utilities": [
+        {
+          "name": "Initial utility generation",
+          "value": "3 gas plants",
+          "party": "Entergy Louisiana",
+          "basis": "Approved initial construction. Grid-connected generation.",
+          "status": "approved",
+          "source": "approval",
+          "phase": "initial-power"
+        },
+        {
+          "name": "Additional utility generation",
+          "value": "5,278 MW",
+          "party": "Entergy Louisiana",
+          "basis": "Planned capacity of seven proposed grid-connected plants.",
+          "status": "proposed",
+          "source": "entergy-10q",
+          "phase": "expansion-power"
+        }
+      ]
     },
     {
       "id": "project-rainier",
@@ -2373,7 +2564,1475 @@
           "label": "Rainier compute cluster operational",
           "milestone": "rainier-live"
         }
+      ],
+      "siting": {
+        "precision": "campus",
+        "note": "St. Joseph County is one named site in the distributed AWS cluster. The published chip totals cover multiple sites.",
+        "source": "launch"
+      }
+    },
+    {
+      "id": "stargate-saline",
+      "name": "Stargate Saline · The Barn",
+      "location": "Saline Township, Michigan",
+      "summary": "Related Digital, Oracle and OpenAI are building The Barn in Washtenaw County. The campus and DTE’s electric-service contract use different capacity measures.",
+      "aliases": [
+        "Project Mitten",
+        "Stargate Michigan",
+        "Green Chile Ventures",
+        "DTE",
+        "Washtenaw"
+      ],
+      "roles": [
+        {
+          "role": "Developer",
+          "name": "Related Digital",
+          "track": "shell",
+          "source": "ground"
+        },
+        {
+          "role": "Cloud operator",
+          "name": "Oracle Cloud Infrastructure",
+          "track": "compute",
+          "source": "ground"
+        },
+        {
+          "role": "AI customer",
+          "name": "OpenAI",
+          "track": "compute",
+          "source": "launch"
+        },
+        {
+          "role": "Utility",
+          "name": "DTE Electric",
+          "track": "power",
+          "source": "storage"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Campus as announced",
+          "value": "1 GW",
+          "basis": "OpenAI description of the campus at groundbreaking",
+          "track": "shell",
+          "source": "ground"
+        }
+      ],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Campus"
+        }
+      ],
+      "sources": {
+        "launch": [
+          "OpenAI · Michigan Stargate announcement",
+          "https://openai.com/index/expanding-stargate-to-michigan/"
+        ],
+        "ground": [
+          "OpenAI · The Barn groundbreaking",
+          "https://openai.com/index/stargate-michigan-data-center/"
+        ],
+        "zoning": [
+          "Saline Township · Consent judgment",
+          "https://salinetownship.org/uploads/notices/SalineDataCenterConsentJudgmentFinalExecutionCopy492124804975v1.pdf"
+        ],
+        "storage": [
+          "Michigan PSC · DTE storage contracts",
+          "https://www.michigan.gov/mpsc/commission/news-releases/2026/03/27/mpsc-goes-big-on-batteries"
+        ],
+        "appeal": [
+          "Michigan Attorney General · DTE contract appeal",
+          "https://www.michigan.gov/ag/news/press-releases/2026/08/07/ag-nessel-briefs-appeal-over-mpsc-approval-of-dtes-saline-data-center-contracts"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "Stargate Michigan (Saline Twp)",
+          "scope": "Campus",
+          "source": "launch",
+          "note": "Michigan Stargate's Colocation record covers The Barn."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "stargate-announced",
+          "phase": "campus",
+          "track": "compute",
+          "date": "2025-10-30",
+          "status": "announced",
+          "title": "OpenAI names Saline under Oracle expansion",
+          "detail": "Related Digital is the campus developer for the Michigan site.",
+          "source": "launch"
+        },
+        {
+          "id": "utility-approval",
+          "phase": "campus",
+          "track": "power",
+          "date": "2025-12-18",
+          "status": "conditional",
+          "title": "MPSC conditionally approves DTE contracts",
+          "detail": "The orders cover utility service and supporting arrangements for the Saline development.",
+          "source": "appeal"
+        },
+        {
+          "id": "storage-contracts",
+          "phase": "campus",
+          "track": "power",
+          "date": "2026-03-27",
+          "status": "achieved",
+          "title": "MPSC approves DTE storage contracts",
+          "detail": "Three of the approved contracts support the Saline Township data center.",
+          "source": "storage"
+        },
+        {
+          "id": "groundbreaking",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2026-06-01",
+          "status": "achieved",
+          "title": "The Barn groundbreaking announced",
+          "detail": "OpenAI, Oracle and Related Digital marked the start of construction at the Washtenaw County campus.",
+          "source": "ground"
+        },
+        {
+          "id": "appeal-brief",
+          "phase": "campus",
+          "track": "power",
+          "date": "2026-08-07",
+          "status": "reported",
+          "title": "Attorney General briefs utility appeal",
+          "detail": "The state Attorney General appealed the conditional electricity-contract approval.",
+          "source": "appeal"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "Facility and compute in service"
+        }
+      ],
+      "siting": {
+        "precision": "permit",
+        "note": "The consent judgment documents the property and site-development conditions.",
+        "source": "zoning"
+      },
+      "permits": [
+        {
+          "name": "Conditional land-use agreement",
+          "authority": "Washtenaw County Circuit Court / Saline Township",
+          "status": "conditional",
+          "source": "zoning",
+          "note": "The consent judgment sets zoning and development conditions.",
+          "date": "2025-10-15"
+        },
+        {
+          "name": "DTE special utility contracts",
+          "authority": "Michigan Public Service Commission",
+          "status": "appealed",
+          "source": "appeal",
+          "date": "2025-12-18",
+          "note": "Conditionally approved in December 2025. The Attorney General subsequently appealed that decision."
+        },
+        {
+          "name": "Storage contracts",
+          "authority": "Michigan Public Service Commission",
+          "status": "approved",
+          "source": "storage",
+          "date": "2026-03-27",
+          "docket": "U-21990"
+        }
+      ],
+      "utilities": [
+        {
+          "name": "Electric service",
+          "value": "1,383 MW",
+          "party": "DTE Electric",
+          "basis": "Data center load cited by the Michigan PSC in its storage-contract announcement.",
+          "status": "contracted",
+          "source": "storage"
+        }
       ]
+    },
+    {
+      "id": "stargate-lighthouse",
+      "name": "Stargate Lighthouse",
+      "location": "Port Washington, Wisconsin",
+      "summary": "Vantage’s Lighthouse campus ties Oracle and OpenAI’s Wisconsin expansion to separate power, water and local permitting work.",
+      "aliases": [
+        "Stargate Wisconsin",
+        "Vantage Lighthouse",
+        "Ozaukee County",
+        "Knellsville",
+        "Oracle",
+        "OpenAI"
+      ],
+      "roles": [
+        {
+          "role": "Developer",
+          "name": "Vantage Data Centers",
+          "track": "shell",
+          "source": "vantage"
+        },
+        {
+          "role": "Cloud operator",
+          "name": "Oracle",
+          "track": "compute",
+          "source": "launch"
+        },
+        {
+          "role": "AI customer",
+          "name": "OpenAI",
+          "track": "compute",
+          "source": "launch"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Disclosed development",
+          "value": "902 MW",
+          "basis": "Vantage’s published campus capacity figure",
+          "track": "shell",
+          "source": "vantage"
+        }
+      ],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Campus"
+        }
+      ],
+      "sources": {
+        "launch": [
+          "OpenAI · Wisconsin Stargate update",
+          "https://openai.com/index/five-new-stargate-sites/"
+        ],
+        "vantage": [
+          "Vantage · Lighthouse campus and 902 MW scale",
+          "https://blog.vantage-dc.com/2026/03/30/vantage-data-centers-and-partners-host-career-expo-in-port-washington-wisconsin-to-connect-local-talent-with-lighthouse-opportunities/"
+        ],
+        "city": [
+          "Port Washington · Lighthouse project records",
+          "https://www.portwashingtonwi.gov/Home/Components/News/News/553/15"
+        ],
+        "dnr": [
+          "Wisconsin DNR · Environmental review and permits",
+          "https://dnr.wisconsin.gov/topic/EIA/Portwashington.html"
+        ],
+        "water-main": [
+          "Wisconsin PSC · Port Washington water-main case",
+          "https://psc.wi.gov/Pages/CommissionActions/CasePages/PortWashington.aspx"
+        ],
+        "grid": [
+          "Wisconsin PSC · Ozaukee interconnection application",
+          "https://psc.wi.gov/Pages/CommissionActions/CasePages/OzaukeeTransmission.aspx"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "Stargate Wisconsin (Vantage Lighthouse)",
+          "scope": "Campus",
+          "source": "launch",
+          "note": "The Colocation row is the Port Washington Lighthouse campus."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "city-design",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2025-08-29",
+          "status": "achieved",
+          "title": "Plan Commission approves the site design",
+          "detail": "City materials describe the local design decision separately from utility and environmental reviews.",
+          "source": "city"
+        },
+        {
+          "id": "stargate-wisconsin",
+          "phase": "campus",
+          "track": "compute",
+          "date": "2025-10-22",
+          "status": "announced",
+          "title": "OpenAI identifies Wisconsin site",
+          "detail": "The Stargate update names Wisconsin and Vantage as the development partner to Oracle.",
+          "source": "launch"
+        },
+        {
+          "id": "environmental-summary",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2025-12-09",
+          "status": "reported",
+          "title": "Wisconsin DNR releases environmental summary",
+          "detail": "The state repository tracks separate decisions for the campus.",
+          "source": "dnr"
+        },
+        {
+          "id": "water-main-filing",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2026-07-01",
+          "status": "announced",
+          "title": "Water utility files main extension application",
+          "detail": "The city proposes a new main to serve the Vantage site.",
+          "source": "water-main",
+          "when": "Jul 2026"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "Compute service"
+        }
+      ],
+      "siting": {
+        "precision": "permit",
+        "note": "City project files provide site plans. The state environmental review locates the site in Port Washington, Ozaukee County.",
+        "source": "city"
+      },
+      "permits": [
+        {
+          "name": "Site design",
+          "authority": "Port Washington Plan Commission",
+          "status": "approved",
+          "source": "city",
+          "date": "2025-08-29"
+        },
+        {
+          "name": "Water main construction review",
+          "authority": "Wisconsin Public Service Commission",
+          "status": "pending",
+          "source": "water-main",
+          "date": "2026-07-01",
+          "when": "Jul 2026",
+          "note": "Application proposes an extension to serve Lighthouse. See the linked case page for docket actions.",
+          "docket": "4780-CW-105"
+        },
+        {
+          "name": "Ozaukee distribution interconnection",
+          "authority": "Wisconsin Public Service Commission",
+          "docket": "137-CE-221",
+          "date": "2026-09-10",
+          "status": "pending",
+          "source": "grid",
+          "note": "The Commission revoked its earlier completeness determination. See the docket for the revised project scope and subsequent filings."
+        }
+      ],
+      "water": [
+        {
+          "name": "Proposed water main",
+          "value": "4.2 miles",
+          "basis": "Route length for the proposed 16-inch main. This is infrastructure size, with no water-use rate stated here.",
+          "source": "water-main"
+        }
+      ],
+      "utilities": [
+        {
+          "name": "Regional transmission interconnection",
+          "value": "345 kV",
+          "party": "American Transmission Company",
+          "basis": "One voltage class in the proposed network upgrade. Voltage indicates equipment class; capacity for the campus is a separate measure.",
+          "source": "grid",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "stargate-milam",
+      "name": "Stargate Milam · Freebird",
+      "location": "Milam County, Texas",
+      "summary": "SB Energy is developing the Freebird compute site for OpenAI and plans generation and storage for most of the campus’s power needs.",
+      "aliases": [
+        "Project Freebird",
+        "Stargate Milam County",
+        "Burlington",
+        "SB Energy",
+        "OpenAI"
+      ],
+      "roles": [
+        {
+          "role": "Campus developer and operator",
+          "name": "SB Energy",
+          "track": "shell",
+          "source": "sb"
+        },
+        {
+          "role": "AI customer",
+          "name": "OpenAI",
+          "track": "compute",
+          "source": "sb"
+        }
+      ],
+      "metrics": [],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Campus"
+        }
+      ],
+      "sources": {
+        "launch": [
+          "OpenAI · U.S. Stargate site announcement",
+          "https://openai.com/index/five-new-stargate-sites/"
+        ],
+        "sb": [
+          "OpenAI · SB Energy partnership and Milam capacity",
+          "https://openai.com/index/stargate-sb-energy-partnership/"
+        ],
+        "power": [
+          "OpenAI · Milam generation and storage plan",
+          "https://openai.com/index/stargate-community/"
+        ],
+        "plan": [
+          "TDLR · Project Freebird registration",
+          "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026017746"
+        ],
+        "compact": [
+          "OpenAI and SB Energy · Milam community compact",
+          "https://cdn.openai.com/pdf/milam-county-data-center-community-compact.pdf"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "Stargate Milam County",
+          "scope": "Campus",
+          "source": "sb",
+          "note": "This campus is the existing Milam County record, also known as Freebird."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "site-announced",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2025-09-23",
+          "status": "announced",
+          "title": "OpenAI names Milam County site",
+          "detail": "The Stargate expansion identifies SB Energy as the powered infrastructure partner.",
+          "source": "launch"
+        },
+        {
+          "id": "operator",
+          "phase": "campus",
+          "track": "compute",
+          "date": "2026-01-09",
+          "status": "announced",
+          "title": "OpenAI selects SB Energy to build and operate",
+          "detail": "The issuer describes a 1.2 GW data center development in Milam County.",
+          "source": "sb"
+        },
+        {
+          "id": "power-plan",
+          "phase": "campus",
+          "track": "power",
+          "date": "2026-01-20",
+          "status": "announced",
+          "title": "Generation and storage plan outlined",
+          "detail": "OpenAI says its partner intends to fund and build new energy resources for most of the campus load.",
+          "source": "power"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "Project-specific compute handover"
+        }
+      ],
+      "siting": {
+        "precision": "permit",
+        "note": "The Texas registration identifies the Freebird project footprint and scope covered by the filing.",
+        "source": "plan"
+      },
+      "utilities": [
+        {
+          "name": "Campus development",
+          "value": "1.2 GW",
+          "party": "SB Energy",
+          "basis": "Issuer’s announced data center campus scale.",
+          "status": "reported",
+          "source": "sb"
+        },
+        {
+          "name": "New generation and storage",
+          "value": null,
+          "party": "SB Energy",
+          "basis": "Planned to supply most of the Stargate campus’s needs. The announcement gives no phase allocation.",
+          "status": "proposed",
+          "source": "power"
+        }
+      ],
+      "water": [
+        {
+          "name": "Cooling and water commitments",
+          "value": null,
+          "basis": "See the community compact for the scope of water and cooling commitments.",
+          "source": "compact"
+        }
+      ]
+    },
+    {
+      "id": "fluidstack-cameron",
+      "name": "Fluidstack Cameron County",
+      "location": "Cameron County, Texas",
+      "summary": "Fluidstack’s first phase near Harlingen has a county worksite permit and a published 1.5 GW phase plan.",
+      "aliases": [
+        "Fluidstack Cameron County",
+        "Harlingen",
+        "Rio Hondo",
+        "Valley International Airport"
+      ],
+      "roles": [
+        {
+          "role": "Developer and infrastructure operator",
+          "name": "Fluidstack",
+          "track": "shell",
+          "source": "build"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "First-phase development",
+          "value": "Up to 1.5 GW",
+          "basis": "Fluidstack’s planned phase capacity",
+          "track": "shell",
+          "source": "build"
+        },
+        {
+          "label": "First-phase investment",
+          "value": "$4B",
+          "basis": "First-phase investment announcement",
+          "track": "shell",
+          "source": "build"
+        }
+      ],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Campus"
+        }
+      ],
+      "sources": {
+        "permit": [
+          "Cameron County · Fluidstack worksite permit",
+          "https://www.cameroncountytx.gov/worksite-permit-issued-for-fluidstack-data-center-project/"
+        ],
+        "build": [
+          "Fluidstack · First-phase construction update",
+          "https://www.fluidstack.io/community/building-compute-in-cameron-county"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "Fluidstack Cameron County",
+          "scope": "Campus",
+          "source": "permit",
+          "note": "The county and the developer name the same Cameron County project."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "worksite-permit",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2026-09-10",
+          "status": "achieved",
+          "title": "Cameron County issues worksite permit",
+          "detail": "The notice covers site work and identifies the physical location near Harlingen.",
+          "source": "permit"
+        },
+        {
+          "id": "construction",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2026-09-21",
+          "status": "achieved",
+          "title": "Fluidstack announces first-phase construction",
+          "detail": "Fluidstack describes its $4 billion first phase with planned capacity of up to 1.5 GW.",
+          "source": "build"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "First-phase compute service"
+        }
+      ],
+      "siting": {
+        "precision": "permit",
+        "note": "County places the project between FM 509 and FM 106, near Valley International Airport.",
+        "source": "permit"
+      },
+      "permits": [
+        {
+          "name": "Worksite permit",
+          "authority": "Cameron County",
+          "status": "approved",
+          "source": "permit",
+          "date": "2026-09-10",
+          "note": "The county describes authorization for site work, utilities and stormwater infrastructure."
+        }
+      ],
+      "water": [
+        {
+          "name": "Cooling technology",
+          "value": "Closed loop",
+          "basis": "Cooling design identified in the county notice. No withdrawal or consumption rate is measured by this designation.",
+          "source": "permit"
+        }
+      ]
+    },
+    {
+      "id": "meta-el-paso",
+      "name": "Meta El Paso",
+      "location": "El Paso, Texas",
+      "summary": "Meta’s El Paso campus combines a BlackRock-backed ownership venture with grid service and a separately tracked bridging power arrangement.",
+      "aliases": [
+        "Meta El Paso",
+        "BlackRock",
+        "Wurldwide",
+        "McCloud",
+        "El Paso Electric",
+        "Enchanted Rock"
+      ],
+      "roles": [
+        {
+          "role": "Campus tenant and compute operator",
+          "name": "Meta",
+          "track": "compute",
+          "source": "venture"
+        },
+        {
+          "role": "Ownership partner",
+          "name": "BlackRock-managed funds",
+          "track": "shell",
+          "source": "venture"
+        },
+        {
+          "role": "Utility",
+          "name": "El Paso Electric",
+          "track": "power",
+          "source": "ground"
+        }
+      ],
+      "metrics": [],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Campus"
+        }
+      ],
+      "sources": {
+        "ground": [
+          "Meta · El Paso groundbreaking and cooling design",
+          "https://about.fb.com/news/2025/10/metas-new-ai-optimized-data-center-el-paso/"
+        ],
+        "venture": [
+          "Meta · El Paso strategic venture with BlackRock",
+          "https://about.fb.com/news/2026/07/meta-announces-new-venture-with-blackrock-to-develop-data-center-in-el-paso/"
+        ],
+        "epe": [
+          "El Paso Electric · McCloud area transmission plan",
+          "https://www.epelectric.com/el-paso-electric/uploads/2025-epe_system_expansion_plan_2026-2035.pdf#page=37"
+        ],
+        "bridge": [
+          "PUCT · McCloud generation proceeding",
+          "https://interchange.puc.texas.gov/search/filings/?ControlNumber=59076"
+        ],
+        "erock": [
+          "Enchanted Rock · McCloud November project update",
+          "https://d1io3yog0oux5.cloudfront.net/_9e859fe3bb4c4a2584ddcf7a0024c988/erock/db/3576/34530/pdf/EROC_Q3_2026_Earnings_Presentation.pdf#page=7"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "Meta El Paso (BlackRock JV)",
+          "scope": "Campus",
+          "source": "venture",
+          "note": "The Colocation row describes the BlackRock-backed campus venture."
+        },
+        {
+          "sector": "btm-power",
+          "deal": "El Paso Electric McCloud (ERock) / Meta",
+          "scope": "Campus",
+          "source": "erock",
+          "note": "Enchanted Rock identifies Meta as the bridge power customer. The facility’s separate transmission work is tracked in the utility’s system plan."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "groundbreaking",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2025-10-15",
+          "status": "achieved",
+          "title": "Meta announces El Paso groundbreaking",
+          "detail": "Meta describes its campus design and work with El Paso Electric for added energy capacity.",
+          "source": "ground"
+        },
+        {
+          "id": "ownership",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2026-07-28",
+          "status": "announced",
+          "title": "Meta announces BlackRock venture",
+          "detail": "Meta will lease the campus from the venture for its own use.",
+          "source": "venture"
+        },
+        {
+          "id": "first-delivery",
+          "phase": "campus",
+          "track": "compute",
+          "date": "2028-01-01",
+          "status": "target",
+          "title": "Venture expects initial capacity online",
+          "detail": "Meta’s venture announcement targets bringing the first capacity online in 2028.",
+          "source": "venture",
+          "when": "2028"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "Initial capacity online",
+          "milestone": "first-delivery"
+        }
+      ],
+      "watch": "first-delivery",
+      "siting": {
+        "precision": "campus",
+        "note": "Meta identifies a site in northeast El Paso. Utility documents separately locate local substations.",
+        "source": "ground"
+      },
+      "utilities": [
+        {
+          "name": "Campus buildout",
+          "value": "Up to 1 GW",
+          "party": "Meta",
+          "basis": "Scale cited by Meta for the data center campus.",
+          "status": "target",
+          "source": "ground"
+        },
+        {
+          "name": "McCloud East substation",
+          "value": "115 kV",
+          "party": "El Paso Electric",
+          "basis": "Proposed substation and associated transmission work for northeast El Paso load growth.",
+          "status": "proposed",
+          "source": "epe"
+        },
+        {
+          "name": "McCloud bridge generation",
+          "value": "366 MW",
+          "party": "El Paso Electric / Enchanted Rock",
+          "basis": "Dedicated bridge plant capacity from the developer’s project update.",
+          "status": "proposed",
+          "source": "erock"
+        }
+      ],
+      "water": [
+        {
+          "name": "Cooling design",
+          "value": "Closed-loop liquid cooling",
+          "basis": "Meta’s facility design description. This describes cooling technology rather than a withdrawal or consumption measurement.",
+          "source": "ground"
+        },
+        {
+          "name": "Watershed restoration commitment",
+          "value": "200% of consumed water",
+          "basis": "Meta’s stated water-restoration commitment. This percentage is a goal and does not specify operational consumption.",
+          "source": "ground"
+        }
+      ],
+      "permits": [
+        {
+          "name": "McCloud generation CCN amendment",
+          "authority": "Public Utility Commission of Texas",
+          "status": "pending",
+          "source": "bridge",
+          "docket": "59076",
+          "next": {
+            "date": "2026-12-31",
+            "when": "Dec 2026",
+            "what": "Final decision expected"
+          },
+          "note": "The timing was reported by Enchanted Rock; confirm the final commission action in the linked docket."
+        }
+      ]
+    },
+    {
+      "id": "homer-city",
+      "name": "Homer City Energy Campus",
+      "location": "Indiana County, Pennsylvania",
+      "summary": "Homer City’s former coal site is being redeveloped as a gas generation and AI campus. First power is targeted for early 2028.",
+      "aliases": [
+        "Homer City Energy + AI Campus",
+        "Homer City Generation",
+        "Homer City Redevelopment",
+        "GE Vernova",
+        "Kiewit"
+      ],
+      "roles": [
+        {
+          "role": "Campus developer and generation sponsor",
+          "name": "Homer City Redevelopment",
+          "track": "power",
+          "source": "launch"
+        },
+        {
+          "role": "Engineering and construction",
+          "name": "Kiewit",
+          "track": "shell",
+          "source": "launch"
+        },
+        {
+          "role": "Gas turbines",
+          "name": "GE Vernova",
+          "track": "power",
+          "source": "turbines"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Generation design",
+          "value": "Up to 4.5 GW",
+          "basis": "Campus-wide generation from the original development announcement",
+          "track": "power",
+          "source": "launch"
+        }
+      ],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Campus"
+        }
+      ],
+      "sources": {
+        "launch": [
+          "Homer City and Kiewit · Campus redevelopment announcement",
+          "https://www.homercityredevelopment.com/post/former-homer-city-pa-coal-plant-officially-reopens-as-state-of-the-art-natural-gas-facility"
+        ],
+        "dep": [
+          "Pennsylvania DEP · Air and water permit documents",
+          "https://www.pa.gov/agencies/dep/dep-regions/northwest-regional-office/homer-city-generation-redevelopment"
+        ],
+        "turbines": [
+          "Homer City · First turbine deliveries",
+          "https://www.homercityredevelopment.com/post/homer-city-generation-announces-delivery-of-first-two-ge-vernova-7ha-02-natural-gas-turbines"
+        ]
+      },
+      "links": [
+        {
+          "sector": "btm-power",
+          "deal": "GE Vernova / Homer City Generation",
+          "scope": "Campus",
+          "source": "launch",
+          "note": "The equipment order covers seven 7HA.02 gas turbines. The 4.5 GW figure describes the proposed plant."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "redevelopment",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2025-04-02",
+          "status": "announced",
+          "title": "Gas and AI campus redevelopment announced",
+          "detail": "Homer City and Kiewit outline a gas power project supporting a new data center campus.",
+          "source": "launch"
+        },
+        {
+          "id": "air-approval",
+          "phase": "campus",
+          "track": "power",
+          "date": "2025-11-18",
+          "status": "achieved",
+          "title": "Pennsylvania issues air plan approval",
+          "detail": "The DEP posts final approval 32-00457A for Homer City Generation.",
+          "source": "dep"
+        },
+        {
+          "id": "first-turbines",
+          "phase": "campus",
+          "track": "power",
+          "date": "2026-11-01",
+          "status": "achieved",
+          "title": "First two GE Vernova turbines delivered",
+          "detail": "The owner confirms receipt of the first two 7HA.02 units, with five more to follow.",
+          "source": "turbines",
+          "when": "Nov 2026"
+        },
+        {
+          "id": "discharge-permit",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2026-11-23",
+          "status": "achieved",
+          "title": "DEP issues final discharge permit amendment",
+          "detail": "The state publishes the final NPDES permit and response to comments.",
+          "source": "dep"
+        },
+        {
+          "id": "first-power",
+          "phase": "campus",
+          "track": "power",
+          "date": "2028-01-01",
+          "status": "target",
+          "title": "Initial generation targeted",
+          "detail": "The developer’s turbine delivery update targets first power in early 2028.",
+          "source": "turbines",
+          "when": "Early 2028",
+          "requires": "air-approval"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "Generation first power",
+          "milestone": "first-power"
+        },
+        {
+          "phase": "campus",
+          "label": "Data center compute service"
+        }
+      ],
+      "watch": "first-power",
+      "siting": {
+        "precision": "permit",
+        "note": "The regulator provides permits, site materials and related records for the former Homer City Generating Station.",
+        "source": "dep"
+      },
+      "permits": [
+        {
+          "name": "Air quality plan approval",
+          "authority": "Pennsylvania DEP",
+          "status": "approved",
+          "source": "dep",
+          "date": "2025-11-18",
+          "docket": "32-00457A"
+        },
+        {
+          "name": "Industrial discharge permit amendment",
+          "authority": "Pennsylvania DEP",
+          "status": "approved",
+          "source": "dep",
+          "date": "2026-11-23",
+          "docket": "PA0005037 A2"
+        }
+      ],
+      "utilities": [
+        {
+          "name": "Equipment deliveries",
+          "value": "2 of 7 turbines",
+          "party": "GE Vernova",
+          "basis": "Manufacturer deliveries to the campus as confirmed by the developer.",
+          "status": "reported",
+          "source": "turbines"
+        }
+      ],
+      "water": [
+        {
+          "name": "Industrial discharge permit",
+          "value": "PA0005037 A2",
+          "basis": "Discharge authorization. See permit documents for limits and outfalls.",
+          "source": "dep"
+        }
+      ]
+    },
+    {
+      "id": "shippingport-phoenix",
+      "name": "Project Phoenix · Shippingport",
+      "location": "Beaver County, Pennsylvania",
+      "summary": "Aligned’s proposed data center sits alongside Frontier’s redevelopment of the former Bruce Mansfield station. The utility and facility approvals have separate records.",
+      "aliases": [
+        "Project Phoenix",
+        "Shippingport",
+        "Bruce Mansfield",
+        "Aligned.AI",
+        "Shippingport Power Station",
+        "Frontier Group"
+      ],
+      "roles": [
+        {
+          "role": "Data center developer",
+          "name": "Aligned Data Centers",
+          "track": "shell",
+          "source": "notice"
+        },
+        {
+          "role": "Power redevelopment developer",
+          "name": "Frontier Group of Companies",
+          "track": "power",
+          "source": "power"
+        }
+      ],
+      "metrics": [],
+      "phases": [
+        {
+          "id": "data-center",
+          "label": "Aligned facility"
+        },
+        {
+          "id": "plant",
+          "label": "Shippingport power station"
+        }
+      ],
+      "sources": {
+        "notice": [
+          "Pennsylvania · Aligned construction notice",
+          "https://www.pa.gov/dgs/state-construction-notices-directory/Wizard/ProjectDetail/2832"
+        ],
+        "dep": [
+          "Pennsylvania DEP · Aligned air approval hearing notice",
+          "https://www.pa.gov/agencies/dep/newsroom/2026-12-02-dep-to-host-public-meeting-and-hearing-on-proposed-aligned-ai-data-center"
+        ],
+        "power": [
+          "Frontier Group · Shippingport redevelopment",
+          "https://frontier-companies.com/shippingport-industrial-park/"
+        ]
+      },
+      "links": [],
+      "milestones": [
+        {
+          "id": "construction-notice",
+          "phase": "data-center",
+          "track": "shell",
+          "date": "2026-10-08",
+          "status": "reported",
+          "title": "Aligned files construction commencement notice",
+          "detail": "Pennsylvania identifies Aligned’s Project Phoenix and records its site parcels.",
+          "source": "notice"
+        },
+        {
+          "id": "air-hearing",
+          "phase": "data-center",
+          "track": "shell",
+          "date": "2026-12-03",
+          "status": "target",
+          "title": "Air approval hearing scheduled",
+          "detail": "Pennsylvania DEP scheduled testimony on the proposed air quality plan approval for Aligned.",
+          "source": "dep"
+        },
+        {
+          "id": "grid-target",
+          "phase": "plant",
+          "track": "power",
+          "date": "2029-01-01",
+          "status": "target",
+          "title": "PJM interconnection target",
+          "detail": "Frontier describes a target for long-term power plant operations and PJM interconnection.",
+          "source": "power",
+          "when": "2029"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "data-center",
+          "label": "First compute service"
+        },
+        {
+          "phase": "plant",
+          "label": "PJM interconnection target",
+          "milestone": "grid-target"
+        }
+      ],
+      "siting": {
+        "precision": "permit",
+        "note": "The construction notice identifies docketed parcels in Shippingport Borough, Beaver County.",
+        "source": "notice"
+      },
+      "permits": [
+        {
+          "name": "Data center air quality plan approval",
+          "authority": "Pennsylvania DEP",
+          "status": "pending",
+          "source": "dep",
+          "date": "2026-12-02",
+          "phase": "data-center",
+          "next": {
+            "date": "2026-12-03",
+            "what": "Public hearing"
+          },
+          "note": "Notice of intent to issue an approval and scheduled hearing."
+        }
+      ],
+      "utilities": [
+        {
+          "name": "Firm PJM power delivery plan",
+          "value": "2,550 MW",
+          "party": "Frontier Group",
+          "basis": "Developer’s described power project size. It is a grid-delivery measure.",
+          "status": "target",
+          "source": "power",
+          "phase": "plant",
+          "when": "2029 interconnection target"
+        }
+      ]
+    },
+    {
+      "id": "pennsylvania-digital-i",
+      "name": "Pennsylvania Digital I · PAX",
+      "location": "Middlesex Township, Pennsylvania",
+      "summary": "PowerHouse and Pennsylvania Data Center Partners are developing a three-campus program in Cumberland County. Water and planning approvals are being reviewed by phase.",
+      "aliases": [
+        "PAX",
+        "PAX-1",
+        "Pennsylvania Digital 1",
+        "PowerHouse Data Centers",
+        "Carlisle"
+      ],
+      "roles": [
+        {
+          "role": "Development partner",
+          "name": "PowerHouse Data Centers",
+          "track": "shell",
+          "source": "jv"
+        },
+        {
+          "role": "Development partner",
+          "name": "Pennsylvania Data Center Partners",
+          "track": "shell",
+          "source": "jv"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Development plan",
+          "value": "1.35 GW",
+          "basis": "Issuer’s announced capacity across three campuses",
+          "track": "shell",
+          "source": "jv"
+        }
+      ],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Three-campus program"
+        },
+        {
+          "id": "phase-2",
+          "label": "Phase 2"
+        }
+      ],
+      "sources": {
+        "jv": [
+          "PowerHouse and PDCP · Joint venture announcement",
+          "https://www.americanrepartners.com/news/pennsylvania-data-center-partners-and-powerhouse-data-centers-launch-joint-venture-to-build-next-gen-1-35-gw-hyperscale-data-center-campus-in-carlisle-pennsylvania"
+        ],
+        "plan": [
+          "Pennsylvania Data Center Partners · PAX campus plan",
+          "https://www.padatacenters.com/campus"
+        ],
+        "minutes": [
+          "Middlesex Township · June 22 planning minutes",
+          "https://middlesextwp.com/wp-content/uploads/2026/07/PC-MINUTES-06-22-2026.pdf"
+        ]
+      },
+      "links": [],
+      "milestones": [
+        {
+          "id": "proposal",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2025-07-15",
+          "status": "announced",
+          "title": "PowerHouse and PDCP announce joint venture",
+          "detail": "The partners announced three hyperscale campuses with 1.35 GW of planned capacity.",
+          "source": "jv"
+        },
+        {
+          "id": "sewage-review",
+          "phase": "phase-2",
+          "track": "shell",
+          "date": "2026-06-22",
+          "status": "reported",
+          "title": "Township reviews Phase 2 sewage planning",
+          "detail": "Local planning minutes cover the sewage facilities module and discuss allocation, cooling design and discharge.",
+          "source": "minutes"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "Initial operating date"
+        }
+      ],
+      "siting": {
+        "precision": "campus",
+        "note": "The developer identifies approximately 700 acres across the planned Middlesex Township campuses.",
+        "source": "plan"
+      },
+      "permits": [
+        {
+          "name": "Phase 2 sewage facilities planning module",
+          "authority": "Middlesex Township Planning Commission",
+          "status": "pending",
+          "source": "minutes",
+          "date": "2026-06-22",
+          "phase": "phase-2",
+          "note": "The local meeting reviewed the Pennsylvania DEP planning module, with final state authorization tracked separately."
+        }
+      ],
+      "utilities": [
+        {
+          "name": "Dedicated substations",
+          "value": "450 MW per campus",
+          "party": null,
+          "basis": "Developer’s design for each of the three campuses.",
+          "status": "proposed",
+          "source": "plan"
+        }
+      ],
+      "water": [
+        {
+          "name": "Water allocation discussed",
+          "value": "~400,000 gal/day",
+          "basis": "Allocation discussed at the June municipal review. This is an allocation figure, without a measured consumption rate or peak withdrawal in the cited minutes.",
+          "source": "minutes",
+          "phase": "phase-2"
+        }
+      ]
+    },
+    {
+      "id": "ports-technology-campus",
+      "name": "PORTS Technology Campus",
+      "location": "Piketon, Ohio",
+      "summary": "SB Energy and the U.S. Department of Energy announced a large campus at the former Portsmouth site. The proposed generation and data center buildout have separate scopes.",
+      "aliases": [
+        "PORTS Technology Center",
+        "Portsmouth",
+        "Pike County",
+        "SB Energy",
+        "SoftBank",
+        "AEP Ohio"
+      ],
+      "roles": [
+        {
+          "role": "Campus developer",
+          "name": "SB Energy",
+          "track": "shell",
+          "source": "doe"
+        },
+        {
+          "role": "Federal land partner",
+          "name": "U.S. Department of Energy",
+          "track": "shell",
+          "source": "land"
+        },
+        {
+          "role": "Transmission partner",
+          "name": "AEP Ohio",
+          "track": "power",
+          "source": "grid"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Proposed campus",
+          "value": "10 GW",
+          "basis": "Full-buildout plan announced by DOE",
+          "track": "shell",
+          "source": "doe"
+        }
+      ],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Campus"
+        }
+      ],
+      "sources": {
+        "doe": [
+          "U.S. DOE · Portsmouth AI and generation plan",
+          "https://www.energy.gov/articles/energy-department-announces-partnership-ensure-affordable-energy-and-power-americas-ai"
+        ],
+        "land": [
+          "U.S. DOE · Batch 1 federal land lease review",
+          "https://www.energy.gov/nepa/articles/cx-270875-4511a-086-lease-real-property-batch-1-property-portsmouth-gaseous-diffusion"
+        ],
+        "esa": [
+          "U.S. DOE · Batch 1 environmental site assessment decision",
+          "https://www.energy.gov/sites/default/files/2026-04/CX-270956.pdf"
+        ],
+        "grid": [
+          "AEP Ohio · Appalachian Ohio transmission plan",
+          "https://www.aep.com/news/stories/view/10823/"
+        ]
+      },
+      "links": [],
+      "milestones": [
+        {
+          "id": "lease-review",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2025-11-17",
+          "status": "reported",
+          "title": "DOE documents initial land lease proposal",
+          "detail": "The Batch 1 land lease concerns 189 acres at the former Portsmouth site.",
+          "source": "land"
+        },
+        {
+          "id": "doe-plan",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2026-03-20",
+          "status": "announced",
+          "title": "DOE announces PORTS Technology Campus",
+          "detail": "The announced development plan targets 10 GW at full buildout.",
+          "source": "doe"
+        },
+        {
+          "id": "grid-plan",
+          "phase": "campus",
+          "track": "power",
+          "date": "2026-03-20",
+          "status": "announced",
+          "title": "AEP Ohio describes transmission infrastructure plan",
+          "detail": "AEP Ohio describes planned grid investment associated with the Portsmouth campus.",
+          "source": "grid"
+        },
+        {
+          "id": "site-assessment",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2026-04-29",
+          "status": "reported",
+          "title": "DOE issues environmental assessment determination",
+          "detail": "The categorical exclusion concerns site assessment activities for Batch 1.",
+          "source": "esa"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "Commercial operations"
+        }
+      ],
+      "siting": {
+        "precision": "permit",
+        "note": "The DOE land document maps the proposed 189-acre Batch 1 lease within the larger federal site.",
+        "source": "land"
+      },
+      "permits": [
+        {
+          "name": "Batch 1 site assessment determination",
+          "authority": "U.S. DOE",
+          "status": "approved",
+          "source": "esa",
+          "date": "2026-04-29",
+          "docket": "CX-270956",
+          "note": "Categorical exclusion for the site assessment scope."
+        }
+      ],
+      "utilities": [
+        {
+          "name": "Proposed natural gas generation",
+          "value": "9.2 GW",
+          "party": "SB Energy",
+          "basis": "Natural gas portion of the 10 GW proposed generation program.",
+          "status": "proposed",
+          "source": "doe"
+        },
+        {
+          "name": "Transmission infrastructure",
+          "value": "$4.2B",
+          "party": "AEP Ohio",
+          "basis": "Planned transmission investment. This is capital cost rather than capacity.",
+          "status": "proposed",
+          "source": "grid"
+        }
+      ]
+    },
+    {
+      "id": "poolside-project-horizon",
+      "name": "Poolside Project Horizon",
+      "location": "Pecos County, Texas",
+      "summary": "Poolside’s West Texas campus proposal includes a plan for CoreWeave cloud services. The issuer announced a separate GPU procurement agreement without naming Horizon as the deployment site.",
+      "aliases": [
+        "Project Horizon",
+        "Poolside",
+        "CoreWeave",
+        "Pecos County",
+        "West Texas"
+      ],
+      "roles": [
+        {
+          "role": "Campus developer and compute customer",
+          "name": "Poolside",
+          "track": "shell",
+          "source": "cloud"
+        },
+        {
+          "role": "Planned cloud provider",
+          "name": "CoreWeave",
+          "track": "compute",
+          "source": "cloud"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Planned campus",
+          "value": "2 GW",
+          "basis": "Total planned campus scale, as described by CoreWeave",
+          "track": "power",
+          "source": "cloud"
+        }
+      ],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Campus"
+        }
+      ],
+      "sources": {
+        "cloud": [
+          "CoreWeave · Poolside agreement and Horizon plans",
+          "https://investors.coreweave.com/news/news-details/2025/CoreWeave-Announces-Partnership-with-Foundation-Model-Company-Poolside-to-Deliver-AI-Cloud-Services/default.aspx"
+        ],
+        "site": [
+          "Project Horizon · Campus discovery record",
+          "https://trackdatacenters.com/usa/texas/data-centers/project-horizon"
+        ]
+      },
+      "links": [],
+      "milestones": [
+        {
+          "id": "development",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2025-10-15",
+          "status": "announced",
+          "title": "CoreWeave identifies Poolside’s 2 GW campus plan",
+          "detail": "The issuer names Project Horizon as Poolside’s planned West Texas development.",
+          "source": "cloud"
+        },
+        {
+          "id": "planned-services",
+          "phase": "campus",
+          "track": "compute",
+          "date": "2025-10-15",
+          "status": "announced",
+          "title": "CoreWeave outlines services for Horizon",
+          "detail": "The release describes future services for the campus separately from the GPU cluster under the announced agreement.",
+          "source": "cloud"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "Horizon compute service"
+        }
+      ],
+      "siting": {
+        "precision": "area",
+        "note": "The issuer identifies West Texas; the discovery tracker places the project in Pecos County.",
+        "source": "site"
+      }
     }
   ]
 }

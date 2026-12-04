@@ -13,7 +13,7 @@
   const names = new Map(profile.deals().map(deal => [deal.n || deal.deal, deal]));
   const records = { [sector]: data.snapshot(sector, profile.deals()) };
   const options = [
-    ["find", "Find"], ["compare", "Compare"], ["changes", "Changes"], ["columns", "Columns"]
+    ["find", "Find"], ["compare", "Compare"], ["site", "Site intel"], ["changes", "Changes"], ["columns", "Columns"]
   ];
   const quality = { D: "Disclosed", E: "Estimated", C: "Calculated", O: "Other" };
   const element = (tag, className, text) => {
@@ -54,6 +54,7 @@
   let revealInProgress = false;
   let refreshFind;
   let refreshInbox;
+  let refreshSite;
   let inspected;
   let returnToRow;
   let query = "";
@@ -63,6 +64,8 @@
   let recentOnly = false;
   let projects = [];
   let projectIndexReady = !atlas;
+  let siteQuery = "";
+  let siteCoverage = "all";
 
   const loadSector = async id => {
     if (id === sector) return;
@@ -127,14 +130,14 @@
     for (const [id, tab] of navButtons) tab.setAttribute("aria-pressed", String(id === key));
     render();
     if (!dialog.open) dialog.showModal();
-    if (key === "find") section.querySelector("input")?.focus({ preventScroll: true });
+    if (key === "find" || key === "site") section.querySelector("input")?.focus({ preventScroll: true });
   }
 
   function render() {
-    refreshFind = refreshInbox = null;
+    refreshFind = refreshInbox = refreshSite = null;
     const scroll = section.scrollTop;
     section.replaceChildren();
-    ({ find: renderFind, compare: renderCompare, changes: renderInbox, columns: renderColumns })[mode]?.();
+    ({ find: renderFind, compare: renderCompare, site: renderSite, changes: renderInbox, columns: renderColumns })[mode]?.();
     section.scrollTop = scroll;
   }
 
@@ -145,6 +148,55 @@
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     return link;
+  }
+
+  function renderSite() {
+    const form = element("div", "research-form");
+    const search = element("input", "research-input");
+    search.type = "search";
+    search.placeholder = "Campus, utility or docket";
+    search.setAttribute("aria-label", "Search linked campuses");
+    search.value = siteQuery;
+    const coverage = element("select", "research-input");
+    coverage.setAttribute("aria-label", "Site evidence");
+    for (const [id, label] of Object.entries(atlas.coverage)) coverage.add(new Option(label, id));
+    coverage.value = siteCoverage;
+    form.append(search, coverage);
+    const status = element("p", "research-caption");
+    status.setAttribute("role", "status");
+    const list = element("div", "research-site-results");
+    section.append(form, status, list);
+
+    refreshSite = () => {
+      const matches = projects.filter(project => atlas.matches(project, siteQuery))
+        .map(project => ({ project, links: project.links.filter(link =>
+          link.sector === sector && atlas.hasCoverage(project, siteCoverage, link.phase)) }))
+        .filter(item => item.links.length > 0);
+      list.replaceChildren(...matches.map(({ project, links }) => {
+        const card = element("section", "research-site-entry");
+        const title = element("h3");
+        const anchor = element("a", "", project.name + " ↗");
+        anchor.href = atlas.projectUrl(project.id);
+        title.append(anchor);
+        card.append(title, element("p", "research-campus-summary", project.location));
+        const deals = element("div", "research-inline");
+        for (const link of links) deals.append(button(link.deal, () => reveal(link.deal), "research-pill"));
+        card.append(deals);
+        const phase = links.every(link => link.phase === links[0].phase) ? links[0].phase : undefined;
+        const evidence = window.campusEvidence.render(project, phase);
+        if (evidence) {
+          const details = element("details", "research-campus-evidence");
+          details.append(element("summary", "", "Show site evidence"), evidence);
+          card.append(details);
+        }
+        return card;
+      }));
+      status.textContent = !projectIndexReady ? "Loading site evidence…" : matches.length
+        ? matches.length + (matches.length === 1 ? " linked campus" : " linked campuses") : "No linked campuses match these filters.";
+    };
+    search.addEventListener("input", () => { siteQuery = search.value; refreshSite(); });
+    coverage.addEventListener("change", () => { siteCoverage = coverage.value; refreshSite(); });
+    refreshSite();
   }
 
   function reveal(name, id = sector) {
@@ -612,6 +664,12 @@
       const next = watch ? atlas.dateLabel(watch) + " target · " + watch.title : link.scope + " link";
       anchor.append(element("small", "", next));
       block.append(anchor);
+      const evidence = window.campusEvidence.render(project, link.phase);
+      if (evidence) {
+        const details = element("details", "research-campus-evidence");
+        details.append(element("summary", "", "Site intelligence"), evidence);
+        block.append(details);
+      }
     }
     inspector.querySelector(".research-inspector-tools")?.after(block);
   }
@@ -699,5 +757,6 @@
     syncInspectorProjects();
     refreshFind?.();
     refreshInbox?.();
+    refreshSite?.();
   });
 })();

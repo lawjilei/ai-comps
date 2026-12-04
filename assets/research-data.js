@@ -8,7 +8,7 @@
     "GOOG": "Google Alphabet", "GOOGL": "Google Alphabet", "CRWV": "CoreWeave"
   };
   const fields = {
-    colo: { itMw: "IT MW", baseTermYrs: "Base term (years)", baseTcvMm: "Base TCV ($mm)", y1RentPerMwYr: "First-year rent ($mm/MW/yr)", capexMm: "Capex ($mm)" },
+    colo: { itMw: "IT MW", siteMw: "Site MW", siteMwBasis: "Site capacity basis", baseTermYrs: "Base term (years)", baseTcvMm: "Base TCV ($mm)", y1RentPerMwYr: "First-year rent ($mm/MW/yr)", capexMm: "Capex ($mm)" },
     neocloud: { itMw: "IT MW", gpuCount: "GPUs", platform: "GPU platform", termYrs: "Term (years)", tcvMm: "TCV ($mm)", gpuHr: "Headline $/GPU-hr", gpuHrAdj: "Adjusted $/GPU-hr", capexMm: "Capex ($mm)" },
     "btm-power": { mw: "Capacity (MW)", firm: "Firmness", cat: "Deal type", term: "Term (years)", kwmo: "Implied $/kW-month", kwmoLbl: "$/kW-month basis", capexKw: "Equipment or capex ($/kW)", cod: "First power" }
   };
@@ -139,7 +139,7 @@
       ["$/GPU-hr (adjusted)", rows.get("$/GPU-hr (adjusted)")?.[1] || "—", "Stored adjusted price · utilization assumptions unavailable"],
       byName("ARR / MW / yr"), byName("NOI $/MW/yr"), byName("NPV / MW"), byName("XIRR"), byName("Prepayment"), byName("TCV")
     ];
-    return [byName("Tenant"), byName("IT MW"), byName("Base term"), byName("Base TCV"), byName("ARR"),
+    return [byName("Tenant"), byName("IT MW"), byName("Site MW"), byName("Base term"), byName("Base TCV"), byName("ARR"),
       byName("1st Yr $/MW/Yr"), byName("1st Yr NOI $/MW/Yr"), byName("Capex / MW"), byName("NPV / MW"), byName("XIRR"), byName("Prepayment")];
   }
 

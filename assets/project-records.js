@@ -10,6 +10,13 @@
   const statuses = {
     achieved: "Achieved", announced: "Announced", target: "Target", cancelled: "Cancelled", conditional: "Conditional", reported: "Reported"
   };
+  const sitePrecision = { permit: "Documented site", campus: "Campus location", area: "Approximate area" };
+  const approvalStatuses = { approved: "Approved", pending: "Pending", conditional: "Conditional", appealed: "Under appeal", denied: "Denied", withdrawn: "Withdrawn" };
+  const utilityStatuses = { contracted: "Contracted", approved: "Approved", target: "Target", operating: "Operating", reported: "Reported", proposed: "Proposed" };
+  const coverage = {
+    all: "All linked projects", approvals: "Open approvals", targets: "Published targets",
+    utilities: "Power disclosures", water: "Water disclosures"
+  };
   const watchKey = "aiComps:research:watch";
   const clean = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const tokens = value => clean(value).split(" ").filter(Boolean);
@@ -40,7 +47,9 @@
     const search = clean([
       project.name, project.location, ...project.aliases,
       ...project.roles.map(role => role.name),
-      ...project.links.map(link => link.deal)
+      ...project.links.map(link => link.deal),
+      ...(project.permits || []).flatMap(permit => [permit.name, permit.authority, permit.docket]),
+      ...(project.utilities || []).flatMap(utility => [utility.name, utility.party])
     ].join(" "));
     return tokens(query).every(word => search.includes(word));
   };
@@ -78,6 +87,15 @@
   const dateLabel = ({ date, when }) => when || new Intl.DateTimeFormat("en-US", {
     year: "numeric", month: "short", day: "numeric", timeZone: "UTC"
   }).format(new Date(date + "T00:00:00Z"));
+  const inScope = (items = [], phase) => items.filter(item => !phase || !item.phase || item.phase === phase);
+  const approvals = (project, phase) => inScope(project.permits, phase);
+  function hasCoverage(project, filter, phase) {
+    if (filter === "approvals") return approvals(project, phase).some(permit => ["pending", "conditional", "appealed"].includes(permit.status));
+    if (filter === "utilities") return inScope(project.utilities, phase).length > 0;
+    if (filter === "water") return inScope(project.water, phase).length > 0;
+    if (filter === "targets") return project.milestones.some(event => event.status === "target" && (!phase || event.phase === phase));
+    return true;
+  }
 
   function changes(projects) {
     return projects.flatMap(project => project.milestones.filter(item => item.revision).map(item => ({
@@ -90,6 +108,7 @@
 
   window.projectRecords = {
     skins, sectors, tracks, statuses, watchKey, storage, themeHash, themeFromUrl, urlFor,
-    projectUrl, dealUrl, load, matches, follows, toggleFollow, related, target, dateLabel, changes
+    projectUrl, dealUrl, load, matches, follows, toggleFollow, related, target, dateLabel, changes,
+    sitePrecision, approvalStatuses, utilityStatuses, coverage, approvals, hasCoverage, inScope
   };
 })();
