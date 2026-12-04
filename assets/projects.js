@@ -22,6 +22,7 @@
   let searchText = "";
   let followingOnly = false;
   let coverage = "";
+  let evidenceFilter = "";
   let timelineView = params.get("view") === "timeline";
   let refreshCatalog;
 
@@ -242,7 +243,12 @@
     select.add(new Option("All tracks", ""));
     for (const [id, label] of Object.entries(data.tracks)) select.add(new Option("Has " + label.toLowerCase(), id));
     select.value = coverage;
-    filters.append(select, follow);
+    const evidence = node("select", "project-coverage");
+    evidence.setAttribute("aria-label", "Site evidence");
+    evidence.add(new Option("All evidence", ""));
+    for (const [id, label] of Object.entries(data.coverage)) if (id !== "all") evidence.add(new Option(label, id));
+    evidence.value = evidenceFilter;
+    filters.append(select, evidence, follow);
     controls.append(search, filters);
 
     const count = node("span", "project-count");
@@ -260,14 +266,15 @@
     refreshCatalog = () => {
       const projects = catalog.projects.filter(project => data.matches(project, searchText)
         && (!followingOnly || data.follows(project.id))
-        && (!coverage || project.milestones.some(item => item.track === coverage)));
+        && (!coverage || project.milestones.some(item => item.track === coverage))
+        && data.hasCoverage(project, evidenceFilter));
       title.textContent = timelineView ? "Portfolio timeline" : "Campus directory";
       lead.textContent = timelineView ? "Follow each campus from announcement to operation."
         : "Track the leases, compute deployments, and power agreements behind each campus.";
       hero.classList.toggle("project-hero-compact", timelineView);
       list.className = timelineView ? "project-timeline-results" : "project-grid";
       list.replaceChildren(...(timelineView && projects.length ? [portfolioTimeline(projects)] : projects.map(projectCard)));
-      if (!projects.length) list.append(node("p", "project-empty", followingOnly && !searchText && !coverage
+      if (!projects.length) list.append(node("p", "project-empty", followingOnly && !searchText && !coverage && !evidenceFilter
         ? "Follow a campus from its project record to see it here." : "No projects match your filters."));
       count.textContent = projects.length + " of " + catalog.projects.length + " campuses";
       follow.setAttribute("aria-pressed", String(followingOnly));
@@ -288,6 +295,10 @@
     });
     select.addEventListener("change", () => {
       coverage = select.value;
+      refreshCatalog();
+    });
+    evidence.addEventListener("change", () => {
+      evidenceFilter = evidence.value;
       refreshCatalog();
     });
     roster.append(opener, controls, list);
@@ -447,7 +458,15 @@
     const markerList = operationMarkers(project, phase?.id);
     if (markerList.children.length) path.append(markerList);
     else path.append(node("p", "project-operation-unknown", "No operating milestone recorded for this phase."));
-    sidebar.append(path, renderRoles(project), renderDeals(project));
+    sidebar.append(path, renderRoles(project));
+    const campus = window.campusEvidence.render(project, phase?.id);
+    if (campus) {
+      const panel = section("Site intelligence", "", "project-campus-evidence");
+      panel.id = "site-intelligence";
+      panel.append(campus);
+      sidebar.append(panel);
+    }
+    if (project.links.length) sidebar.append(renderDeals(project));
     workspace.append(renderTimeline(project, phase, electedEvent), sidebar);
     body.append(figures, workspace);
     const breadcrumb = node("nav", "project-breadcrumb");

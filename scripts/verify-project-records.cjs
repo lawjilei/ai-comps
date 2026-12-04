@@ -13,6 +13,9 @@ const dealNames = Object.fromEntries(Object.keys(sectors).map(sector => [
 ]));
 const tracks = new Set(["shell", "compute", "power"]);
 const statuses = new Set(["achieved", "announced", "target", "cancelled", "conditional", "reported"]);
+const approvalStatuses = new Set(["approved", "pending", "conditional", "appealed", "denied", "withdrawn"]);
+const utilityStatuses = new Set(["contracted", "approved", "target", "operating", "reported", "proposed"]);
+const sitePrecision = new Set(["permit", "campus", "area"]);
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isDate = value => {
   const timestamp = Date.parse(value);
@@ -39,6 +42,27 @@ for (const project of projects) {
     assert(Object.hasOwn(project.sources, item.source), project.id + " has an unknown evidence reference");
     if (item.track) assert(tracks.has(item.track), project.id + " has an unknown track");
     if (item.phase) assert(phases.has(item.phase), project.id + " has an unknown phase");
+  }
+  for (const item of [project.siting, ...(project.permits || []), ...(project.utilities || []), ...(project.water || [])].filter(Boolean)) {
+    assert(Object.hasOwn(project.sources, item.source), project.id + " needs site evidence");
+    if (item.phase) assert(phases.has(item.phase), project.id + " has an unknown site evidence phase");
+  }
+  if (project.siting) assert(sitePrecision.has(project.siting.precision), project.id + " needs location precision");
+  if (project.siting?.coordinates) {
+    const [lat, lon] = project.siting.coordinates;
+    assert(Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180,
+      project.id + " has invalid site coordinates");
+  }
+  for (const permit of project.permits || []) {
+    assert(permit.name && permit.authority && approvalStatuses.has(permit.status), project.id + " has an invalid permit");
+    if (permit.date) assert(isDate(permit.date), project.id + " has an invalid permit date");
+    if (permit.next) assert(isDate(permit.next.date) && permit.next.what, project.id + " has an invalid next permit milestone");
+  }
+  for (const utility of project.utilities || []) {
+    assert(utility.name && utility.basis && utilityStatuses.has(utility.status), project.id + " has an invalid utility record");
+  }
+  for (const item of project.water || []) {
+    assert(item.name && item.basis, project.id + " has an incomplete water disclosure");
   }
   for (const link of project.links) {
     assert(dealNames[link.sector]?.has(link.deal), project.id + " references unknown deal " + link.deal);
