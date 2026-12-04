@@ -1,0 +1,827 @@
+{
+  "asOf": "2026-12-03",
+  "baseBlobs": {
+    "assets/project-portfolio-charts.js": "fea200e57521e30a0f658392638326b1360968df",
+    "assets/project-workspace.js": "b48f9e837778b72a8c7b339a7795d4fc7fcbd4de",
+    "projects/records.json": "6c5d1d6c598135cf939d4d91549cc8e715c842dc",
+    "projects/index.html": "356bde14db41061796f31d475dec3d5a35d84168",
+    "assets/project-workspace.css": "cfb8d62bb7195092bdc5f3c917ca19b04ca08594"
+  },
+  "projects": {
+    "beacon-point": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Existing structured 352+352 IT; 1000 campus interconnection; do not add overlapping 500 Phase 2. Initial energization is a target.",
+      "review": {
+        "contracted": {
+          "basis": "critical_it",
+          "status": "executed",
+          "coverage": "complete",
+          "note": "Two distinct executed phase leases",
+          "points": {
+            "phase-1:contracted": [
+              "phase-1"
+            ],
+            "phase-2:contracted": [
+              "phase-2"
+            ]
+          }
+        },
+        "utility": {
+          "basis": "utility_service",
+          "status": "contracted",
+          "coverage": "complete",
+          "note": "Campus interconnection; includes phase allocations",
+          "points": {
+            "utility:utility": [
+              "utility"
+            ]
+          }
+        }
+      },
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "iren-horizon": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "50 MW handed over; no separate live service MW confirmation in catalog."
+      },
+      "audit": "Existing 50 + 150 contracted; Horizon 1 handover not treated as confirmed operating workload or energized gross.",
+      "review": {
+        "contracted": {
+          "basis": "critical_it",
+          "status": "executed",
+          "coverage": "complete",
+          "note": "50 MW first deployment plus 150 MW remaining; latter calculated from three deployments",
+          "points": {
+            "horizon-1:contracted": [
+              "horizon-1"
+            ],
+            "horizon-2-4:contracted": [
+              "horizon-2-4"
+            ]
+          }
+        }
+      },
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "whitefiber-nc1": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Existing 40 contracted and 40 operational; earlier 20 MW superseded. Electric service MW unavailable.",
+      "review": {
+        "contracted": {
+          "basis": "critical_it",
+          "status": "executed",
+          "coverage": "complete",
+          "note": "Initial Nscale lease",
+          "points": {
+            "initial:contracted": [
+              "initial"
+            ]
+          }
+        },
+        "live": {
+          "basis": "critical_it",
+          "status": "operational",
+          "coverage": "complete",
+          "note": "Full 40 MW operational; do not add earlier 20 MW",
+          "points": {
+            "initial:live": [
+              "initial"
+            ]
+          }
+        }
+      },
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "river-bend": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "Initial substation energization reported; energized MW not quantified.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Existing 245 critical IT and 330 gross service; substation energization occurred without MW amount.",
+      "review": {
+        "contracted": {
+          "basis": "critical_it",
+          "status": "executed",
+          "coverage": "complete",
+          "note": "Initial Fluidstack lease",
+          "points": {
+            "initial:contracted": [
+              "initial"
+            ]
+          }
+        },
+        "utility": {
+          "basis": "utility_service",
+          "status": "contracted",
+          "coverage": "partial",
+          "note": "Initial 330 MW gross utility capacity; further campus scope not quantified",
+          "points": {
+            "initial:utility": [
+              "initial"
+            ]
+          }
+        }
+      },
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "monarch": {
+      "notes": {
+        "contracted": "Conditional GPU service agreements do not disclose comparable executed critical IT MW.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Add initial gross generation plan from November Nscale SEC filing; exclude generator order, 2.16 GW permit design and 8+ GW expansion from additive total.",
+      "review": {
+        "utility": {
+          "basis": "generation",
+          "status": "planned",
+          "coverage": "partial",
+          "note": "Initial gross generation planned by H1 2028; not equipment delivery or energized capacity",
+          "points": {
+            "campus:utility": [
+              "campus"
+            ]
+          }
+        }
+      },
+      "sources": {
+        "nscale-nov26": [
+          "Nscale · November 12 SEC registration statement",
+          "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm"
+        ]
+      },
+      "add": [
+        {
+          "phase": "campus",
+          "stage": "utility",
+          "mw": 2000,
+          "source": "nscale-nov26",
+          "basis": "Initial gross generation planned by H1 2028; not equipment delivery or energized capacity",
+          "estimated": true,
+          "qualifier": "Up to"
+        }
+      ],
+      "evidenceReview": "Primary-source text independently checked for the new or excluded claim; other existing evidence not exhaustively reverified."
+    },
+    "project-jupiter": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Existing 2450 MW fuel cell target, not actual load; retain as planned nameplate upper bound.",
+      "review": {
+        "utility": {
+          "basis": "generation",
+          "status": "planned",
+          "coverage": "complete",
+          "note": "Fuel-cell installation target, not delivered utility power",
+          "points": {
+            "microgrid:utility": [
+              "microgrid"
+            ]
+          }
+        }
+      },
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "colossus": {
+      "notes": {
+        "contracted": "More than 300 MW compute capacity cited; critical IT basis unspecified.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "May access target is not confirmation of actual live critical IT MW."
+      },
+      "audit": "Anthropic >300 MW compute agreement does not explicitly establish critical IT vs gross; no confirmed handover from cited announcement.",
+      "review": {},
+      "evidenceReview": "Primary-source text independently checked for the new or excluded claim; other existing evidence not exhaustively reverified."
+    },
+    "project-matador": {
+      "notes": {
+        "contracted": "Nonbinding powered-land LOI; not executed critical IT.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Nonbinding ~600 MW powered-land LOI is neither IT contract nor secured utility delivery.",
+      "review": {},
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "stargate-abilene": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "Two original 100 MW buildings energized; disclosure does not explicitly distinguish gross versus critical IT.",
+        "live": "Initial buildings in service; no explicitly critical IT MW in reviewed source."
+      },
+      "audit": "Add 1.2 GW eight-building power plan. Initial buildings confirmed energized/live but MW basis not explicit; adjacent Microsoft 900 MW project excluded.",
+      "review": {
+        "utility": {
+          "basis": "gross_load",
+          "status": "planned",
+          "coverage": "complete",
+          "note": "Eight-building total power plan; excludes adjacent 900 MW Microsoft campus",
+          "points": {
+            "campus-power:utility": [
+              "campus-power"
+            ]
+          }
+        }
+      },
+      "sources": {
+        "crusoe-expansion25": [
+          "Crusoe · March 18 2025 expansion",
+          "https://www.crusoe.ai/resources/newsroom/crusoe-expands-ai-data-center-campus-in-abilene-to-1-2-gigawatts"
+        ]
+      },
+      "phases": [
+        {
+          "id": "campus-power",
+          "label": "Eight-building campus power plan"
+        }
+      ],
+      "add": [
+        {
+          "phase": "campus-power",
+          "stage": "utility",
+          "mw": 1200,
+          "source": "crusoe-expansion25",
+          "basis": "Eight-building total power plan; excludes adjacent 900 MW Microsoft campus"
+        }
+      ],
+      "evidenceReview": "Primary-source text independently checked for the new or excluded claim; other existing evidence not exhaustively reverified."
+    },
+    "stargate-shackelford": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "Plant-specific generation only; Frontier campus 1.4 GW basis unspecified.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Add plant-specific 2582 MW proposed baseload generation from catalog TCEQ review; exclude multi-site Oracle agreement and untyped Frontier 1.4 GW.",
+      "review": {
+        "utility": {
+          "basis": "generation",
+          "status": "proposed",
+          "coverage": "partial",
+          "note": "ABI-1 expanded baseload generation design; not energized or necessarily exclusive to campus",
+          "points": {
+            "abi-1:utility": [
+              "abi-1"
+            ]
+          }
+        }
+      },
+      "add": [
+        {
+          "phase": "abi-1",
+          "stage": "utility",
+          "mw": 2582,
+          "source": "review",
+          "basis": "ABI-1 expanded baseload generation design; not energized or necessarily exclusive to campus"
+        }
+      ],
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "galaxy-helios": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Existing 526 contracted, ~800 gross allocation, ~200 energized gross, 133 live; 800 MW substation is not additive.",
+      "review": {
+        "contracted": {
+          "basis": "critical_it",
+          "status": "executed",
+          "coverage": "complete",
+          "note": "Three disjoint CoreWeave phases",
+          "points": {
+            "phase-1:contracted": [
+              "phase-1"
+            ],
+            "phase-2:contracted": [
+              "phase-2"
+            ],
+            "phase-3:contracted": [
+              "phase-3"
+            ]
+          }
+        },
+        "utility": {
+          "basis": "gross_load",
+          "status": "allocated",
+          "coverage": "complete",
+          "note": "Three phase gross allocations; existing substation overlaps",
+          "points": {
+            "phase-1:utility": [
+              "phase-1"
+            ],
+            "phase-2:utility": [
+              "phase-2"
+            ],
+            "phase-3:utility": [
+              "phase-3"
+            ]
+          }
+        },
+        "energized": {
+          "basis": "energized_gross",
+          "status": "achieved",
+          "coverage": "partial",
+          "note": "Only Phase I gross power delivered",
+          "points": {
+            "phase-1:energized": [
+              "phase-1"
+            ]
+          }
+        },
+        "live": {
+          "basis": "critical_it",
+          "status": "operational",
+          "coverage": "partial",
+          "note": "Only Phase I operational critical IT confirmed",
+          "points": {
+            "phase-1:live": [
+              "phase-1"
+            ]
+          }
+        }
+      },
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "polaris-forge-1": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Existing 400 contracted and 250 live; add separately reported 150 MW energized critical IT rating for second building, not gross; first building has no separately quantified energization in catalog.",
+      "review": {
+        "contracted": {
+          "basis": "critical_it",
+          "status": "executed",
+          "coverage": "complete",
+          "note": "Three disjoint building leases",
+          "points": {
+            "first:contracted": [
+              "first"
+            ],
+            "second:contracted": [
+              "second"
+            ],
+            "third:contracted": [
+              "third"
+            ]
+          }
+        },
+        "live": {
+          "basis": "critical_it",
+          "status": "operational",
+          "coverage": "partial",
+          "note": "First and second buildings; 75+75 included in second building 150",
+          "points": {
+            "first:live": [
+              "first"
+            ],
+            "second:live": [
+              "second"
+            ]
+          }
+        },
+        "energized": {
+          "basis": "energized_it",
+          "status": "achieved",
+          "coverage": "partial",
+          "note": "November presentation: second building critical IT rating energized; not gross utility MW",
+          "points": {
+            "second:energized": [
+              "second"
+            ]
+          }
+        }
+      },
+      "add": [
+        {
+          "phase": "second",
+          "stage": "energized",
+          "mw": 150,
+          "source": "november",
+          "basis": "November presentation: second building critical IT rating energized; not gross utility MW"
+        }
+      ],
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "meta-hyperion": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Existing 5278 MW proposed additional grid generation; initial three approved plants not quantified in catalog; no facility load inference.",
+      "review": {
+        "utility": {
+          "basis": "generation",
+          "status": "proposed",
+          "coverage": "partial",
+          "note": "Additional seven proposed grid units only; not dedicated delivered load",
+          "points": {
+            "expansion-power:utility": [
+              "expansion-power"
+            ]
+          }
+        }
+      },
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "project-rainier": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "Multi-site cluster operational; site-specific critical IT MW not disclosed."
+      },
+      "audit": "Cluster-wide chip count and campus investment not comparable MW; no allocation to Indiana site.",
+      "review": {},
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "stargate-saline": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Existing 1383 contracted electric service; announced 1 GW campus scale not added.",
+      "review": {
+        "utility": {
+          "basis": "utility_service",
+          "status": "contracted",
+          "coverage": "complete",
+          "note": "DTE contracted electric service; not IT",
+          "points": {
+            "campus:utility": [
+              "campus"
+            ]
+          }
+        }
+      },
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "stargate-lighthouse": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "902 MW announced campus capacity has no clear IT/gross basis in catalog; 345 kV is voltage, not power.",
+      "review": {},
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "stargate-milam": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Add November SEC amendment 308+445 MW executed critical IT; retain 1.2 GW ambiguous original development scale as context only.",
+      "review": {
+        "contracted": {
+          "basis": "critical_it",
+          "status": "executed",
+          "coverage": "complete",
+          "note": "November S-1/A explicitly confirms 753 MW-IT across two related-party leases; RFS conditions remain",
+          "points": {
+            "building-1:contracted": [
+              "building-1"
+            ],
+            "building-2:contracted": [
+              "building-2"
+            ]
+          }
+        },
+        "live": {
+          "basis": "critical_it",
+          "status": "operational",
+          "coverage": "complete",
+          "note": "Reported zero as of November 19, 2026 prospectus; not a current-day guarantee.",
+          "points": {
+            "campus:live": [
+              "campus"
+            ]
+          }
+        }
+      },
+      "sources": {
+        "sb-s1a-nov26": [
+          "SB Energy · November S-1/A, contracted portfolio and lease agreements",
+          "https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm"
+        ]
+      },
+      "phases": [
+        {
+          "id": "building-1",
+          "label": "Building 1"
+        },
+        {
+          "id": "building-2",
+          "label": "Building 2"
+        }
+      ],
+      "add": [
+        {
+          "phase": "building-1",
+          "stage": "contracted",
+          "mw": 308,
+          "source": "sb-s1a-nov26",
+          "basis": "Executed OpenAI affiliate lease; critical IT design rating",
+          "estimated": true
+        },
+        {
+          "phase": "building-2",
+          "stage": "contracted",
+          "mw": 445,
+          "source": "sb-s1a-nov26",
+          "basis": "Executed OpenAI affiliate lease; critical IT design rating",
+          "estimated": true
+        },
+        {
+          "phase": "campus",
+          "stage": "live",
+          "mw": 0,
+          "source": "sb-s1a-nov26",
+          "basis": "No data center capacity in operation, per issuer November 19, 2026 prospectus; historical observation."
+        }
+      ],
+      "evidenceReview": "Primary-source text independently checked for the new or excluded claim; other existing evidence not exhaustively reverified."
+    },
+    "fluidstack-cameron": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Primary developer source confirms up to 1.5 GW but does not specify IT or gross; exclude until clarified.",
+      "review": {},
+      "evidenceReview": "Primary-source text independently checked for the new or excluded claim; other existing evidence not exhaustively reverified."
+    },
+    "meta-el-paso": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Add proposed 366 MW McCloud bridge generation; cannot infer utility service or IT from 1 GW campus plan or 115 kV substation.",
+      "review": {
+        "utility": {
+          "basis": "generation",
+          "status": "proposed",
+          "coverage": "partial",
+          "note": "Proposed bridge plant rating only; not additive to ultimate campus supply",
+          "points": {
+            "bridge-power:utility": [
+              "bridge-power"
+            ]
+          }
+        }
+      },
+      "phases": [
+        {
+          "id": "bridge-power",
+          "label": "McCloud bridge generation"
+        }
+      ],
+      "add": [
+        {
+          "phase": "bridge-power",
+          "stage": "utility",
+          "mw": 366,
+          "source": "erock",
+          "basis": "Proposed bridge plant rating only; not additive to ultimate campus supply"
+        }
+      ],
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "homer-city": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Add up to 4500 MW planned generation, independently confirmed by developer and turbine supplier. Turbine deliveries do not equal energized capacity.",
+      "review": {
+        "utility": {
+          "basis": "generation",
+          "status": "planned",
+          "coverage": "complete",
+          "note": "Full-buildout generation rating per developer",
+          "points": {
+            "campus:utility": [
+              "campus"
+            ]
+          }
+        }
+      },
+      "add": [
+        {
+          "phase": "campus",
+          "stage": "utility",
+          "mw": 4500,
+          "source": "launch",
+          "basis": "Full-buildout generation rating per developer",
+          "estimated": true,
+          "qualifier": "Up to"
+        }
+      ],
+      "evidenceReview": "Primary-source text independently checked for the new or excluded claim; other existing evidence not exhaustively reverified."
+    },
+    "shippingport-phoenix": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Existing 2550 MW planned PJM delivery; not contracted critical IT and not live.",
+      "review": {
+        "utility": {
+          "basis": "utility_service",
+          "status": "planned",
+          "coverage": "complete",
+          "note": "Grid delivery target; not confirmed achieved",
+          "points": {
+            "plant:utility": [
+              "plant"
+            ]
+          }
+        }
+      },
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    },
+    "pennsylvania-digital-i": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Add 1350 MW planned utility capacity for all three campuses, independently confirmed by developer. Do not add individual 450 MW substations or cumulative 450/900/1350 milestones.",
+      "review": {
+        "utility": {
+          "basis": "utility_service",
+          "status": "planned",
+          "coverage": "complete",
+          "note": "Three-campus aggregate; future 1.8 GW expansion excluded",
+          "points": {
+            "campus:utility": [
+              "campus"
+            ]
+          }
+        }
+      },
+      "add": [
+        {
+          "phase": "campus",
+          "stage": "utility",
+          "mw": 1350,
+          "source": "plan",
+          "basis": "Three-campus aggregate; future 1.8 GW expansion excluded"
+        }
+      ],
+      "evidenceReview": "Primary-source text independently checked for the new or excluded claim; other existing evidence not exhaustively reverified."
+    },
+    "ports-technology-campus": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "Add 8024 MW-IT executed leases and separate 10000 MW gross load plan from November SEC amendment. 9200 MW generation supports gross demand and must not be added; conditional service agreements and RFS gates remain.",
+      "review": {
+        "contracted": {
+          "basis": "critical_it",
+          "status": "executed",
+          "coverage": "complete",
+          "note": "17 executed related-party OpenAI leases; RFS and grid approval conditions remain",
+          "points": {
+            "buildings-1-9:contracted": [
+              "buildings-1-9"
+            ],
+            "buildings-10-17:contracted": [
+              "buildings-10-17"
+            ]
+          }
+        },
+        "utility": {
+          "basis": "gross_load",
+          "status": "planned",
+          "coverage": "complete",
+          "note": "Gross campus load requirement; 9.2 GW generation and conditional utility service not additive",
+          "points": {
+            "campus:utility": [
+              "campus"
+            ]
+          }
+        },
+        "live": {
+          "basis": "critical_it",
+          "status": "operational",
+          "coverage": "complete",
+          "note": "Reported zero as of November 19, 2026 prospectus; not a current-day guarantee.",
+          "points": {
+            "campus:live": [
+              "campus"
+            ]
+          }
+        }
+      },
+      "sources": {
+        "sb-s1a-nov26": [
+          "SB Energy · November S-1/A, contracted portfolio and gross power load",
+          "https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm"
+        ]
+      },
+      "phases": [
+        {
+          "id": "buildings-1-9",
+          "label": "Buildings 1–9"
+        },
+        {
+          "id": "buildings-10-17",
+          "label": "Buildings 10–17"
+        }
+      ],
+      "add": [
+        {
+          "phase": "buildings-1-9",
+          "stage": "contracted",
+          "mw": 4248,
+          "source": "sb-s1a-nov26",
+          "basis": "Executed leases for buildings 1–9; critical IT",
+          "estimated": true
+        },
+        {
+          "phase": "buildings-10-17",
+          "stage": "contracted",
+          "mw": 3776,
+          "source": "sb-s1a-nov26",
+          "basis": "Executed leases for buildings 10–17; critical IT",
+          "estimated": true
+        },
+        {
+          "phase": "campus",
+          "stage": "utility",
+          "mw": 10000,
+          "source": "sb-s1a-nov26",
+          "basis": "Gross campus load requirement; 9.2 GW generation and conditional utility service not additive",
+          "estimated": true
+        },
+        {
+          "phase": "campus",
+          "stage": "live",
+          "mw": 0,
+          "source": "sb-s1a-nov26",
+          "basis": "No data center capacity in operation, per issuer November 19, 2026 prospectus; historical observation."
+        }
+      ],
+      "evidenceReview": "Primary-source text independently checked for the new or excluded claim; other existing evidence not exhaustively reverified."
+    },
+    "poolside-project-horizon": {
+      "notes": {
+        "contracted": "No comparable contracted MW in reviewed catalog; unknown, not zero.",
+        "utility": "No comparable utility MW in reviewed catalog; unknown, not zero.",
+        "energized": "No comparable energized MW in reviewed catalog; unknown, not zero.",
+        "live": "No comparable live MW in reviewed catalog; unknown, not zero."
+      },
+      "audit": "2 GW planned campus scale unspecified basis; no executed critical IT MW allocation or live capacity in catalog.",
+      "review": {},
+      "evidenceReview": "Existing catalog citations reviewed for classification; underlying original sources not all independently reopened."
+    }
+  }
+}

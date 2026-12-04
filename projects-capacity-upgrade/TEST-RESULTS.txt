@@ -1,0 +1,4 @@
+Re-run in local handoff container, 2026-12-04
+Command: node --test tests/project-capacity.test.cjs
+19 tests, 19 passed, 0 failed, 0 skipped.
+Full migration, repository validation, financial and all-skin browser regression remain pending in Codex. This is a rerun summary rather than the original ZIP's timing log.

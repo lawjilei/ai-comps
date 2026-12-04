@@ -1,0 +1,39 @@
+  function capacityChart(items, mode, tint, open) {
+    const result = engine.groups(items, mode);
+    const wrapper = node('div', 'portfolio-capacity-comparison');
+    const covered = items.length - result.missing.length;
+    wrapper.append(node('p', 'project-capacity-note', covered + ' / ' + items.length + ' with reviewed MW · ' + result.missing.length + ' unavailable. Groups have independent scales; do not sum across groups or stages.'));
+    for (const group of result.groups) {
+      const section = node('section','portfolio-capacity-group');
+      section.append(node('h4','',group.label));
+      const max = Math.max(1, Math.ceil(Math.max(...group.items.map(x=>x[mode].mw))/100)*100);
+      const chart = horizontal(group.items, {
+        max, unit:'MW', label:x=>x.project.name, quantity:x=>x[mode].mw,
+        color:x=>tint(x).color, note:x=>engine.capacityText(x[mode]),
+        action:(x,event)=>open(x.project.id,event.currentTarget)
+      });
+      // Evidence links are siblings, never nested inside a clickable bar button.
+      const rows = [...chart.querySelectorAll('.portfolio-horizontal-row')];
+      rows.forEach((row,i)=>{
+        const fact=group.items[i], v=fact[mode];
+        const evidence=node('div','portfolio-capacity-evidence');
+        evidence.append(node('small','',fact.project.name+' · '+v.basis+' · reviewed '+v.reviewedAsOf));
+        for(const id of v.sources) evidence.append(sourceLink(fact.project,id,true));
+        row.after(evidence);
+      });
+      section.append(chart); wrapper.append(section);
+    }
+    if(result.missing.length){
+      const details=node('details','portfolio-capacity-missing');
+      details.open = covered===0;
+      details.append(node('summary','',result.missing.length+' unavailable — not zero'));
+      for(const fact of result.missing){
+        const row=button(fact.project.name+' — '+(fact[mode]?.basis||'Not disclosed'),event=>open(fact.project.id,event.currentTarget));
+        row.className='research-button';row.dataset.projectSelect=fact.project.id;
+        const line=node('div');line.append(row);details.append(line);
+      }
+      wrapper.append(details);
+    }
+    if(!items.length) wrapper.append(empty());
+    return wrapper;
+  }
