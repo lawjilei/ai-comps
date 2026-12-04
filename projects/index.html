@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="../assets/hlj-brand.svg">
   <link rel="stylesheet" href="../assets/projects.css?v=delivery-intel-1">
   <link rel="stylesheet" href="../assets/project-schedule.css?v=delivery-intel-1">
-  <link rel="stylesheet" href="../assets/project-workspace.css?v=delivery-intel-1">
+  <link rel="stylesheet" href="../assets/project-workspace.css?v=switcher-1">
+  <link rel="stylesheet" href="../assets/dashboard-switcher.css?v=1">
   <link rel="stylesheet" href="../assets/ember-forge-2.css">
   <link rel="stylesheet" href="../assets/dashboard-mobile.css?v=projects-1">
   <link rel="stylesheet" href="../assets/dashboard-desktop.css?v=term2">
@@ -31,10 +32,11 @@
   <script src="../assets/company-logos.js?v=1" defer></script>
   <script src="../assets/projects.js?v=company-logos-1" defer></script>
   <script src="../assets/terminal-deal-rail.js?v=projects-1" defer></script>
+  <script src="../assets/dashboard-switcher.js?v=1" defer></script>
   <script src="../assets/dashboard-mobile.js?v=projects-1" defer></script>
   <script src="../assets/project-portfolio-charts.js?v=1" defer></script>
   <script src="../assets/deal-color-controls.js?v=projects-1" defer></script>
-  <script src="../assets/project-workspace.js?v=delivery-intel-1" defer></script>
+  <script src="../assets/project-workspace.js?v=switcher-1" defer></script>
 </head>
 <body class="project-dashboard" data-dashboard-entity="Projects">
   <a class="project-skip" href="#project-main">Skip to charts</a>
@@ -43,15 +45,8 @@
       <a class="terminal-brand" href="../" data-route="" aria-label="HLJ Capital Advisors home"><svg class="hlj-peak" aria-hidden="true" width="29" height="17" viewBox="0 0 340 199"><use href="../assets/hlj-brand.svg#mark"/></svg><strong>HLJ Capital Advisors</strong></a>
       <div class="skin-emblem" aria-hidden="true"></div>
       <div class="nav" id="nav">
-        <button type="button" aria-expanded="false" aria-controls="project-nav-menu"><svg class="hlj-peak" aria-hidden="true" width="29" height="17" viewBox="0 0 340 199"><use href="../assets/hlj-brand.svg#mark"/></svg><span class="dashboard-name">HLJ Capital Advisors<small class="dashboard-sector">Projects</small></span><span class="caret">▾</span></button>
-        <div class="nav-menu" id="project-nav-menu" hidden>
-          <a href="../" data-route="">Index</a>
-          <a href="../colo/" data-route="colo">Colocation</a>
-          <a href="../neocloud/" data-route="neocloud">Neocloud</a>
-          <a href="../btm-power/" data-route="btm-power">BTM Power</a>
-          <a href="./" data-route="projects" aria-current="page">Projects</a>
-          <a href="?view=timeline" data-route="projects" data-view="timeline">Portfolio timeline</a>
-        </div>
+        <button type="button" aria-expanded="false" aria-controls="project-nav-menu"><svg class="hlj-peak" aria-hidden="true" width="29" height="17" viewBox="0 0 340 199"><use href="../assets/hlj-brand.svg#mark"/></svg><span class="dashboard-name">HLJ Capital Advisors<small class="dashboard-sector">Projects</small></span><span class="caret">&#9660;</span></button>
+        <nav class="nav-menu" id="project-nav-menu" aria-label="Switch dashboard" hidden></nav>
       </div>
       <nav class="terminal-sectors" aria-label="Infrastructure sectors">
         <a href="../colo/" data-route="colo">Colocation</a>
