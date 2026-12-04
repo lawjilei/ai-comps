@@ -77,10 +77,15 @@
     byId("project-notice").textContent = message;
   }
 
+  const nav = byId("nav");
+  const navButton = nav.querySelector("button");
+  const navMenu = byId("project-nav-menu");
+  populateDashboardSwitcher(navMenu, "projects");
+
   function refreshLinks() {
     for (const anchor of document.querySelectorAll("[data-route]")) {
       const route = anchor.dataset.route;
-      anchor.href = data.urlFor(route, { view:anchor.dataset.view }, route ? density.value : "standard");
+      anchor.href = data.urlFor(route, {}, route ? density.value : "standard");
     }
     for (const anchor of document.querySelectorAll("a[data-comp-project]")) {
       anchor.href = data.compUrl(anchor.dataset.compProject, anchor.dataset.sector, anchor.dataset.compDeal);
@@ -104,10 +109,9 @@
   skin.addEventListener("change", ()=>applyDisplay("skinchange"));
   density.addEventListener("change", ()=>applyDisplay("densityhandover"));
 
-  const navButton = byId("nav").querySelector("button");
-  const navMenu = byId("project-nav-menu");
   function navOpen(open) {
     navButton.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("open", open);
     navMenu.hidden = !open;
   }
   navButton.addEventListener("click", ()=>navOpen(navMenu.hidden));
