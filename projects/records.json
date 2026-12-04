@@ -5,7 +5,7 @@
       "id": "beacon-point",
       "name": "Beacon Point",
       "location": "Nueces County, Texas",
-      "summary": "Two long-term Hut 8 data center leases share a utility energization program. Both phases have separate hall delivery targets.",
+      "summary": "Hut 8 is developing two leased AI factories at Beacon Point. Both rely on the campus interconnection with AEP Texas, with separate initial hall delivery targets.",
       "aliases": [
         "HUT",
         "NVIDIA DSX",
@@ -13,10 +13,34 @@
       ],
       "roles": [
         {
-          "role": "Data center developer",
+          "role": "Developer & lessor",
           "name": "Hut 8",
           "track": "shell",
+          "source": "q2-filing"
+        },
+        {
+          "role": "Tenant",
+          "name": "Undisclosed investment-grade tenant",
+          "track": "shell",
           "source": "phase2"
+        },
+        {
+          "role": "Electric utility",
+          "name": "AEP Texas",
+          "track": "power",
+          "source": "delivery-partners"
+        },
+        {
+          "role": "Engineering & construction management",
+          "name": "Jacobs",
+          "track": "shell",
+          "source": "delivery-partners"
+        },
+        {
+          "role": "Power & cooling systems",
+          "name": "Vertiv",
+          "track": "shell",
+          "source": "delivery-partners"
         },
         {
           "role": "Compute architecture",
@@ -76,7 +100,23 @@
         ],
         "progress": [
           "Hut 8 · Q2 2026 construction and energization targets",
-          "https://www.hut8.com/news-insights/press-releases/hut-8-reports-second-quarter-2026-results"
+          "https://www.sec.gov/Archives/edgar/data/1964789/000110465926090041/tm2621890d1_ex99-1.htm"
+        ],
+        "q2-filing": [
+          "Hut 8 · Q2 2026 Form 10-Q",
+          "https://www.sec.gov/Archives/edgar/data/1964789/000110465926090025/hut-20260630x10q.htm"
+        ],
+        "q3-filing": [
+          "Hut 8 · Q3 2026 earnings exhibit",
+          "https://www.sec.gov/Archives/edgar/data/1964789/000110465926122347/tm2628741d1_ex99-1.htm"
+        ],
+        "tdlr": [
+          "Texas TDLR · Beacon Point registration TABS2027000611",
+          "https://www.tdlr.texas.gov/TABS/Projects/TABS2027000611"
+        ],
+        "delivery-partners": [
+          "Hut 8 via PR Newswire · Beacon Point execution partners",
+          "https://www.prnewswire.com/news-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw-it-lease-302763484.html"
         ]
       },
       "links": [
@@ -107,7 +147,8 @@
           "title": "First 352 MW IT lease signed",
           "detail": "Hut 8 announces a 15-year lease for the first Beacon Point AI factory.",
           "source": "phase1",
-          "deal": "HUT Beacon Point 1"
+          "deal": "HUT Beacon Point 1",
+          "workstream": "commercial"
         },
         {
           "id": "lease-two",
@@ -118,7 +159,8 @@
           "title": "Second 352 MW IT lease signed",
           "detail": "The second 15-year lease completes campus commercialization as reported by Hut 8.",
           "source": "phase2",
-          "deal": "HUT Beacon Point 2"
+          "deal": "HUT Beacon Point 2",
+          "workstream": "commercial"
         },
         {
           "id": "energization",
@@ -129,7 +171,8 @@
           "title": "Initial utility energization",
           "detail": "Hut 8 is targeting initial campus and substation energization in Q1 2027.",
           "source": "progress",
-          "when": "Q1 2027"
+          "when": "Q1 2027",
+          "workstream": "energization"
         },
         {
           "id": "first-halls",
@@ -139,9 +182,10 @@
           "status": "target",
           "title": "First Phase 1 data halls",
           "detail": "The first phase has a separate initial data hall delivery target.",
-          "source": "progress",
+          "source": "q3-filing",
           "when": "Q3 2027",
-          "deal": "HUT Beacon Point 1"
+          "deal": "HUT Beacon Point 1",
+          "workstream": "shell"
         },
         {
           "id": "second-halls",
@@ -151,9 +195,106 @@
           "status": "target",
           "title": "First Phase 2 data halls",
           "detail": "Hut 8 expects initial Phase 2 hall delivery in Q2 2028.",
-          "source": "phase2",
+          "source": "q3-filing",
           "when": "Q2 2028",
-          "deal": "HUT Beacon Point 2"
+          "deal": "HUT Beacon Point 2",
+          "workstream": "shell"
+        },
+        {
+          "id": "site-control",
+          "phase": "phase-1",
+          "track": "shell",
+          "date": "2026-05-06",
+          "status": "reported",
+          "title": "Site control disclosed",
+          "detail": "Hut 8 reported that it had secured the site. The acquisition date was not given in this announcement.",
+          "source": "delivery-partners",
+          "workstream": "site"
+        },
+        {
+          "id": "utility-agreement",
+          "phase": "utility",
+          "track": "power",
+          "date": "2026-05-06",
+          "status": "reported",
+          "title": "AEP interconnection agreement disclosed",
+          "detail": "Hut 8 disclosed an executed interconnection agreement with AEP Texas covering 1,000 MW of utility capacity.",
+          "source": "delivery-partners",
+          "workstream": "power",
+          "chartLabel": "AEP interconnection agreement"
+        },
+        {
+          "id": "construction-funding",
+          "phase": "phase-1",
+          "track": "shell",
+          "date": "2026-06-09",
+          "status": "achieved",
+          "title": "$4.25B Phase 1 financing closed",
+          "detail": "Beacon Point DC issued senior secured notes to finance the first AI factory and related construction. This is the financing close date.",
+          "source": "q2-filing",
+          "workstream": "design",
+          "chartLabel": "$4.25B financing closed"
+        },
+        {
+          "id": "state-registration",
+          "phase": "phase-1",
+          "track": "shell",
+          "date": "2026-09-09",
+          "status": "reported",
+          "title": "TDLR building registration filed",
+          "detail": "Texas registered the new data center building and associated supporting structures under TABS2027000611. This is a project registration, distinct from a building permit or an energization approval.",
+          "source": "tdlr",
+          "workstream": "permits",
+          "chartLabel": "TDLR registration filed"
+        },
+        {
+          "id": "registered-building-window",
+          "phase": "phase-1",
+          "track": "shell",
+          "date": "2026-09-28",
+          "endDate": "2027-11-05",
+          "when": "Sep 28, 2026 – Nov 5, 2027",
+          "status": "target",
+          "title": "Registered building construction schedule",
+          "detail": "TDLR lists a planned start and completion for the registered building and associated structures. This registration scope differs from Hut 8’s initial hall delivery target.",
+          "source": "tdlr",
+          "workstream": "shell"
+        },
+        {
+          "id": "phase-one-civil",
+          "phase": "phase-1",
+          "track": "shell",
+          "date": "2026-11-04",
+          "status": "reported",
+          "title": "Phase 1 foundations and utilities underway",
+          "detail": "Hut 8 reported foundation and underground utility work for Phase 1 in its third-quarter update.",
+          "source": "q3-filing",
+          "workstream": "civil",
+          "chartLabel": "Phase 1 foundations & utilities"
+        },
+        {
+          "id": "phase-two-design",
+          "phase": "phase-2",
+          "track": "shell",
+          "date": "2026-11-04",
+          "status": "reported",
+          "title": "Phase 2 civil design advances",
+          "detail": "Hut 8 reported progress on Phase 2 civil design in its third-quarter update.",
+          "source": "q3-filing",
+          "workstream": "design",
+          "chartLabel": "Phase 2 civil design"
+        },
+        {
+          "id": "substation-construction",
+          "phase": "utility",
+          "track": "power",
+          "date": "2026-11-04",
+          "status": "reported",
+          "title": "Campus substation construction reported",
+          "detail": "The Q3 release reported that work had started on the campus substation. Initial energization remains a separate target.",
+          "source": "q3-filing",
+          "workstream": "power",
+          "chartLabel": "Substation construction"
         }
       ],
       "watch": "energization",
@@ -176,6 +317,17 @@
         {
           "phase": "phase-2",
           "label": "Compute service"
+        }
+      ],
+      "utilities": [
+        {
+          "name": "Campus interconnection",
+          "value": "1,000 MW",
+          "party": "AEP Texas",
+          "basis": "Contracted electric delivery capacity for the campus. This is separate from the 704 MW of contracted IT load.",
+          "status": "contracted",
+          "source": "delivery-partners",
+          "phase": "utility"
         }
       ]
     },
@@ -244,6 +396,10 @@
         "progress": [
           "IREN · Q1 FY27 construction update",
           "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm"
+        ],
+        "gpu-install": [
+          "IREN · Q3 FY26 results transcript",
+          "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000028/irentranscript.htm"
         ]
       },
       "links": [
@@ -265,7 +421,8 @@
           "title": "Microsoft AI cloud contract announced",
           "detail": "IREN agreed to provide Microsoft with dedicated GPU services at Childress over a five-year average term.",
           "source": "filing",
-          "deal": "IREN MSFT"
+          "deal": "IREN MSFT",
+          "workstream": "commercial"
         },
         {
           "id": "horizon-one-delivered",
@@ -276,7 +433,8 @@
           "title": "Horizon 1 delivered to Microsoft",
           "detail": "IREN announced delivery of the first 50 MW IT deployment with NVIDIA GB300 NVL72. This update covers Horizon 1 only.",
           "source": "delivery",
-          "deal": "IREN MSFT"
+          "deal": "IREN MSFT",
+          "workstream": "operations"
         },
         {
           "id": "later-horizons",
@@ -288,7 +446,8 @@
           "detail": "IREN’s annual filing targeted phased delivery in calendar Q4 2026. Contractual grace periods extend into early Q2 2027.",
           "source": "filing",
           "when": "Q4 2026",
-          "deal": "IREN MSFT"
+          "deal": "IREN MSFT",
+          "workstream": "operations"
         },
         {
           "id": "late-stage",
@@ -298,7 +457,20 @@
           "status": "achieved",
           "title": "Horizons 2–4 reach late-stage construction",
           "detail": "IREN’s November update reports late-stage construction for the remaining three facilities. Microsoft handover of those facilities is a separate milestone.",
-          "source": "progress"
+          "source": "progress",
+          "workstream": "shell"
+        },
+        {
+          "id": "horizon-gpu-installation",
+          "phase": "horizon-1",
+          "track": "compute",
+          "workstream": "it",
+          "date": "2026-05-01",
+          "when": "May 2026",
+          "status": "reported",
+          "title": "GB300 rack installation underway",
+          "detail": "IREN’s May results call described GB300 NVL72 installation in the Childress Horizon program ahead of Horizon 1 handover.",
+          "source": "gpu-install"
         }
       ],
       "watch": "later-horizons",
@@ -418,7 +590,8 @@
           "status": "achieved",
           "title": "Existing Duke service agreement assigned",
           "detail": "WhiteFiber’s filing identifies the electric service agreement for the facility at 805 Island Drive.",
-          "source": "filing"
+          "source": "filing",
+          "workstream": "power"
         },
         {
           "id": "nscale-lease",
@@ -429,7 +602,8 @@
           "title": "WhiteFiber discloses 10-year Nscale lease",
           "detail": "The initial agreement covers 40 MW of critical IT load for Nscale at the Madison facility.",
           "source": "lease",
-          "deal": "WYFI NC-1"
+          "deal": "WYFI NC-1",
+          "workstream": "commercial"
         },
         {
           "id": "madison-deployment",
@@ -440,7 +614,8 @@
           "title": "Nscale identifies Madison deployment",
           "detail": "Nscale disclosed financing for its Madison and Ward County deployments. Site-level colocation delivery and GPU commissioning are separate milestones.",
           "source": "nscale-madison",
-          "deal": "Nscale Hyperscaler NC-1"
+          "deal": "Nscale Hyperscaler NC-1",
+          "workstream": "it"
         },
         {
           "id": "first-capacity",
@@ -451,7 +626,8 @@
           "title": "First 20 MW placed in service",
           "detail": "WhiteFiber distinguishes the start of billing in August from actual facility service in September.",
           "source": "filing",
-          "deal": "WYFI NC-1"
+          "deal": "WYFI NC-1",
+          "workstream": "operations"
         },
         {
           "id": "all-capacity",
@@ -467,7 +643,8 @@
             "Approximately 35 MW on Nov 3",
             "All 40 MW by the quarterly filing"
           ],
-          "deal": "WYFI NC-1"
+          "deal": "WYFI NC-1",
+          "workstream": "operations"
         }
       ],
       "operations": [
@@ -566,6 +743,14 @@
         "partners": [
           "Hut 8 · Fluidstack and Anthropic partnership",
           "https://www.hut8.com/news-insights/press-releases/hut-8-announces-ai-infrastructure-partnership-with-anthropic-and-fluidstack"
+        ],
+        "campus-brief": [
+          "Louisiana Economic Development · River Bend development announcement",
+          "https://hf8d0vdx22d5pwzfubwk96che.js.wpenginepowered.com/news/hut-8-selects-southeast-louisiana-as-site-of-10-billion-artificial-intelligence-data-center"
+        ],
+        "q3-filing": [
+          "Hut 8 · Q3 2026 earnings exhibit",
+          "https://www.sec.gov/Archives/edgar/data/1964789/000110465926122347/tm2628741d1_ex99-1.htm"
         ]
       },
       "links": [
@@ -588,7 +773,8 @@
           "title": "Fluidstack anchor lease signed",
           "detail": "Hut 8 announced a 15-year agreement for 245 MW of IT capacity at River Bend.",
           "source": "lease",
-          "deal": "HUT River Bend"
+          "deal": "HUT River Bend",
+          "workstream": "commercial"
         },
         {
           "id": "compute-roles",
@@ -598,7 +784,8 @@
           "status": "announced",
           "title": "Fluidstack named as cluster operator",
           "detail": "The partnership pairs Fluidstack-operated compute clusters with Anthropic as the compute customer.",
-          "source": "partners"
+          "source": "partners",
+          "workstream": "commercial"
         },
         {
           "id": "electric-service",
@@ -608,7 +795,8 @@
           "status": "announced",
           "title": "Entergy utility power secured",
           "detail": "The lease announcement identifies 330 MW of initial utility capacity.",
-          "source": "lease"
+          "source": "lease",
+          "workstream": "power"
         },
         {
           "id": "commissioning",
@@ -620,7 +808,46 @@
           "detail": "Hut 8 targets commissioning of the first data hall in the second quarter. Additional halls were scheduled over the rest of 2027.",
           "source": "lease",
           "when": "Q2 2027",
-          "deal": "HUT River Bend"
+          "deal": "HUT River Bend",
+          "workstream": "commissioning"
+        },
+        {
+          "id": "works-underway",
+          "phase": "initial",
+          "track": "shell",
+          "workstream": "civil",
+          "date": "2025-12-17",
+          "status": "reported",
+          "title": "Site construction confirmed underway",
+          "detail": "Louisiana Economic Development stated that campus construction was underway at the time of the River Bend announcement.",
+          "source": "campus-brief"
+        },
+        {
+          "id": "structural-steel",
+          "phase": "initial",
+          "track": "shell",
+          "workstream": "shell",
+          "date": "2026-09-30",
+          "reported": "2026-11-04",
+          "when": "Q3 2026",
+          "status": "achieved",
+          "title": "Foundations and steel complete across four halls",
+          "chartLabel": "Four hall structures complete",
+          "detail": "Hut 8 reported completion of building foundations and structural steel across all four data halls during Q3. This is structural progress ahead of hall commissioning.",
+          "source": "q3-filing"
+        },
+        {
+          "id": "substation-energized",
+          "phase": "initial",
+          "track": "power",
+          "workstream": "energization",
+          "date": "2026-09-30",
+          "reported": "2026-11-04",
+          "when": "Q3 2026",
+          "status": "achieved",
+          "title": "Initial campus substation energization",
+          "detail": "Hut 8 reported that the campus substation began energization during Q3. It kept initial hall delivery in Q2 2027.",
+          "source": "q3-filing"
         }
       ],
       "watch": "commissioning",
@@ -765,7 +992,8 @@
           "title": "AIP orders 2 GW of generator sets",
           "detail": "Caterpillar and Boyd CAT identify Monarch as the project. The equipment order supports the initial phase, without an allocation to specific customers.",
           "source": "generators",
-          "deal": "Caterpillar / American Intelligence & Power (Monarch)"
+          "deal": "Caterpillar / American Intelligence & Power (Monarch)",
+          "workstream": "procurement"
         },
         {
           "id": "monarch-launch",
@@ -775,7 +1003,8 @@
           "status": "announced",
           "title": "Nscale announces Monarch acquisition",
           "detail": "The acquisition of AIPCorp brings the West Virginia campus and its power development program into Nscale.",
-          "source": "launch"
+          "source": "launch",
+          "workstream": "site"
         },
         {
           "id": "microsoft-loi",
@@ -785,7 +1014,8 @@
           "status": "conditional",
           "title": "Initial Microsoft letter of intent",
           "detail": "The original announcement described a 1.35 GW AI compute proposal. Later filings cover separate compute contracts.",
-          "source": "launch"
+          "source": "launch",
+          "workstream": "commercial"
         },
         {
           "id": "anthropic-agreements",
@@ -796,7 +1026,8 @@
           "title": "Anthropic GPU services agreements signed",
           "detail": "Nscale’s filing confirms dedicated Vera Rubin NVL72 infrastructure at Monarch. This is a separate customer deployment from Microsoft’s.",
           "source": "filing",
-          "deal": "Nscale Anthropic WV 460 MW"
+          "deal": "Nscale Anthropic WV 460 MW",
+          "workstream": "commercial"
         },
         {
           "id": "generator-deliveries",
@@ -809,7 +1040,8 @@
           "detail": "The purchase announcement schedules deliveries across this window. Individual delivery and generation commissioning dates have separate milestones.",
           "source": "generators",
           "deal": "Caterpillar / American Intelligence & Power (Monarch)",
-          "requires": "generator-order"
+          "requires": "generator-order",
+          "workstream": "procurement"
         }
       ],
       "operations": [
@@ -963,7 +1195,8 @@
           "status": "announced",
           "title": "Doña Ana County joins Stargate",
           "detail": "OpenAI and Oracle name the New Mexico site within their broader infrastructure expansion. Site-specific GPU counts and service dates are not included.",
-          "source": "stargate"
+          "source": "stargate",
+          "workstream": "site"
         },
         {
           "id": "bloom-selected",
@@ -974,7 +1207,8 @@
           "title": "Bloom fuel cells selected",
           "detail": "Oracle and BorderPlex announce up to 2.45 GW of installed fuel-cell capacity under Oracle’s broader Bloom partnership.",
           "source": "power",
-          "deal": "Bloom / Oracle Project Jupiter"
+          "deal": "Bloom / Oracle Project Jupiter",
+          "workstream": "procurement"
         },
         {
           "id": "campus-construction",
@@ -985,7 +1219,8 @@
           "title": "Campus construction confirmed underway",
           "detail": "Oracle says construction to date had been on the data center campus. The proposed microgrid occupies an adjacent site with its own air-permitting process.",
           "source": "permits",
-          "deal": "Stargate New Mexico (Project Jupiter)"
+          "deal": "Stargate New Mexico (Project Jupiter)",
+          "workstream": "civil"
         }
       ],
       "operations": [
@@ -1143,7 +1378,8 @@
           "title": "Southaven temporary power described in court filing",
           "detail": "The complaint identifies the Southaven plant and alleges that it supplies Colossus 2. It describes a distinct temporary installation and a separate permanent permit application.",
           "source": "complaint",
-          "deal": "xAI Southaven temporary turbines"
+          "deal": "xAI Southaven temporary turbines",
+          "workstream": "power"
         },
         {
           "id": "anthropic-agreement",
@@ -1154,7 +1390,8 @@
           "title": "Anthropic signs for Colossus 1 compute",
           "detail": "Anthropic says its agreement provides access to all Colossus 1 compute capacity, with more than 220,000 NVIDIA GPUs expected within the month.",
           "source": "anthropic",
-          "deal": "SpaceX Anthropic Colossus 1"
+          "deal": "SpaceX Anthropic Colossus 1",
+          "workstream": "commercial"
         },
         {
           "id": "anthropic-capacity-target",
@@ -1167,7 +1404,8 @@
           "detail": "Anthropic’s May 6 announcement expected access within the month. It gave a window, with no exact handover day.",
           "source": "anthropic",
           "deal": "SpaceX Anthropic Colossus 1",
-          "requires": "anthropic-agreement"
+          "requires": "anthropic-agreement",
+          "workstream": "operations"
         }
       ],
       "operations": [
@@ -1285,7 +1523,8 @@
           "title": "TensorWave build-to-suit lease signed",
           "detail": "The initial lease named TensorWave TEX1 as tenant and contemplated staged delivery.",
           "source": "lease",
-          "deal": "FRMI Matador 1"
+          "deal": "FRMI Matador 1",
+          "workstream": "commercial"
         },
         {
           "id": "power-framework",
@@ -1295,7 +1534,8 @@
           "status": "conditional",
           "title": "Hillcore generation framework signed",
           "detail": "The framework contemplates a separate gas, solar, and battery power center with Fermi as an anchor offtaker.",
-          "source": "filing"
+          "source": "filing",
+          "workstream": "power"
         },
         {
           "id": "hyperscaler-loi",
@@ -1305,7 +1545,8 @@
           "status": "conditional",
           "title": "Separate hyperscaler letter of intent",
           "detail": "Fermi disclosed a non-binding proposal to deliver around 600 MW of powered land to an unnamed investment-grade hyperscaler.",
-          "source": "filing"
+          "source": "filing",
+          "workstream": "commercial"
         },
         {
           "id": "lease-terminated",
@@ -1322,7 +1563,8 @@
             "Terminated, per November filing"
           ],
           "reported": "2026-11-12",
-          "deal": "FRMI Matador 1"
+          "deal": "FRMI Matador 1",
+          "workstream": "commercial"
         }
       ],
       "operations": [
@@ -1449,7 +1691,8 @@
           "detail": "Crusoe identifies June 2024 as the start of the original build at Lancium Clean Campus.",
           "source": "campus",
           "when": "Jun 2024",
-          "deal": "Stargate Abilene"
+          "deal": "Stargate Abilene",
+          "workstream": "shell"
         },
         {
           "id": "expansion-build",
@@ -1461,7 +1704,8 @@
           "detail": "Crusoe reports that work on six additional data center buildings began in March.",
           "source": "expansion",
           "when": "Mar 2025",
-          "deal": "Stargate Abilene"
+          "deal": "Stargate Abilene",
+          "workstream": "shell"
         },
         {
           "id": "early-workloads",
@@ -1472,7 +1716,8 @@
           "title": "Early OpenAI training and inference underway",
           "detail": "OpenAI says Oracle began delivering NVIDIA GB200 racks in June and early workloads had begun by its July update.",
           "source": "early-workloads",
-          "deal": "Stargate Abilene"
+          "deal": "Stargate Abilene",
+          "workstream": "operations"
         },
         {
           "id": "first-power",
@@ -1481,11 +1726,12 @@
           "date": "2025-06-30",
           "status": "achieved",
           "title": "First two buildings confirmed energized",
-          "detail": "Crusoe confirms the two original buildings energized within the first year of the build. The date shown is the date of the confirmation.",
+          "detail": "Crusoe reported that the two original buildings energized within the first year of the build. The September press release describes the earlier milestone without giving an exact day.",
           "source": "live",
           "deal": "Stargate Abilene",
           "when": "By Jun 2025",
-          "reported": "2025-09-30"
+          "reported": "2025-09-30",
+          "workstream": "energization"
         },
         {
           "id": "first-phase-live",
@@ -1496,7 +1742,8 @@
           "title": "Initial phase live on Oracle Cloud",
           "detail": "Crusoe confirms the flagship first phase is up and running on OCI.",
           "source": "live",
-          "deal": "Stargate Abilene"
+          "deal": "Stargate Abilene",
+          "workstream": "operations"
         },
         {
           "id": "completion-update",
@@ -1506,7 +1753,21 @@
           "status": "announced",
           "title": "Oracle describes campus as nearly complete",
           "detail": "Oracle’s November statement describes the campus as nearly complete and confirms it has already supported OpenAI training.",
-          "source": "update"
+          "source": "update",
+          "workstream": "shell"
+        },
+        {
+          "id": "first-racks",
+          "phase": "initial",
+          "track": "compute",
+          "date": "2025-06-01",
+          "when": "Jun 2025",
+          "status": "achieved",
+          "title": "Oracle begins delivering GB200 racks",
+          "detail": "OpenAI reported that Oracle started delivering the first NVIDIA GB200 racks in June, before the July disclosure of early workloads.",
+          "source": "early-workloads",
+          "deal": "Stargate Abilene",
+          "workstream": "it"
         }
       ],
       "operations": [
@@ -1637,7 +1898,8 @@
           "title": "Vantage unveils Frontier campus",
           "detail": "Vantage publishes a 1.4 GW campus plan in Shackelford County.",
           "source": "frontier",
-          "deal": "Stargate Shackelford (Vantage Frontier)"
+          "deal": "Stargate Shackelford (Vantage Frontier)",
+          "workstream": "site"
         },
         {
           "id": "stargate-site",
@@ -1648,7 +1910,8 @@
           "title": "OpenAI names Shackelford as a Stargate site",
           "detail": "OpenAI identifies Shackelford County as one of three additional sites under its Oracle expansion.",
           "source": "stargate",
-          "deal": "Stargate Shackelford (Vantage Frontier)"
+          "deal": "Stargate Shackelford (Vantage Frontier)",
+          "workstream": "site"
         },
         {
           "id": "portfolio-agreement",
@@ -1659,7 +1922,8 @@
           "title": "VoltaGrid announces multi-site Oracle power deal",
           "detail": "The 2.3 GW announced figure covers Oracle facilities across multiple sites. The plant-specific capacity is tracked in the state review.",
           "source": "portfolio",
-          "deal": "VoltaGrid / Oracle"
+          "deal": "VoltaGrid / Oracle",
+          "workstream": "power"
         },
         {
           "id": "plant-review",
@@ -1670,7 +1934,8 @@
           "title": "TCEQ technical review details ABI-1 expansion",
           "detail": "The state review names Vantage as a nearby power recipient and describes the expanded plant’s 2,582 MW baseload design.",
           "source": "review",
-          "deal": "VoltaGrid / Oracle"
+          "deal": "VoltaGrid / Oracle",
+          "workstream": "permits"
         },
         {
           "id": "permitting-update",
@@ -1680,7 +1945,8 @@
           "status": "achieved",
           "title": "Oracle reports the campus is fully permitted",
           "detail": "Oracle distinguishes the fully permitted Shackelford campus from its Abilene campus, which was described as nearly complete.",
-          "source": "update"
+          "source": "update",
+          "workstream": "permits"
         },
         {
           "id": "first-building",
@@ -1692,7 +1958,8 @@
           "title": "Vantage targets first building delivery",
           "detail": "Vantage scheduled initial building delivery in the second half of 2026. Oracle separately tracks hardware handover.",
           "source": "frontier",
-          "deal": "Stargate Shackelford (Vantage Frontier)"
+          "deal": "Stargate Shackelford (Vantage Frontier)",
+          "workstream": "shell"
         },
         {
           "id": "rack-handover",
@@ -1703,7 +1970,19 @@
           "title": "First Vera Rubin rack handover",
           "detail": "Oracle’s November 20 update targeted rack handover in the coming weeks. A handover is a hardware milestone ahead of service.",
           "source": "update",
-          "when": "Weeks after Nov 20, 2026"
+          "when": "Weeks after Nov 20, 2026",
+          "workstream": "it"
+        },
+        {
+          "id": "frontier-construction",
+          "phase": "frontier",
+          "track": "shell",
+          "workstream": "civil",
+          "date": "2025-08-19",
+          "status": "reported",
+          "title": "Frontier construction underway",
+          "detail": "When Vantage unveiled the campus, it reported that construction had already begun. The announcement did not give a groundbreaking date.",
+          "source": "frontier"
         }
       ],
       "operations": [
@@ -1850,7 +2129,8 @@
           "title": "First CoreWeave lease disclosed",
           "detail": "Galaxy announced a 15-year lease for the initial 133 MW of critical IT load.",
           "source": "phase2",
-          "deal": "GLXY Helios 1"
+          "deal": "GLXY Helios 1",
+          "workstream": "commercial"
         },
         {
           "id": "lease-two",
@@ -1861,7 +2141,8 @@
           "title": "CoreWeave exercises 260 MW expansion option",
           "detail": "The additional commitment brings the first two phases to approximately 393 MW of critical IT load.",
           "source": "phase2",
-          "deal": "GLXY Helios 2"
+          "deal": "GLXY Helios 2",
+          "workstream": "commercial"
         },
         {
           "id": "lease-three",
@@ -1872,7 +2153,8 @@
           "title": "CoreWeave exercises remaining 133 MW option",
           "detail": "Galaxy’s August financing announcement and later filing describe exercise of the remaining 133 MW option, separately from the January 2026 lease signing.",
           "source": "financing",
-          "deal": "GLXY Helios 3"
+          "deal": "GLXY Helios 3",
+          "workstream": "commercial"
         },
         {
           "id": "lease-three-signed",
@@ -1885,7 +2167,8 @@
           "detail": "Galaxy’s annual filing reports execution of the third-phase CoreWeave lease in January, following the prior option exercise.",
           "source": "lease-filing",
           "deal": "GLXY Helios 3",
-          "requires": "lease-three"
+          "requires": "lease-three",
+          "workstream": "commercial"
         },
         {
           "id": "phase-one-delivery",
@@ -1903,7 +2186,8 @@
             "Helios Phase I",
             "133 MW under lease",
             "133 MW delivered to CoreWeave by end of Q2 2026"
-          ]
+          ],
+          "workstream": "shell"
         },
         {
           "id": "phase-two-construction",
@@ -1914,7 +2198,8 @@
           "title": "Phase II buildings and substation underway",
           "detail": "Galaxy reports construction progressing on the two new buildings and their supporting substation.",
           "source": "update",
-          "deal": "GLXY Helios 2"
+          "deal": "GLXY Helios 2",
+          "workstream": "power"
         },
         {
           "id": "phase-two-target",
@@ -1926,7 +2211,8 @@
           "detail": "Galaxy’s third-quarter update schedules initial hall deliveries for the second quarter of 2027.",
           "source": "update",
           "when": "Q2 2027",
-          "deal": "GLXY Helios 2"
+          "deal": "GLXY Helios 2",
+          "workstream": "shell"
         },
         {
           "id": "phase-three-target",
@@ -1938,7 +2224,20 @@
           "title": "526 MW of critical IT load expected by 2028",
           "detail": "Galaxy’s annual filing identified 2028 as the timeframe for total contracted capacity. It did not give a separate commercial service date for the third phase.",
           "source": "lease-filing",
-          "deal": "GLXY Helios 3"
+          "deal": "GLXY Helios 3",
+          "workstream": "shell"
+        },
+        {
+          "id": "phase-two-sitework",
+          "phase": "phase-2",
+          "track": "shell",
+          "workstream": "civil",
+          "date": "2026-07-06",
+          "status": "reported",
+          "title": "Phase II civil and structural work advancing",
+          "detail": "Galaxy confirmed civil and structural work was underway for the 260 MW Phase II expansion.",
+          "source": "delivered",
+          "deal": "GLXY Helios 2"
         }
       ],
       "operations": [
@@ -2070,7 +2369,8 @@
           "title": "CoreWeave signs initial 250 MW of leases",
           "detail": "The initial leases cover the 100 MW first building and 150 MW second building at Ellendale.",
           "source": "filing",
-          "deal": "APLD PF1"
+          "deal": "APLD PF1",
+          "workstream": "commercial"
         },
         {
           "id": "third-lease",
@@ -2081,7 +2381,8 @@
           "title": "Third-building lease lifts campus to 400 MW",
           "detail": "The third lease commits a further 150 MW at Polaris Forge 1 to CoreWeave.",
           "source": "filing",
-          "deal": "APLD PF1"
+          "deal": "APLD PF1",
+          "workstream": "commercial"
         },
         {
           "id": "first-online",
@@ -2093,7 +2394,8 @@
           "detail": "Applied Digital’s filing states that the first building was completed and became operational in November.",
           "source": "filing",
           "when": "Nov 2025",
-          "deal": "APLD PF1"
+          "deal": "APLD PF1",
+          "workstream": "operations"
         },
         {
           "id": "second-partial",
@@ -2109,7 +2411,8 @@
             "Facility capacity online",
             "100 MW from first building",
             "175 MW after first 75 MW of second building"
-          ]
+          ],
+          "workstream": "operations"
         },
         {
           "id": "second-energized",
@@ -2119,7 +2422,8 @@
           "status": "reported",
           "title": "Second building shown as energized",
           "detail": "Applied Digital’s November presentation labels the second building’s 150 MW of critical IT capacity energized. That report is distinct from its October announcement of commercial service for 75 MW.",
-          "source": "november"
+          "source": "november",
+          "workstream": "energization"
         },
         {
           "id": "third-ready",
@@ -2131,7 +2435,8 @@
           "detail": "The November presentation shows the final 150 MW building under construction with a first-half 2027 target.",
           "source": "november",
           "when": "H1 2027",
-          "deal": "APLD PF1"
+          "deal": "APLD PF1",
+          "workstream": "shell"
         }
       ],
       "operations": [
@@ -2288,7 +2593,8 @@
           "title": "Louisiana PSC approves initial utility investments",
           "detail": "The approval covers three gas-fired plants and supporting transmission infrastructure for service to the campus.",
           "source": "approval",
-          "deal": "Entergy Louisiana / Meta Hyperion (first three plants)"
+          "deal": "Entergy Louisiana / Meta Hyperion (first three plants)",
+          "workstream": "power"
         },
         {
           "id": "jv",
@@ -2299,7 +2605,8 @@
           "title": "Meta and Blue Owl form Hyperion joint venture",
           "detail": "Meta says funds managed by Blue Owl and Meta will develop and own the campus through a joint venture.",
           "source": "venture",
-          "deal": "Meta Hyperion (Blue Owl JV)"
+          "deal": "Meta Hyperion (Blue Owl JV)",
+          "workstream": "commercial"
         },
         {
           "id": "construction",
@@ -2310,7 +2617,8 @@
           "title": "Hyperion site construction underway",
           "detail": "Meta reports civil work and contracts for the Richland Parish data center in its first-year update.",
           "source": "civil",
-          "when": "Dec 2025"
+          "when": "Dec 2025",
+          "workstream": "civil"
         },
         {
           "id": "utility-expansion",
@@ -2321,7 +2629,8 @@
           "title": "Entergy announces proposal for seven more plants",
           "detail": "The additional power and transmission facilities form a separate grid investment program for the campus expansion.",
           "source": "proposal",
-          "deal": "Entergy Louisiana / Meta Hyperion (expanded to 10 plants)"
+          "deal": "Entergy Louisiana / Meta Hyperion (expanded to 10 plants)",
+          "workstream": "power"
         },
         {
           "id": "expansion-docket",
@@ -2333,7 +2642,8 @@
           "title": "Louisiana PSC holds expansion hearing",
           "detail": "Entergy reports that the hearing took place in October. The seven-plant certification request is docket U-37882.",
           "source": "docket",
-          "requires": "utility-expansion"
+          "requires": "utility-expansion",
+          "workstream": "permits"
         },
         {
           "id": "expansion-decision",
@@ -2345,7 +2655,8 @@
           "title": "Expansion decision expected",
           "detail": "Entergy’s quarterly filing expects a Louisiana PSC decision in December after the October hearing. A filed settlement recommends certification.",
           "source": "entergy-10q",
-          "requires": "expansion-docket"
+          "requires": "expansion-docket",
+          "workstream": "permits"
         },
         {
           "id": "plant-window",
@@ -2357,7 +2668,8 @@
           "detail": "Entergy’s initial project plan gives a 2028–29 start window for the first three generators. This window concerns utility generation.",
           "source": "timing",
           "when": "2028–29",
-          "requires": "grid-approval"
+          "requires": "grid-approval",
+          "workstream": "energization"
         },
         {
           "id": "expansion-plant-window",
@@ -2369,7 +2681,8 @@
           "title": "Proposed generators have estimated in-service dates",
           "detail": "Entergy’s filing estimates staggered service dates in 2030 and 2031 for the seven additional units. Construction requires PSC approval.",
           "source": "entergy-10q",
-          "requires": "expansion-decision"
+          "requires": "expansion-decision",
+          "workstream": "energization"
         }
       ],
       "operations": [
@@ -2529,7 +2842,8 @@
           "title": "AWS announces Northern Indiana data center campus",
           "detail": "Indiana and AWS announced the St. Joseph County campus investment in April 2024.",
           "source": "indiana",
-          "deal": "Amazon Project Rainier"
+          "deal": "Amazon Project Rainier",
+          "workstream": "site"
         },
         {
           "id": "rainier-live",
@@ -2540,7 +2854,8 @@
           "title": "AWS reports Project Rainier fully operational",
           "detail": "AWS identifies St. Joseph County as one site and says the Rainier cluster is fully operational by its October update.",
           "source": "launch",
-          "deal": "Amazon Project Rainier"
+          "deal": "Amazon Project Rainier",
+          "workstream": "operations"
         },
         {
           "id": "cluster-scale",
@@ -2550,7 +2865,8 @@
           "status": "reported",
           "title": "Amazon reports 500,000+ Trainium2 chips in operation",
           "detail": "Amazon says Anthropic is using Rainier to train Claude. The chip count is cluster-wide.",
-          "source": "earnings"
+          "source": "earnings",
+          "workstream": "operations"
         }
       ],
       "operations": [
@@ -2664,7 +2980,8 @@
           "status": "announced",
           "title": "OpenAI names Saline under Oracle expansion",
           "detail": "Related Digital is the campus developer for the Michigan site.",
-          "source": "launch"
+          "source": "launch",
+          "workstream": "site"
         },
         {
           "id": "utility-approval",
@@ -2674,7 +2991,8 @@
           "status": "conditional",
           "title": "MPSC conditionally approves DTE contracts",
           "detail": "The orders cover utility service and supporting arrangements for the Saline development.",
-          "source": "appeal"
+          "source": "appeal",
+          "workstream": "power"
         },
         {
           "id": "storage-contracts",
@@ -2684,7 +3002,8 @@
           "status": "achieved",
           "title": "MPSC approves DTE storage contracts",
           "detail": "Three of the approved contracts support the Saline Township data center.",
-          "source": "storage"
+          "source": "storage",
+          "workstream": "power"
         },
         {
           "id": "groundbreaking",
@@ -2694,7 +3013,8 @@
           "status": "achieved",
           "title": "The Barn groundbreaking announced",
           "detail": "OpenAI, Oracle and Related Digital marked the start of construction at the Washtenaw County campus.",
-          "source": "ground"
+          "source": "ground",
+          "workstream": "civil"
         },
         {
           "id": "appeal-brief",
@@ -2704,7 +3024,8 @@
           "status": "reported",
           "title": "Attorney General briefs utility appeal",
           "detail": "The state Attorney General appealed the conditional electricity-contract approval.",
-          "source": "appeal"
+          "source": "appeal",
+          "workstream": "permits"
         }
       ],
       "operations": [
@@ -2847,7 +3168,8 @@
           "status": "achieved",
           "title": "Plan Commission approves the site design",
           "detail": "City materials describe the local design decision separately from utility and environmental reviews.",
-          "source": "city"
+          "source": "city",
+          "workstream": "permits"
         },
         {
           "id": "stargate-wisconsin",
@@ -2857,7 +3179,8 @@
           "status": "announced",
           "title": "OpenAI identifies Wisconsin site",
           "detail": "The Stargate update names Wisconsin and Vantage as the development partner to Oracle.",
-          "source": "launch"
+          "source": "launch",
+          "workstream": "site"
         },
         {
           "id": "environmental-summary",
@@ -2867,7 +3190,8 @@
           "status": "reported",
           "title": "Wisconsin DNR releases environmental summary",
           "detail": "The state repository tracks separate decisions for the campus.",
-          "source": "dnr"
+          "source": "dnr",
+          "workstream": "permits"
         },
         {
           "id": "water-main-filing",
@@ -2878,7 +3202,8 @@
           "title": "Water utility files main extension application",
           "detail": "The city proposes a new main to serve the Vantage site.",
           "source": "water-main",
-          "when": "Jul 2026"
+          "when": "Jul 2026",
+          "workstream": "permits"
         }
       ],
       "operations": [
@@ -3012,7 +3337,8 @@
           "status": "announced",
           "title": "OpenAI names Milam County site",
           "detail": "The Stargate expansion identifies SB Energy as the powered infrastructure partner.",
-          "source": "launch"
+          "source": "launch",
+          "workstream": "site"
         },
         {
           "id": "operator",
@@ -3022,7 +3348,8 @@
           "status": "announced",
           "title": "OpenAI selects SB Energy to build and operate",
           "detail": "The issuer describes a 1.2 GW data center development in Milam County.",
-          "source": "sb"
+          "source": "sb",
+          "workstream": "commercial"
         },
         {
           "id": "power-plan",
@@ -3032,7 +3359,8 @@
           "status": "announced",
           "title": "Generation and storage plan outlined",
           "detail": "OpenAI says its partner intends to fund and build new energy resources for most of the campus load.",
-          "source": "power"
+          "source": "power",
+          "workstream": "power"
         }
       ],
       "operations": [
@@ -3142,7 +3470,8 @@
           "status": "achieved",
           "title": "Cameron County issues worksite permit",
           "detail": "The notice covers site work and identifies the physical location near Harlingen.",
-          "source": "permit"
+          "source": "permit",
+          "workstream": "permits"
         },
         {
           "id": "construction",
@@ -3152,7 +3481,8 @@
           "status": "achieved",
           "title": "Fluidstack announces first-phase construction",
           "detail": "Fluidstack describes its $4 billion first phase with planned capacity of up to 1.5 GW.",
-          "source": "build"
+          "source": "build",
+          "workstream": "civil"
         }
       ],
       "operations": [
@@ -3272,7 +3602,8 @@
           "status": "achieved",
           "title": "Meta announces El Paso groundbreaking",
           "detail": "Meta describes its campus design and work with El Paso Electric for added energy capacity.",
-          "source": "ground"
+          "source": "ground",
+          "workstream": "civil"
         },
         {
           "id": "ownership",
@@ -3282,7 +3613,8 @@
           "status": "announced",
           "title": "Meta announces BlackRock venture",
           "detail": "Meta will lease the campus from the venture for its own use.",
-          "source": "venture"
+          "source": "venture",
+          "workstream": "commercial"
         },
         {
           "id": "first-delivery",
@@ -3293,7 +3625,8 @@
           "title": "Venture expects initial capacity online",
           "detail": "Meta’s venture announcement targets bringing the first capacity online in 2028.",
           "source": "venture",
-          "when": "2028"
+          "when": "2028",
+          "workstream": "operations"
         }
       ],
       "operations": [
@@ -3444,7 +3777,8 @@
           "status": "announced",
           "title": "Gas and AI campus redevelopment announced",
           "detail": "Homer City and Kiewit outline a gas power project supporting a new data center campus.",
-          "source": "launch"
+          "source": "launch",
+          "workstream": "site"
         },
         {
           "id": "air-approval",
@@ -3454,7 +3788,8 @@
           "status": "achieved",
           "title": "Pennsylvania issues air plan approval",
           "detail": "The DEP posts final approval 32-00457A for Homer City Generation.",
-          "source": "dep"
+          "source": "dep",
+          "workstream": "permits"
         },
         {
           "id": "first-turbines",
@@ -3465,7 +3800,8 @@
           "title": "First two GE Vernova turbines delivered",
           "detail": "The owner confirms receipt of the first two 7HA.02 units, with five more to follow.",
           "source": "turbines",
-          "when": "Nov 2026"
+          "when": "Nov 2026",
+          "workstream": "procurement"
         },
         {
           "id": "discharge-permit",
@@ -3475,7 +3811,8 @@
           "status": "achieved",
           "title": "DEP issues final discharge permit amendment",
           "detail": "The state publishes the final NPDES permit and response to comments.",
-          "source": "dep"
+          "source": "dep",
+          "workstream": "permits"
         },
         {
           "id": "first-power",
@@ -3487,7 +3824,8 @@
           "detail": "The developer’s turbine delivery update targets first power in early 2028.",
           "source": "turbines",
           "when": "Early 2028",
-          "requires": "air-approval"
+          "requires": "air-approval",
+          "workstream": "energization"
         }
       ],
       "operations": [
@@ -3606,7 +3944,8 @@
           "status": "reported",
           "title": "Aligned files construction commencement notice",
           "detail": "Pennsylvania identifies Aligned’s Project Phoenix and records its site parcels.",
-          "source": "notice"
+          "source": "notice",
+          "workstream": "civil"
         },
         {
           "id": "air-hearing",
@@ -3616,7 +3955,8 @@
           "status": "target",
           "title": "Air approval hearing scheduled",
           "detail": "Pennsylvania DEP scheduled testimony on the proposed air quality plan approval for Aligned.",
-          "source": "dep"
+          "source": "dep",
+          "workstream": "permits"
         },
         {
           "id": "grid-target",
@@ -3627,7 +3967,8 @@
           "title": "PJM interconnection target",
           "detail": "Frontier describes a target for long-term power plant operations and PJM interconnection.",
           "source": "power",
-          "when": "2029"
+          "when": "2029",
+          "workstream": "power"
         }
       ],
       "operations": [
@@ -3743,7 +4084,8 @@
           "status": "announced",
           "title": "PowerHouse and PDCP announce joint venture",
           "detail": "The partners announced three hyperscale campuses with 1.35 GW of planned capacity.",
-          "source": "jv"
+          "source": "jv",
+          "workstream": "commercial"
         },
         {
           "id": "sewage-review",
@@ -3753,7 +4095,8 @@
           "status": "reported",
           "title": "Township reviews Phase 2 sewage planning",
           "detail": "Local planning minutes cover the sewage facilities module and discuss allocation, cooling design and discharge.",
-          "source": "minutes"
+          "source": "minutes",
+          "workstream": "permits"
         }
       ],
       "operations": [
@@ -3874,7 +4217,8 @@
           "status": "reported",
           "title": "DOE documents initial land lease proposal",
           "detail": "The Batch 1 land lease concerns 189 acres at the former Portsmouth site.",
-          "source": "land"
+          "source": "land",
+          "workstream": "site"
         },
         {
           "id": "doe-plan",
@@ -3884,7 +4228,8 @@
           "status": "announced",
           "title": "DOE announces PORTS Technology Campus",
           "detail": "The announced development plan targets 10 GW at full buildout.",
-          "source": "doe"
+          "source": "doe",
+          "workstream": "site"
         },
         {
           "id": "grid-plan",
@@ -3894,7 +4239,8 @@
           "status": "announced",
           "title": "AEP Ohio describes transmission infrastructure plan",
           "detail": "AEP Ohio describes planned grid investment associated with the Portsmouth campus.",
-          "source": "grid"
+          "source": "grid",
+          "workstream": "power"
         },
         {
           "id": "site-assessment",
@@ -3904,7 +4250,8 @@
           "status": "reported",
           "title": "DOE issues environmental assessment determination",
           "detail": "The categorical exclusion concerns site assessment activities for Batch 1.",
-          "source": "esa"
+          "source": "esa",
+          "workstream": "permits"
         }
       ],
       "operations": [
@@ -4009,7 +4356,8 @@
           "status": "announced",
           "title": "CoreWeave identifies Poolside’s 2 GW campus plan",
           "detail": "The issuer names Project Horizon as Poolside’s planned West Texas development.",
-          "source": "cloud"
+          "source": "cloud",
+          "workstream": "site"
         },
         {
           "id": "planned-services",
@@ -4019,7 +4367,8 @@
           "status": "announced",
           "title": "CoreWeave outlines services for Horizon",
           "detail": "The release describes future services for the campus separately from the GPU cluster under the announced agreement.",
-          "source": "cloud"
+          "source": "cloud",
+          "workstream": "commercial"
         }
       ],
       "operations": [
