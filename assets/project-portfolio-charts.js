@@ -1,5 +1,6 @@
 (() => {
-  const { node, button, eventDate } = window.projectProfile;
+  const { node, button, eventDate, sourceLink } = window.projectProfile;
+  const engine = window.projectCapacity;
   const data = window.projectRecords;
   const schedule = window.projectSchedule;
   const stages = {
@@ -14,61 +15,12 @@
     Wisconsin: "WI", Pennsylvania: "PA", Ohio: "OH"
   };
   const stageColors = Object.fromEntries(Object.keys(stages).map((value, index) => [value, "var(--project-series-" + (index + 1) + ")"]));
-  const capacityLabels = {
-    it: {
-      "Design capacity": "Design",
-      "Initial lease": "Contracted",
-      "Anchor lease": "Contracted",
-      "CoreWeave commitment": "Contracted",
-      "Total contracted": "Contracted"
-    },
-    power: {
-      "Phase 2 power basis": "Utility, Phase 2",
-      "Utility capacity": "Utility",
-      "Initial generator order": "Equipment ordered",
-      "Fuel cells": "Generation target",
-      "Campus power plan": "Power plan",
-      "ABI-1 design": "Generation design",
-      "Initial substation": "Substation",
-      "Additional generation proposed": "Proposed generation",
-      "Generation design": "Generation design"
-    }
-  };
-  const utilityLabels = {
-    "Campus interconnection": "Contracted utility",
-    "Electric service": "Contracted utility",
-    "Firm PJM power delivery plan": "Grid delivery target",
-    "McCloud bridge generation": "Proposed bridge generation",
-    "Proposed natural gas generation": "Proposed generation"
-  };
   const yearFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
   const formatMW = mw => yearFormat.format(mw) + " MW";
   const quarter = value => value.slice(0, 4) + "-Q" + Math.ceil(Number(value.slice(5, 7)) / 3);
   const quarterLabel = value => value.slice(5) + " " + value.slice(0, 4);
 
-  function capacity(project, track) {
-    const labels = capacityLabels[track];
-    if (project.id === "beacon-point" && track === "it") {
-      const leases = project.metrics.filter(item => ["Phase 1 lease", "Phase 2 lease"].includes(item.label));
-      if (leases.length === 2 && leases.every(item => /^\d+ MW$/.test(item.value))) {
-        return { mw: leases.reduce((sum, item) => sum + Number.parseInt(item.value, 10), 0),
-          basis: "Contracted across two phases", sources: leases.map(item => item.source), prefix: "", suffix: "" };
-      }
-    }
-    const utility = track === "power" && project.utilities?.find(item => item.value && Object.hasOwn(utilityLabels, item.name));
-    const value = utility || project.metrics.find(item => Object.hasOwn(labels, item.label));
-    if (!value) return null;
-    const matched = /^(?:(Up to |~))?([\d,.]+)(?: × ([\d,.]+))?(\+)? (GW|MW)$/.exec(value.value);
-    if (!matched) return null;
-    const [, prefix, raw, factor, suffix, units] = matched;
-    const mw = Number(raw.replaceAll(",", "")) * Number((factor || "1").replaceAll(",", "")) * (units === "GW" ? 1000 : 1);
-    return { mw, basis: utility ? utilityLabels[utility.name] : labels[value.label], sources: [value.source], prefix: prefix?.trim() || "", suffix: suffix || "" };
-  }
-
-  function capacityText(value) {
-    if (!value) return "—";
-    return [value.prefix === "~" ? "~" : value.prefix && value.prefix + " ", formatMW(value.mw).replace(" MW", value.suffix + " MW")].filter(Boolean).join("");
-  }
+  const capacityText = engine.capacityText;
 
   function buildFacts(project, asOf) {
     const listed = project.milestones.filter(item => item.status !== "target" && (item.reported || item.date) <= asOf)
@@ -89,7 +41,7 @@
     return {
       project, first: listed[0], latest: listed.at(-1), stage, states, tracks, lead, approvals, future,
       watch: data.target(project) || targets[0],
-      it: capacity(project, "it"), power: capacity(project, "power"),
+      ...engine.facts(project, asOf),
       developer: party(/developer|development partner|campus partner|campus owner|colocation provider|campus.*operator/i),
       tenant: party(/tenant|customer/i),
       provider: party(/(?:electric utility|utility$|utility partner|power infrastructure|generation developer|transmission partner|fuel-cell supplier)/i)
@@ -161,7 +113,7 @@
     return frame;
   }
 
-  function horizontal(items, { max, emptyText, unit, quantity, label, color, note, action }) {
+  function horizontal(items, { max, emptyText, unit, quantity, label, color, note, formattedValue, action }) {
     if (!items.length) return node("p","portfolio-chart-empty", emptyText || "No matching records for this chart.");
     const chart = node("div", "portfolio-horizontal");
     const grid = node("div", "portfolio-scale");
@@ -176,29 +128,81 @@
       const track = node("span","portfolio-htrack");
       const value = quantity(item);
       const bar = node("span","portfolio-hbar");
+      if (value === 0) bar.dataset.zero = "";
       bar.style.setProperty("--size", Math.min(100, value / max * 100) + "%");
       bar.style.setProperty("--series", color(item));
       track.append(bar);
-      const text = node("span","portfolio-hvalue", yearFormat.format(value));
+      const displayed = formattedValue ? formattedValue(item) : yearFormat.format(value);
+      const text = node("span","portfolio-hvalue", displayed);
       const basis = note?.(item);
       if (basis) text.append(node("small","",basis));
       row.append(name, track, text);
-      row.title = label(item) + " · " + yearFormat.format(value) + (unit ? " " + unit : "") + (basis ? " · " + basis : "");
+      row.title = label(item) + " · " + displayed + (unit && !formattedValue ? " " + unit : "") + (basis ? " · " + basis : "");
       chart.append(row);
     }
     return chart;
   }
 
   function capacityChart(items, mode, tint, open) {
-    const ranked = items.filter(item=>item[mode]).sort((a,b)=>b[mode].mw-a[mode].mw);
-    const capMax = Math.max(100, Math.ceil((ranked[0]?.[mode].mw || 0) / 200) * 200);
-    const chart = horizontal(ranked, {
-      max: capMax, unit: "MW", label: item=>item.project.name, quantity: item=>item[mode].mw,
-      color: item=>tint(item).color, note: item=>[item[mode].prefix || (item[mode].suffix && "At least"), item[mode].basis].filter(Boolean).join(" · "),
-      action: (item, event)=>open(item.project.id, event.currentTarget),
-      emptyText: "No comparable " + (mode==="it" ? "IT load" : "power") + " figures for these projects."
-    });
-    return chart;
+    const result = engine.groups(items, mode);
+    const wrapper = node("div", "portfolio-capacity-comparison");
+    const covered = items.length - result.missing.length;
+    const summary = node("div", "portfolio-capacity-summary");
+    summary.append(node("strong", "", covered + " of " + items.length + " with reviewed MW"),
+      node("span", "", result.missing.length + " unavailable"));
+    wrapper.append(summary, node("p", "project-capacity-note", "Each group has its own MW scale. Compare within a group."));
+    for (const group of result.groups) {
+      const section = node("section", "portfolio-capacity-group");
+      const max = Math.max(1, Math.ceil(Math.max(...group.items.map(x=>x[mode].mw))/100)*100);
+      const heading = node("header", "portfolio-capacity-group-head");
+      heading.append(node("h4", "", group.label.split(" / ").join(" · ")),
+        node("span", "", max === 1 ? "Zero disclosed" : "0–" + yearFormat.format(max) + " MW"));
+      section.append(heading);
+      const chart = horizontal(group.items, {
+        max, unit:"MW", label:x=>x.project.name, quantity:x=>x[mode].mw,
+        color:x=>tint(x).color, formattedValue:x=>engine.capacityText(x[mode]),
+        action:(x,event)=>open(x.project.id,event.currentTarget)
+      });
+      const scale = chart.querySelector(".portfolio-scale");
+      if (max === 1) scale.remove();
+      else {
+        const ticks = node("div", "portfolio-capacity-ticks");
+        ticks.append(...scale.children);
+        scale.append(ticks);
+      }
+      // Evidence links are siblings, never nested inside a clickable bar button.
+      const rows = [...chart.querySelectorAll('.portfolio-horizontal-row')];
+      rows.forEach((row,i)=>{
+        const fact=group.items[i], v=fact[mode];
+        const evidence=node("div","portfolio-capacity-evidence");
+        evidence.append(node("small", "", v.note));
+        for (const [index,id] of v.sources.entries()) {
+          const citation = sourceLink(fact.project,id,true);
+          if (v.sources.length > 1) citation.firstChild.textContent = "Source " + (index + 1);
+          evidence.append(citation);
+        }
+        row.after(evidence);
+      });
+      section.append(chart); wrapper.append(section);
+    }
+    if(result.missing.length){
+      const details=node("details", "portfolio-capacity-missing");
+      details.open = covered===0;
+      details.append(node("summary", "", "Show " + result.missing.length + " projects without a reviewed figure"));
+      const list=node("ul", "portfolio-capacity-missing-list");
+      for (const fact of result.missing) {
+        const row=button(fact.project.name,event=>open(fact.project.id,event.currentTarget));
+        row.className="research-button";
+        row.dataset.projectSelect=fact.project.id;
+        const line=node("li");
+        line.append(row, node("span", "", fact[mode].basis));
+        list.append(line);
+      }
+      details.append(list);
+      wrapper.append(details);
+    }
+    if(!items.length) wrapper.append(empty());
+    return wrapper;
   }
 
   function breakdown(items, mode, filter, stateColors) {

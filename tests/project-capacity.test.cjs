@@ -1,0 +1,26 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+const C=require('../assets/project-capacity.js');const asOf='2026-12-03';
+const point=(phase,stage,mw,extra={})=>({phase,stage,mw,source:'s',basis:'Explicit source basis',...extra});
+function project(points,stage='contracted',basis='critical_it',status='executed',coverage='complete'){
+ return {id:'p',name:'Project',sources:{s:['Source','https://example.com/source']},phases:[...new Set(points.map(p=>p.phase))].map(id=>({id})),capacityStages:points,capacityReview:{[stage]:{basis,status,coverage,note:'Explicit disjoint scope',reviewedAsOf:asOf,points:points.filter(p=>p.stage===stage).map(p=>({key:p.phase+':'+p.stage,scope:[p.phase],fingerprint:C.fingerprint(p)}))}}};
+}
+const sum=(p,s='contracted',d=asOf)=>C.summarize(p,s,d);
+test('Beacon: sum two disjoint phase leases, not legacy campus utility',()=>{let p=project([point('a','contracted',352),point('b','contracted',352)]);p.metrics=[{label:'Total contracted',value:'704 MW'},{label:'Utility capacity',value:'1 GW'}];assert.equal(sum(p).mw,704);assert.equal(sum(p,'utility').mw,null);});
+test('Helios: independent stages; no implicit conversion',()=>{let p=project([point('a','contracted',133),point('b','contracted',260),point('c','contracted',133),point('a','live',133)]);assert.equal(sum(p).mw,526);assert.equal(sum(p,'live').mw,null);});
+test('no design/LOI/legacy fallback',()=>{let p=project([]);p.metrics=[{label:'Design capacity',value:'4 × 50 MW'}];assert.equal(sum(p).mw,null);});
+test('missing and explicit zero remain different',()=>{let p=project([point('a','live',0)],'live','critical_it','operational');assert.equal(sum(p,'live').mw,0);assert.equal(C.capacityText(sum(p,'live')),'0 MW');assert.equal(C.capacityText(sum(p)),'—');});
+test('duplicate phase-stage fails closed',()=>{let p=project([point('a','contracted',100)]);p.capacityStages.push({...p.capacityStages[0]});assert.equal(sum(p).mw,null);});
+test('unreviewed campus total fails closed instead of double counting',()=>{let p=project([point('a','contracted',100),point('b','contracted',150)]);p.capacityStages.push(point('campus','contracted',250));assert.equal(sum(p).mw,null);});
+test('overlapping coverage tokens fail closed',()=>{let p=project([point('campus','contracted',250),point('a','contracted',100)]);p.capacityReview.contracted.points[0].scope=['a','b'];assert.equal(sum(p).mw,null);});
+test('changed amount invalidates prior review',()=>{let p=project([point('a','contracted',100)]);p.capacityStages[0].mw=120;assert.equal(sum(p).mw,null);});
+test('unknown citation or invalid URL blocked',()=>{let p=project([point('a','contracted',100)]);delete p.sources.s;assert.equal(sum(p).mw,null);p.sources.s=['source','javascript:alert(1)'];assert.equal(sum(p).mw,null);});
+test('future review cannot leak into earlier cutoff',()=>{let p=project([point('a','contracted',100)]);assert.equal(sum(p,'contracted','2026-12-02').mw,null);});
+test('generation not accepted as contracted critical IT',()=>{let p=project([point('a','contracted',100)],'contracted','generation');assert.equal(sum(p).mw,null);});
+test('generation planned does not become achieved energized',()=>{let p=project([point('a','utility',2450,{qualifier:'Up to',estimated:true})],'utility','generation','planned');assert.equal(sum(p,'energized').mw,null);assert.equal(C.capacityText(sum(p,'utility')),'Up to 2,450 MW');});
+test('separate groups for energized gross and energized IT',()=>{let a=project([point('a','energized',200)],'energized','energized_gross','achieved');let b=project([point('b','energized',150)],'energized','energized_it','achieved');const g=C.groups([a,b].map(project=>({project,...C.facts(project,asOf)})),'energized');assert.equal(g.groups.length,2);});
+test('mixed upper/lower bounds cannot sum',()=>{let p=project([point('a','contracted',100,{qualifier:'Up to'}),point('b','contracted',50,{qualifier:'At least'})]);assert.equal(sum(p).mw,null);});
+test('partial gross upper bound explicitly labeled',()=>{let p=project([point('a','utility',2000,{qualifier:'Up to'})],'utility','generation','planned','partial');assert.equal(C.capacityText(sum(p,'utility')),'Up to 2,000 MW · partial');});
+test('negative and infinite capacities blocked',()=>{for(const mw of [-1,Infinity,NaN])assert.equal(sum(project([point('a','contracted',mw)])).mw,null);});
+test('one source across two phases is deduplicated',()=>{let p=project([point('a','contracted',100),point('b','contracted',150)]);assert.deepEqual(sum(p).sources,['s']);});
+test('groups preserve missing rows and valid zero rows',()=>{let a=project([point('a','live',0)],'live','critical_it','operational');let b=project([]);const g=C.groups([a,b].map(project=>({project,...C.facts(project,asOf)})),'live');assert.equal(g.missing.length,1);assert.equal(g.groups[0].items.length,1);});
+test('same MW, differing evidence statuses or bounds never share ranking group',()=>{const make=(status,extra)=>project([point('a','utility',330,extra)],'utility','utility_service',status);const g=C.groups([make('contracted'),make('planned'),make('planned',{qualifier:'Up to'})].map(project=>({project,...C.facts(project,asOf)})),'utility');assert.equal(g.groups.length,3);});

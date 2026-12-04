@@ -1,0 +1,59 @@
+html[data-skin] body :is(#uxInsp, #project-inspector)[data-inspector-fullscreen] {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+  z-index: 320;
+}
+
+#uxInsp[data-inspector-fullscreen] .ib { width: 100%; max-width: 1680px; margin-inline: auto; }
+#uxInsp[data-inspector-fullscreen] .mini { max-width: 850px; }
+#uxInsp[data-inspector-fullscreen] .secs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 0 24px;
+  align-items: start;
+}
+
+#project-inspector :is(.inspector-width-control, .inspector-fullscreen-control) svg {
+  width: 12px;
+  height: 12px;
+  color: var(--btn-icon, var(--accent));
+  stroke-width: 2.2;
+}
+
+@keyframes inspector-tab-pulse {
+  0%, 100% { box-shadow: -8px 0 22px #0006, 0 0 0 0 #22c55e00; }
+  50% { box-shadow: -8px 0 22px #0006, 0 0 0 7px #22c55e61; border-color: #22c55e; }
+}
+html[data-skin] body :is(#uxInspTab, #project-inspector-tab).pulse {
+  animation: inspector-tab-pulse 1.6s ease-in-out 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin] body :is(#uxInspTab, #project-inspector-tab).pulse {
+    animation: none;
+    border-color: #22c55e;
+  }
+}
+
+@media (max-width: 750px) {
+  #project-inspector .inspector-width-control { display: none; }
+  #project-inspector .inspector-header {
+    flex-wrap: wrap;
+    padding-top: max(9px, env(safe-area-inset-top));
+  }
+  #project-inspector .inspector-actions { margin-inline-start: auto; }
+}
+
+@media (max-width: 680px) {
+  html[data-skin] body #uxInsp .ih .inspector-width-control { display: none; }
+  html[data-skin] body :is(#uxInsp, #project-inspector) .inspector-fullscreen-control {
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
+  }
+}

@@ -323,7 +323,8 @@ html[data-skin="hookem1"] .inspector-header :is(h2,span) { color: #fff7e4; }
   .project-dashboard .portfolio-chart { min-height: clamp(200px,29vh,360px); }
 }
 @media (max-width: 980px) {
-  .project-inspector, .project-inspector[data-expanded] { width: min(870px,88vw); }
+  .project-inspector { width: min(780px,78vw); }
+  .project-inspector[data-expanded] { width: min(900px,94vw); }
 }
 @media (max-width: 750px) {
   .project-dashboard :is(.project-inspector,.project-inspector[data-expanded]) { width: 100%; }
@@ -359,7 +360,7 @@ html[data-skin^="term"] .project-dashboard .top .filters input[type="search"] {
 .project-dashboard #dealTable[data-heatmap] td[style*="--project-heat"] {
   background: color-mix(in srgb,var(--project-series-1) var(--project-heat),transparent);
 }
-.project-dashboard #dealTable[data-heatmap] td[data-k="power"][style*="--project-heat"] {
+.project-dashboard #dealTable[data-heatmap] td[data-k="utility"][style*="--project-heat"] {
   background: color-mix(in srgb,var(--project-series-3) var(--project-heat),transparent);
 }
 .project-dashboard .schedule-travel .schedule-jump { width: auto; max-width: 180px; }
