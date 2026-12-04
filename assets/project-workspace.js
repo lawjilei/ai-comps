@@ -29,6 +29,12 @@
   const trackColors = { shell: "var(--project-series-2)", compute: "var(--project-series-1)", power: "var(--project-series-3)" };
   const initialQuery = new URLSearchParams(location.search);
   const timelineState = { expanded: new Set() };
+  const returnKey = id => "aiComps:projects:session:" + id;
+  const returnId = initialQuery.get("resume") === "1" ? initialQuery.get("project") : null;
+  let returnState;
+  if (returnId) {
+    try { returnState = JSON.parse(sessionStorage.getItem(returnKey(returnId))); } catch {}
+  }
   let catalog, records, visible, names;
   const mobileInspector = matchMedia("(max-width: 750px)");
   let current = null;
@@ -76,8 +82,8 @@
       const route = anchor.dataset.route;
       anchor.href = data.urlFor(route, { view:anchor.dataset.view }, route ? density.value : "standard");
     }
-    for (const anchor of document.querySelectorAll("a[data-comp-deal]")) {
-      anchor.href = data.dealUrl(anchor.dataset.sector, anchor.dataset.compDeal);
+    for (const anchor of document.querySelectorAll("a[data-comp-project]")) {
+      anchor.href = data.compUrl(anchor.dataset.compProject, anchor.dataset.sector, anchor.dataset.compDeal);
     }
   }
 
@@ -658,6 +664,66 @@
     else hideInspector();
   }
 
+  function captureRoundTrip(event) {
+    const target = event.target.closest("a[data-comp-project]");
+    if (!target) return;
+    const scroll = table.closest(".table-wrap");
+    const snapshot = {
+      filters: Object.fromEntries(Object.entries(filters).map(([key, control]) => [key, control.value])),
+      route: location.search, sorter, showAllColumns, tableMode: bottom.dataset.state,
+      top: scroll.scrollTop, left: scroll.scrollLeft, charts: main.scrollTop, page: window.scrollY,
+      inspector: inspectorBody.scrollTop, collapsed: !inspectorTab.hidden, wide: inspector.hasAttribute("data-expanded"),
+      capacityMode, breakdownMode, timelineMonth: timelineState.month, timelineZoom: timelineState.zoom,
+      timelineExpanded: [...timelineState.expanded]
+    };
+    try { sessionStorage.setItem(returnKey(target.dataset.compProject), JSON.stringify(snapshot)); } catch {}
+  }
+  document.addEventListener("click", captureRoundTrip, true);
+  document.addEventListener("auxclick", captureRoundTrip, true);
+
+  function restoreWorkspace() {
+    if (!returnState) return;
+    for (const [key, control] of Object.entries(filters)) {
+      const value = returnState.filters?.[key];
+      if (typeof value !== "string") continue;
+      if (control.tagName === "INPUT" || Array.from(control.options).some(option => option.value === value)) control.value = value;
+    }
+    if (columns.some(([key, , get]) => key === returnState.sorter?.key && get)) {
+      sorter = returnState.sorter;
+    }
+    showAllColumns = !!returnState.showAllColumns;
+    columnButton.setAttribute("aria-pressed", String(showAllColumns));
+    columnButton.textContent = showAllColumns ? "Fewer columns" : "More columns";
+    if (panelStates.includes(returnState.tableMode)) setPane(returnState.tableMode, false);
+    if (["it","power"].includes(returnState.capacityMode)) capacityMode = returnState.capacityMode;
+    if (["stage","state"].includes(returnState.breakdownMode)) breakdownMode = returnState.breakdownMode;
+    timelineState.month = returnState.timelineMonth;
+    timelineState.zoom = returnState.timelineZoom;
+    timelineState.expanded = new Set(returnState.timelineExpanded || []);
+    const prior = new URLSearchParams(returnState.route);
+    const url = new URL(location.href);
+    for (const key of ["project","phase","event","section","view"]) {
+      const value = prior.get(key);
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    url.searchParams.delete("resume");
+    history.replaceState(history.state, "", url);
+  }
+
+  function restoreWorkspaceScroll() {
+    if (!returnState) return;
+    if (current && returnState.wide) sizeButton.click();
+    if (current && returnState.collapsed) setInspectorCollapsed(true);
+    const scroll = table.closest(".table-wrap");
+    requestAnimationFrame(() => {
+      scroll.scrollTo(returnState.left || 0, returnState.top || 0);
+      main.scrollTop = returnState.charts || 0;
+      inspectorBody.scrollTop = returnState.inspector || 0;
+      if (matchMedia("(max-width: 680px)").matches) window.scrollTo(0, returnState.page || 0);
+    });
+  }
+
   window.addEventListener("popstate",syncRoute);
   document.addEventListener("click", event=>{
     const anchor=event.target.closest("a[href]");
@@ -783,14 +849,16 @@
       byId("meta").replaceChildren(node("span","",records.length+" campuses · "+milestoneCount+" milestones"),
         node("span","meta-divider"," · "),node("span","meta-as-of","Evidence as of "+catalog.asOf));
       prepareFilters();
+      restoreWorkspace();
       setupCharts();
       drawHead();
       refresh();
       setupRail();
       syncCompared();
       main.setAttribute("aria-busy","false");
-      if (initialQuery.get("view")==="timeline" && !initialQuery.has("project")) requestAnimationFrame(()=>jumpTo("portfolio-timeline"));
+      if (!returnState && initialQuery.get("view")==="timeline" && !initialQuery.has("project")) requestAnimationFrame(()=>jumpTo("portfolio-timeline"));
       syncRoute();
+      restoreWorkspaceScroll();
     } catch (error) {
       console.error(error);
       main.setAttribute("aria-busy","false");

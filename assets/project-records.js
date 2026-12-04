@@ -43,6 +43,8 @@
   };
   const projectUrl = (id, phase, milestone) => urlFor("projects", { project: id, phase, event: milestone });
   const dealUrl = (sector, deal) => urlFor(sector, { deal });
+  const compUrl = (project, sector, deal) => urlFor(sector, { fromProject: project, deal });
+  const returnUrl = project => urlFor("projects", { project, resume: "1" });
   const matches = (project, query) => {
     const search = clean([
       project.name, project.location, ...project.aliases,
@@ -98,17 +100,30 @@
   }
 
   function changes(projects) {
-    return projects.flatMap(project => project.milestones.filter(item => item.revision).map(item => ({
-      sector: "projects", projectId: project.id, phase: item.phase, milestone: item.id,
-      name: project.name, kind: "Updated", time: item.reported || item.date, summary: item.title,
-      url: project.sources[item.source][1],
-      changes: [{ label: item.revision[0], from: item.revision[1], to: item.revision[2] }]
-    })));
+    return projects.flatMap(project => project.milestones.flatMap(item => {
+      const base = {
+        sector: "projects", projectId: project.id, phase: item.phase, milestone: item.id,
+        name: project.name, kind: "Updated", summary: item.title,
+        url: project.sources[item.source][1]
+      };
+      const changes = [];
+      if (item.revision) changes.push({
+        ...base, time: item.reported || item.date,
+        changes: [{ label: item.revision[0], from: item.revision[1], to: item.revision[2] }]
+      });
+      const prior = item.scheduleHistory?.at(-1);
+      if (prior) changes.push({
+        ...base, time: item.revisedOn,
+        priorUrl: project.sources[prior.source][1],
+        changes: [{ label: "Delivery schedule", from: dateLabel(prior), to: dateLabel(item) }]
+      });
+      return changes;
+    }));
   }
 
   window.projectRecords = {
     skins, sectors, tracks, statuses, watchKey, storage, themeHash, themeFromUrl, urlFor,
-    projectUrl, dealUrl, load, matches, follows, toggleFollow, related, target, dateLabel, changes,
+    projectUrl, dealUrl, compUrl, returnUrl, load, matches, follows, toggleFollow, related, target, dateLabel, changes,
     sitePrecision, approvalStatuses, utilityStatuses, coverage, approvals, hasCoverage, inScope
   };
 })();

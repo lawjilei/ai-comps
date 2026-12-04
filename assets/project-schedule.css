@@ -428,3 +428,13 @@
   .schedule-inspector { margin: auto 12px 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .schedule-event { transition: none; } }
+
+.schedule-key[data-kind="previous"]::before, .schedule-summary-mark[data-previous] {
+  border-color: var(--muted); background: none;
+}
+.schedule-event[data-previous] :is(.schedule-event-glyph,.schedule-event-label) {
+  color: var(--muted); border-color: var(--muted); background: transparent; box-shadow: none;
+}
+.schedule-event[data-previous] .schedule-event-glyph {
+  border-style: solid; opacity: .68;
+}
