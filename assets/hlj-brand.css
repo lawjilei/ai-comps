@@ -1,0 +1,50 @@
+.hlj-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hlj-wordmark,
+.hlj-peak {
+  display: block;
+  fill: currentColor;
+  flex: none;
+}
+
+.hlj-wordmark {
+  width: min(100%, clamp(160px, 20vw, 222px));
+  height: auto;
+  color: #f9fbff;
+}
+
+.forge2-landing .card .hlj-wordmark { width: min(100%, 188px); }
+.forge2-landing .card h1:has(.hlj-wordmark) { margin-bottom: 14px; }
+html:is([data-skin="light1"], [data-skin="hookem1"]) .hlj-wordmark { color: #081c3d; }
+
+.hlj-peak { width: 29px; height: auto; }
+html[data-skin="light1"] .nav .hlj-peak { color: #081c3d; }
+.terminal-brand .hlj-peak {
+  width: 37px;
+  height: 28px;
+  padding: 3px 4px;
+  box-sizing: border-box;
+  border: 1px solid #5b6c83;
+  border-radius: 4px;
+  color: #f9fbff;
+  background: linear-gradient(150deg, #283851, #142137 75%);
+  box-shadow: inset 0 1px 0 #ffffff20, 0 2px 4px #0006;
+}
+html[data-skin^="term"] #nav .hlj-peak { display: none; }
+
+@media (max-width: 680px) {
+  .hlj-peak { width: 26px; }
+  .terminal-brand .hlj-peak { width: 32px; height: 26px; }
+}
+
+@media (forced-colors: active) {
+  .hlj-wordmark, .hlj-peak, .terminal-brand .hlj-peak { color: CanvasText; }
+}
