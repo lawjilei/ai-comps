@@ -35,16 +35,24 @@
     return dialog;
   }
 
-  window.mountDealRail = (rail, rows) => {
-    const profile = window.UX_PAGE;
-    const config = window.DEAL_RAIL;
+  window.mountDealRail = (rail, rows, {
+    profile = window.UX_PAGE,
+    config = window.DEAL_RAIL,
+    id,
+    noun = "deals",
+    rowName = row => window.dealTableSource.rowName(row),
+    comparison = () => window.researchDesk,
+    allowMobile = false
+  } = {}) => {
     if (!profile?.selectDeal || !config || !window.HTMLDialogElement?.prototype.showModal) return false;
     const deals = new Map(profile.deals().map(deal => [deal.deal || deal.n, deal]));
     const lastTen = Array.from(deals, ([name, deal]) => ({ name, date: config.announced?.(deal) }))
       .filter(({ date }) => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date))
       .sort((a, b) => b.date.localeCompare(a.date))
       .slice(0, defaultLimit).map(({ name }) => name);
-    const storageKey = "aiComps:dealRail:" + PAGE_ID;
+    const storageKey = "aiComps:dealRail:" + (id || PAGE_ID);
+    const titleCase = noun[0].toUpperCase() + noun.slice(1);
+    const singular = noun.slice(0, -1);
     const desktop = matchMedia("(min-width: 1120px) and (hover: hover)");
     const groupOptions = Object.keys(config.groups);
 
@@ -81,7 +89,7 @@
     const expandLabel = expand.querySelector("span");
     let expanded = false;
     let fitFrame = 0;
-    const pin = iconButton("pin", "Pin deals");
+    const pin = iconButton("pin", "Pin " + noun);
     pin.setAttribute("aria-haspopup", "dialog");
     head.append(pin);
     rail.append(section, expand);
@@ -89,14 +97,15 @@
     const tablePin = pin.cloneNode(true);
     tablePin.classList.add("deal-table-pin");
     rows.closest("#bottom")?.querySelector(".bottom-bar .seg")?.after(tablePin);
+    if (allowMobile) tablePin.classList.add("deal-table-pin-mobile");
 
-    const picker = openDialog("Pin deals", '<div class="deal-picker-controls">' +
-      '<label>Search deals in the table<input type="search" placeholder="Deal or category…" autofocus></label>' +
+    const picker = openDialog("Pin " + noun, '<div class="deal-picker-controls">' +
+      '<label>Search ' + noun + ' in the table<input type="search" placeholder="Name or category…" autofocus></label>' +
       '<label>Group by<select><option value="">Ungrouped</option></select></label>' +
       '<output class="deal-pin-count" aria-live="polite"></output></div>' +
-      '<div class="deal-picker-list" aria-label="Deals in the table"></div>' +
+      '<div class="deal-picker-list" aria-label="' + titleCase + ' in the table"></div>' +
       '<footer><button class="deal-unpin-all" type="button">Unpin all</button>' +
-      '<button class="deal-use-last-ten" type="button" title="Replace your current pins with the ten latest announced deals">Use Last 10</button>' +
+      '<button class="deal-use-last-ten" type="button" title="Replace your current pins with the ten latest ' + noun + '">Use Last 10</button>' +
       '<form method="dialog"><button class="deal-dialog-done">Done</button></form></footer>');
     const search = picker.querySelector("input");
     const grouping = picker.querySelector("select");
@@ -107,7 +116,7 @@
     const useLastTen = picker.querySelector(".deal-use-last-ten");
 
     function tableNames() {
-      return Array.from(rows.rows, dealTableSource.rowName).filter(name => deals.has(name));
+      return Array.from(rows.rows, rowName).filter(name => deals.has(name));
     }
 
     function categoryFor(name) {
@@ -169,13 +178,13 @@
 
       const handle = iconButton("move", "Reorder " + name, "Drag to reorder or use ↑ and ↓");
       handle.draggable = true;
-      const inCompare = window.researchDesk?.inCompare(name) || false;
+      const inCompare = comparison()?.inCompare(name) || false;
       const compare = iconButton("compare", (inCompare ? "Remove from comparison " : "Compare ") + name,
         inCompare ? "Remove from comparison" : "Add to comparison");
       compare.classList.add("research-pin-compare");
       compare.dataset.deal = name;
       compare.setAttribute("aria-pressed", String(inCompare));
-      compare.addEventListener("click", () => window.researchDesk?.toggleCompare(name));
+      compare.addEventListener("click", () => comparison()?.toggleCompare(name));
       const remove = iconButton("unpin", "Unpin " + name);
       remove.addEventListener("click", () => {
         setPinned(name, false);
@@ -244,11 +253,11 @@
     }
 
     function render() {
-      const title = pins === null ? "Last 10 Deals" : "Pinned Deals";
+      const title = (pins === null ? "Last 10 " : "Pinned ") + titleCase;
       heading.textContent = title;
       section.setAttribute("aria-label", title);
       const names = pinnedNames();
-      items.replaceChildren(names.length ? groupedItems(names, makeRow) : "No pinned deals");
+      items.replaceChildren(names.length ? groupedItems(names, makeRow) : "No pinned " + noun);
       queueFit();
     }
 
@@ -284,8 +293,8 @@
         if (child.classList.contains("deal-rail-row")) remaining++;
       }
       expand.setAttribute("aria-expanded", String(expanded));
-      expandLabel.textContent = expanded ? "Show fewer" : "+" + remaining + (remaining === 1 ? " deal" : " deals");
-      expand.title = expanded ? "Show only deals that fit in the sidebar" : "Show all pinned deals";
+      expandLabel.textContent = expanded ? "Show fewer" : "+" + remaining + " " + (remaining === 1 ? singular : noun);
+      expand.title = expanded ? "Show only " + noun + " that fit in the sidebar" : "Show all pinned " + noun;
       if (focused?.closest(".deal-rail-items > [hidden]")) expand.focus({ preventScroll: true });
     }
 
@@ -350,7 +359,7 @@
         const text = name + " " + categoryFor(name).label + " " + groupFor(name);
         return text.toLowerCase().includes(query);
       });
-      checkboxList.replaceChildren(names.length ? groupedItems(names, makeCheckbox) : "No matching deals in the table.");
+      checkboxList.replaceChildren(names.length ? groupedItems(names, makeCheckbox) : "No matching " + noun + " in the table.");
       syncPicker();
     }
 
@@ -363,7 +372,7 @@
     }
 
     function openPicker() {
-      if (!desktop.matches || document.querySelector("dialog[open]")) return;
+      if ((!allowMobile && !desktop.matches) || document.querySelector("dialog[open]")) return;
       search.value = "";
       renderPicker();
       checkboxList.scrollTop = 0;
@@ -379,7 +388,7 @@
       if (picker.open) renderPicker();
     }).observe(rows, { childList: true });
     desktop.addEventListener("change", () => {
-      if (picker.open && !desktop.matches) picker.close();
+      if (picker.open && !allowMobile && !desktop.matches) picker.close();
     });
     window.addEventListener("skinchange", render);
     const colorSelect = config.colorBy?.select;

@@ -5,39 +5,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>Projects | HLJ Capital Advisors</title>
-  <link rel="stylesheet" href="../assets/projects.css?v=schedule-1">
-  <link rel="stylesheet" href="../assets/project-schedule.css?v=1">
+  <link rel="stylesheet" href="../assets/projects.css?v=workspace-1">
+  <link rel="stylesheet" href="../assets/project-schedule.css?v=workspace-1">
+  <link rel="stylesheet" href="../assets/project-workspace.css?v=1">
+  <link rel="stylesheet" href="../assets/ember-forge-2.css">
+  <link rel="stylesheet" href="../assets/dashboard-mobile.css?v=projects-1">
+  <link rel="stylesheet" href="../assets/dashboard-desktop.css?v=term2">
+  <link rel="stylesheet" href="../assets/ember-forge-3.css">
+  <link rel="stylesheet" href="../assets/terminal-dark.css?v=orange-ink">
+  <link rel="stylesheet" href="../assets/sc-terran.css">
+  <link rel="stylesheet" href="../assets/hookem-horns.css">
+  <link rel="stylesheet" href="../assets/terminal-deal-rail.css?v=rail-fit-1">
+  <link rel="stylesheet" href="../assets/deal-color-controls.css?v=2">
+  <link rel="stylesheet" href="../assets/deal-table-source.css?v=2">
+  <link rel="stylesheet" href="../assets/research-desk.css?v=campus-1">
   <link rel="stylesheet" href="../assets/campus-evidence.css?v=1">
+  <link rel="stylesheet" href="../assets/project-workspace-layout.css?v=1">
   <script src="../assets/project-records.js?v=campus-1"></script>
   <script>document.documentElement.dataset.skin = projectRecords.themeFromUrl().skin;</script>
   <script src="../assets/campus-evidence.js?v=1" defer></script>
-  <script src="../assets/project-schedule.js?v=1" defer></script>
-  <script src="../assets/projects.js?v=schedule-1" defer></script>
+  <script src="../assets/project-schedule.js?v=workspace-1" defer></script>
+  <script src="../assets/projects.js?v=workspace-1" defer></script>
+  <script src="../assets/terminal-deal-rail.js?v=projects-1" defer></script>
+  <script src="../assets/dashboard-mobile.js?v=projects-1" defer></script>
+  <script src="../assets/project-portfolio-charts.js?v=1" defer></script>
+  <script src="../assets/deal-color-controls.js?v=projects-1" defer></script>
+  <script src="../assets/project-workspace.js?v=1" defer></script>
 </head>
-<body class="projects">
-  <a class="project-skip" href="#project-main">Skip to main content</a>
-  <header class="project-masthead">
-    <div class="project-masthead-inner">
-      <a class="project-brand" href="../" data-route="">
-        <img src="../assets/terminal-mark.svg" width="30" height="30" alt="">
-        <strong>HLJ Capital Advisors</strong>
-      </a>
-      <nav class="project-tabs" aria-label="Infrastructure research">
+<body class="project-dashboard" data-dashboard-entity="Projects">
+  <a class="project-skip" href="#project-main">Skip to charts</a>
+  <div class="top">
+    <header class="workspace-header">
+      <a class="terminal-brand" href="../" data-route=""><img src="../assets/terminal-mark.svg" alt="" width="30" height="30"><strong>HLJ Capital Advisors</strong></a>
+      <div class="skin-emblem" aria-hidden="true"></div>
+      <div class="nav" id="nav">
+        <button type="button" aria-expanded="false" aria-controls="project-nav-menu"><span class="dashboard-name">HLJ Capital Advisors<small class="dashboard-sector">Projects</small></span><span class="caret">▾</span></button>
+        <div class="nav-menu" id="project-nav-menu" hidden>
+          <a href="../" data-route="">Index</a>
+          <a href="../colo/" data-route="colo">Colocation</a>
+          <a href="../neocloud/" data-route="neocloud">Neocloud</a>
+          <a href="../btm-power/" data-route="btm-power">BTM Power</a>
+          <a href="./" data-route="projects" aria-current="page">Projects</a>
+          <a href="?view=timeline" data-route="projects" data-view="timeline">Portfolio timeline</a>
+        </div>
+      </div>
+      <nav class="terminal-sectors" aria-label="Infrastructure sectors">
         <a href="../colo/" data-route="colo">Colocation</a>
         <a href="../neocloud/" data-route="neocloud">Neocloud</a>
         <a href="../btm-power/" data-route="btm-power">BTM Power</a>
         <a href="./" data-route="projects" aria-current="page">Projects</a>
       </nav>
-      <label class="project-theme">
-        <span>Skin</span>
-        <select id="project-skin" aria-label="Skin"></select>
-      </label>
+      <div class="sub" id="meta">Loading project records…</div>
+      <div class="hdr-tools">
+        <label id="skinLbl">Skin <select id="project-skin" aria-label="Skin"></select></label>
+        <label id="densLbl">Density <select id="project-density" aria-label="Density"><option value="compact">Compact</option><option value="standard">Standard</option><option value="expanded">Expanded</option></select></label>
+      </div>
+    </header>
+    <div class="wrap">
+      <form class="filters" aria-label="Project filters">
+        <label class="f">Search<input id="project-search" type="search" placeholder="Campus or company…"></label>
+        <label class="f">State<select id="project-state"><option value="">All locations</option></select></label>
+        <label class="f">Project stage<select id="project-stage"><option value="">All stages</option></select></label>
+        <label class="f">Track<select id="project-track"><option value="">All tracks</option></select></label>
+        <label class="f">Site evidence<select id="project-evidence"><option value="">All evidence</option></select></label>
+        <label class="f">First record<select id="project-year"><option value="">All years</option></select></label>
+        <label class="f">Following<select id="project-following"><option value="">All projects</option><option value="yes">Following only</option></select></label>
+        <label class="f">Color by<select id="project-color"><option value="stage">Project stage</option><option value="state">State</option><option value="track">Lead track</option></select></label>
+      </form>
+      <p class="err-banner" id="project-error" role="alert" hidden></p>
+      <div class="kpis" id="project-kpis" aria-label="Portfolio totals"></div>
+      <a class="forge2-dock" href="../" data-route=""><img src="../assets/forge2-rotor.svg" width="79" height="79" alt=""><span class="forge-dock-label">Sector index</span></a>
     </div>
-  </header>
-  <main id="project-main" class="project-main" tabindex="-1" aria-busy="true">
-    <p class="project-loading" role="status">Loading project records…</p>
-    <noscript><p>Enable JavaScript to use the project directory.</p></noscript>
-  </main>
-  <footer class="project-footer"><span>© HLJ Capital Advisors LLC</span><span>Project evidence from public filings and announcements</span></footer>
+  </div>
+  <div class="dashboard-workspace">
+    <nav class="dashboard-rail" id="project-rail" aria-label="Project workspace"></nav>
+    <main class="scroll" id="project-main" tabindex="-1" aria-label="Project charts" aria-busy="true">
+      <div class="wrap">
+        <div class="charts" id="project-charts"></div>
+        <p class="foot">Project evidence from public filings and announcements. © HLJ Capital Advisors LLC</p>
+        <noscript><p>Enable JavaScript to use the Projects workspace.</p></noscript>
+      </div>
+    </main>
+  </div>
+  <section class="bottom" id="bottom" data-state="partial" aria-label="Projects table">
+    <div class="wrap">
+      <div class="bottom-bar">
+        <h2>Projects <span id="tableCount"></span></h2>
+        <span class="seg" role="group" aria-label="Projects table size">
+          <button type="button" data-state="collapsed">Hide</button>
+          <button type="button" data-state="partial">3 Rows</button>
+          <button type="button" data-state="expanded">Expand</button>
+        </span>
+        <div class="research-tools">
+          <button type="button" class="research-button" id="project-compare-open" aria-haspopup="dialog">Compare</button>
+          <button type="button" class="research-button" id="project-heat" aria-pressed="false">Heatmap: off</button>
+          <button type="button" class="research-button" id="project-columns" aria-pressed="false">More columns</button>
+        </div>
+      </div>
+      <div class="table-wrap" role="region" aria-label="Project specifications" tabindex="0">
+        <table id="dealTable"><thead></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+  <aside id="project-inspector" class="project-inspector" role="region" aria-labelledby="project-inspector-title" hidden>
+    <div class="inspector-header">
+      <div><span>Project inspector</span><h2 id="project-inspector-title" tabindex="-1"></h2></div>
+      <div class="inspector-actions">
+        <button type="button" class="research-button" id="project-inspector-compare">Compare</button>
+        <button type="button" class="research-button" id="project-inspector-size" aria-label="Expand project inspector" aria-pressed="false"></button>
+        <button type="button" class="research-button" id="project-inspector-close" aria-label="Close project inspector"></button>
+      </div>
+    </div>
+    <div class="inspector-body project-profile"></div>
+  </aside>
+  <span class="research-notice" id="project-notice" role="status"></span>
 </body>
 </html>

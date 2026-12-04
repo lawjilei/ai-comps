@@ -1,5 +1,4 @@
-(() => {
-  const config = window.DEAL_RAIL?.colorBy;
+window.mountDealColorControls = function (config, contexts = ["deal table", "pinned deals"]) {
   const tableHead = document.querySelector("#dealTable thead");
   if (!config || !tableHead) return;
   const { select, legend, dealColumn } = config;
@@ -172,7 +171,7 @@
     return button;
   }
 
-  const tableTrigger = makeTrigger("deal table");
+  const tableTrigger = makeTrigger(contexts[0]);
   attachTableTrigger();
   new MutationObserver(() => {
     attachTableTrigger();
@@ -180,7 +179,7 @@
   }).observe(tableHead, { childList: true });
 
   const railHeading = document.querySelector(".deal-rail-head");
-  if (railHeading) railHeading.firstElementChild.after(makeTrigger("pinned deals"));
+  if (railHeading) railHeading.firstElementChild.after(makeTrigger(contexts[1]));
 
   key.addEventListener("pointerenter", () => clearTimeout(closeTimer));
   key.addEventListener("pointerleave", dismissLegendSoon);
@@ -208,4 +207,5 @@
     closeMenu(true);
     hideLegend();
   }, true);
-})();
+};
+window.mountDealColorControls(window.DEAL_RAIL?.colorBy);
