@@ -41,7 +41,7 @@
   let restoreFocus;
   let sorter = { key:"first", direction:-1 };
   let showAllColumns = false;
-  let capacityMode = "it";
+  let capacityMode = "contracted";
   let breakdownMode = "stage";
   let maximized = null;
   let compared = [];
@@ -57,15 +57,17 @@
     ["tenant","Tenant / customer", x=>x.tenant],
     ["track","Coverage", x=>x.tracks.map(track=>data.tracks[track]).join(" · ")],
     ["watch","Delivery to watch", x=>x.watch?.date, x=>x.watch && eventDate(x.watch)],
-    ["it","IT MW", x=>x.it?.mw, x=>visuals.capacityText(x.it)],
-    ["power","Power MW", x=>x.power?.mw, x=>visuals.capacityText(x.power)],
+    ["contracted","Contracted IT MW", x=>x.contracted?.mw, x=>capEvidence(x,"contracted",true)],
+    ["utility","Utility / gross MW", x=>x.utility?.mw, x=>capEvidence(x,"utility",true)],
+    ["energized","Energized MW", x=>x.energized?.mw, x=>capEvidence(x,"energized",true)],
+    ["live","Live IT MW", x=>x.live?.mw, x=>capEvidence(x,"live",true)],
     ["provider","Power provider", x=>x.provider],
     ["approvals","Open approvals", x=>x.approvals.length],
     ["evidence","Site disclosures", x=>x.evidence],
     ["links","Linked deals", x=>x.project.links.length],
     ["latest","Latest milestone", x=>x.latest?.date, x=>x.latest?.title]
   ];
-  const optional = new Set(["power","provider","approvals","evidence","links","latest"]);
+  const optional = new Set(["utility","energized","live","provider","approvals","evidence","links","latest"]);
 
   function tool(text, action, glyph) {
     const el = button(text, action, glyph);
@@ -220,11 +222,18 @@
       const [left,right]=[get(a),get(b)];
       if (left==null || left==="") return right==null || right==="" ? a.project.name.localeCompare(b.project.name) : 1;
       if (right==null || right==="") return -1;
+      if (["utility","energized","contracted","live"].includes(sorter.key)) {
+        const group=a[sorter.key].group.localeCompare(b[sorter.key].group);
+        if (group) return group;
+      }
       const comparison=typeof left==="number" && typeof right==="number" ? left-right : String(left).localeCompare(String(right),undefined,{numeric:true});
       return sorter.direction*comparison || a.project.name.localeCompare(b.project.name);
     });
-    const maxIT=Math.max(1,...visible.map(fact=>fact.it?.mw || 0));
-    const maxPower=Math.max(1,...visible.map(fact=>fact.power?.mw || 0));
+    const groupMax = new Map();
+    for (const fact of visible) for (const key of Object.keys(window.projectCapacity.modes)) {
+      const v=fact[key]; if (v.mw == null) continue;
+      const k=key+"|"+v.group; groupMax.set(k,Math.max(1,groupMax.get(k)||0,v.mw));
+    }
     const rows = ordered.map(fact=>{
 
       const tr=node("tr");
@@ -245,10 +254,10 @@
           const shown=display ? display(fact) : value(fact);
           cell.append(shown ?? "—");
           if (shown==="") cell.textContent="—";
-          if (["it","power","links","approvals","evidence"].includes(key)) cell.classList.add("workspace-number");
-          if ((key==="it" || key==="power") && fact[key]) {
-            cell.title=fact[key].basis;
-            cell.style.setProperty("--project-heat", (8 + 34 * fact[key].mw / (key==="it" ? maxIT : maxPower)) + "%");
+          if (["contracted","utility","energized","live","links","approvals","evidence"].includes(key)) cell.classList.add("workspace-number");
+          if (Object.hasOwn(window.projectCapacity.modes,key)) {
+            const v=fact[key]; cell.title=v.basis;
+            if (v.mw != null) cell.style.setProperty("--project-heat",(8+34*v.mw/groupMax.get(key+"|"+v.group))+"%");
           }
           if (key==="stage") cell.dataset.stage=fact.stage;
           if (key==="watch" && fact.watch) cell.title=fact.watch.title + " · " + data.statuses[fact.watch.status];
@@ -503,7 +512,7 @@
     const specs=[
       ["Location",x=>x.project.location], ["Stage evidence",x=>visuals.stages[x.stage]], ["Developer / lessor",x=>x.developer],
       ["Tenant / customer",x=>x.tenant], ["Power provider",x=>x.provider], ["Coverage",x=>x.tracks.map(track=>data.tracks[track]).join(" · ")],
-      ["IT load",x=>capEvidence(x,"it")], ["Power capacity",x=>capEvidence(x,"power")], ["Open approvals",x=>x.approvals.map(p=>p.name+" · "+data.approvalStatuses[p.status]).join("; ")],
+      ...Object.entries(window.projectCapacity.modes).map(([key,label])=>[label,x=>capEvidence(x,key)]), ["Open approvals",x=>x.approvals.map(p=>p.name+" · "+data.approvalStatuses[p.status]).join("; ")],
       ["Delivery to watch",x=>milestoneLink(x,x.watch)], ["Latest recorded milestone",x=>milestoneLink(x,x.latest)],
       ["Linked sectors",x=>[...new Set(x.project.links.map(item=>data.sectors[item.sector]))].join(" · ")]
     ];
@@ -524,15 +533,20 @@
     compareBody.append(wrap);
   }
 
-  function capEvidence(fact,key) {
+  function capEvidence(fact,key,compact=false) {
     const capacity=fact[key];
-    if (!capacity) return "";
-    const cell=node("span","",visuals.capacityText(capacity));
-    cell.append(node("small","",capacity.basis));
+    if (capacity.mw == null) {
+      const missing=node("span","project-capacity-unknown",compact ? "—" : "— · " + capacity.basis);
+      if (compact) missing.setAttribute("aria-label",capacity.basis);
+      return missing;
+    }
+    const cell=node("span",compact ? "workspace-capacity-inline" : "",visuals.capacityText(capacity));
+    if (!compact) cell.append(node("small","",capacity.basis));
     const citations=node("span","comparison-citations");
     for (const [index,source] of capacity.sources.entries()) {
       const citation=profile.sourceLink(fact.project,source,true);
-      if (capacity.sources.length>1) citation.firstChild.textContent="Source "+(index+1);
+      if (compact) citation.firstChild.remove();
+      else if (capacity.sources.length>1) citation.firstChild.textContent="Source "+(index+1);
       citations.append(citation);
     }
     cell.append(citations);
@@ -549,8 +563,17 @@
   const inspectorTab = byId("project-inspector-tab");
   const hideButton = byId("project-inspector-hide");
   const sizeButton=byId("project-inspector-size");
+  const fullButton=byId("project-inspector-full");
   const closeButton=byId("project-inspector-close");
   const inspectorCompare=byId("project-inspector-compare");
+  const inspectorControls=mountInspectorControls(inspector, {
+    widthButton:sizeButton,
+    fullButton,
+    scroller:inspectorBody,
+    wide:()=>inspector.hasAttribute("data-expanded"),
+    onWidth:wide=>inspector.toggleAttribute("data-expanded",wide),
+    onFullscreen:syncInspectorContext
+  });
   inspectorTab.prepend(icon("back"));
   hideButton.prepend(icon("hide"));
   hideButton.addEventListener("click", () => {
@@ -561,14 +584,7 @@
     setInspectorCollapsed(false);
     inspectorTitle.focus({ preventScroll: true });
   });
-  sizeButton.append(icon("expand"));
   closeButton.append(icon("close"));
-  sizeButton.addEventListener("click",()=>{
-    const expand=inspector.toggleAttribute("data-expanded");
-    sizeButton.replaceChildren(icon(expand?"collapse":"expand"));
-    sizeButton.setAttribute("aria-pressed",String(expand));
-    sizeButton.setAttribute("aria-label",expand?"Restore project inspector width":"Expand project inspector");
-  });
   closeButton.addEventListener("click", closeInspector);
   inspectorCompare.addEventListener("click",()=>{if(current) toggleCompare(current.name);});
 
@@ -583,31 +599,35 @@
   }
 
   function syncInspectorContext() {
-    for (const region of document.querySelectorAll(".project-dashboard > :is(.top,.dashboard-workspace,.bottom,.forge2-mobile-toolbar)")) {
-      region.inert=mobileInspector.matches && !inspector.hidden && inspectorTab.hidden;
+    const isolated=(mobileInspector.matches || inspectorControls.isFullscreen()) && !inspector.hidden && inspectorTab.hidden;
+    for (const region of document.querySelectorAll(".project-dashboard > :is(.project-skip,.top,.dashboard-workspace,.bottom,.forge2-mobile-toolbar)")) {
+      region.inert=isolated;
     }
   }
   mobileInspector.addEventListener("change",syncInspectorContext);
 
   function setInspectorCollapsed(collapsed) {
+    if (collapsed) inspectorControls.setFullscreen(false);
     inspector.toggleAttribute("data-collapsed", collapsed);
     inspector.inert = collapsed;
     inspectorTab.hidden = !collapsed;
     if (collapsed) {
       inspectorTab.querySelector("span").textContent = current.name;
       inspectorTab.setAttribute("aria-label", "Reopen project inspector for " + current.name);
-    }
+    } else inspectorTab.classList.remove("pulse");
     syncInspectorContext();
   }
 
   function showInspector(project, { phaseId, eventId, targetSection } = {}) {
     const collapsed = !inspectorTab.hidden;
+    const changed = current?.id !== project.id;
     current=project;
     inspectorTitle.textContent=project.name;
     inspectorCompare.dataset.projectCompare=project.id;
     inspectorBody.replaceChildren(profile.render(project,{ asOf:catalog.asOf, phaseId, eventId, onFollow:refresh }));
     inspector.hidden=false;
     setInspectorCollapsed(collapsed);
+    if (collapsed && changed) pulseInspectorTab(inspectorTab);
     inspectorBody.scrollTop=0;
     syncSelection();
     syncCompared();
@@ -641,6 +661,7 @@
     if (!current) return;
     current=null;
     inspector.hidden=true;
+    inspectorControls.setFullscreen(false);
     setInspectorCollapsed(false);
     inspectorBody.replaceChildren();
     syncSelection();
@@ -677,6 +698,7 @@
       route: location.search, sorter, showAllColumns, tableMode: bottom.dataset.state,
       top: scroll.scrollTop, left: scroll.scrollLeft, charts: main.scrollTop, page: window.scrollY,
       inspector: inspectorBody.scrollTop, collapsed: !inspectorTab.hidden, wide: inspector.hasAttribute("data-expanded"),
+      fullscreen: inspectorControls.isFullscreen(),
       capacityMode, breakdownMode, timelineMonth: timelineState.month, timelineZoom: timelineState.zoom,
       timelineExpanded: [...timelineState.expanded]
     };
@@ -692,14 +714,16 @@
       if (typeof value !== "string") continue;
       if (control.tagName === "INPUT" || Array.from(control.options).some(option => option.value === value)) control.value = value;
     }
-    if (columns.some(([key, , get]) => key === returnState.sorter?.key && get)) {
-      sorter = returnState.sorter;
+    const restoredSortKey = ({it:"contracted",power:"utility"})[returnState.sorter?.key] || returnState.sorter?.key;
+    if (columns.some(([key, , get]) => key === restoredSortKey && get)) {
+      sorter = {...returnState.sorter,key:restoredSortKey};
     }
     showAllColumns = !!returnState.showAllColumns;
     columnButton.setAttribute("aria-pressed", String(showAllColumns));
     columnButton.textContent = showAllColumns ? "Fewer columns" : "More columns";
     if (panelStates.includes(returnState.tableMode)) setPane(returnState.tableMode, false);
-    if (["it","power"].includes(returnState.capacityMode)) capacityMode = returnState.capacityMode;
+    const restoredMode = ({it:"contracted",power:"utility"})[returnState.capacityMode] || returnState.capacityMode;
+    if (Object.hasOwn(window.projectCapacity.modes,restoredMode)) capacityMode = restoredMode;
     if (["stage","state"].includes(returnState.breakdownMode)) breakdownMode = returnState.breakdownMode;
     timelineState.month = returnState.timelineMonth;
     timelineState.zoom = returnState.timelineZoom;
@@ -719,6 +743,7 @@
     if (!returnState) return;
     if (current && returnState.wide) sizeButton.click();
     if (current && returnState.collapsed) setInspectorCollapsed(true);
+    if (current && returnState.fullscreen && !returnState.collapsed) inspectorControls.setFullscreen(true);
     const scroll = table.closest(".table-wrap");
     requestAnimationFrame(() => {
       scroll.scrollTo(returnState.left || 0, returnState.top || 0);
@@ -784,8 +809,8 @@
 
   function setupCharts() {
     chartPanel("portfolio-activity","Campus activity","First recorded milestone by quarter");
-    chartPanel("portfolio-capacity","Disclosed capacity","Project-level figures · shown by basis",{
-      choices:{ items:[["it","IT load"],["power","Power capacity"]],value:capacityMode,set:mode=>{capacityMode=mode;} }
+    chartPanel("portfolio-capacity","Disclosed capacity","Reviewed figures · separated by basis and status",{
+      choices:{ items:Object.entries(window.projectCapacity.modes),value:capacityMode,set:mode=>{capacityMode=mode;} }
     });
     chartPanel("portfolio-exposure","Portfolio breakdown","Click a segment to filter the workspace",{
       choices:{ items:[["stage","Project stage"],["state","State"]],value:breakdownMode,set:mode=>{breakdownMode=mode;} }

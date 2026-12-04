@@ -607,9 +607,6 @@ html body[data-density="expanded"] .panel:not(.panel-max) .map-box { max-height:
 #uxInsp .tier.pub { color: #3dd6c6; background: rgba(61,214,198,.12); border-color: rgba(61,214,198,.4); }
 #uxInsp .tier.priv { color: #b9a2f0; background: rgba(185,162,240,.12); border-color: rgba(185,162,240,.4); }
 html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="light1"] #uxInsp .tier.priv { color: #6d4fc4; }
-@keyframes uxPulse { 0%, 100% { box-shadow: -8px 0 22px rgba(0,0,0,.4), 0 0 0 0 rgba(34,197,94,0); border-color: var(--edge, #3dd6c6); } 50% { box-shadow: -8px 0 22px rgba(0,0,0,.4), 0 0 0 7px rgba(34,197,94,.38); border-color: #22c55e; } }
-#uxInspTab.pulse { animation: uxPulse 1.6s ease-in-out 3; }
-@media (prefers-reduced-motion: reduce) { #uxInspTab.pulse { animation: none; border-color: #22c55e; } }
 #uxInsp .ih button.lbl { width: auto; padding: 0 9px; gap: 5px; font-size: .74rem; font-weight: 650; color: var(--btn, #3dd6c6); border-color: color-mix(in srgb, var(--btn, #3dd6c6) 60%, transparent); background: color-mix(in srgb, var(--btn, #3dd6c6) 13%, transparent); }
 #uxInsp .ih button.lbl svg, #uxInspTab svg { width: 12px; height: 12px; fill: none; stroke: var(--btn-icon, #f2c14e); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #uxInsp.wide { width: min(880px, 96vw); }
@@ -657,6 +654,8 @@ html[data-skin="light1"] #uxInsp .tier.pub { color: #0e7f74; } html[data-skin="l
 <script src="../assets/terminal-deal-rail.js?v=research-1" defer></script>
 <link rel="stylesheet" href="../assets/research-desk.css?v=delivery-intel-1">
 <link rel="stylesheet" href="../assets/company-logos.css?v=1">
+<link rel="stylesheet" href="../assets/inspector-controls.css?v=1">
+<script src="../assets/inspector-controls.js?v=1"></script>
 <script src="../assets/research-data.js?v=campus-1" defer></script>
 <script src="../assets/dashboard-navigation.js?v=hlj-brand-1" defer></script>
 <link rel="stylesheet" href="../assets/campus-evidence.css?v=1">
@@ -1520,24 +1519,32 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
 
   // ---------- Transaction inspector ----------
   const insp = document.createElement("aside"); insp.id = "uxInsp"; insp.setAttribute("aria-label", "Transaction inspector");
-  insp.innerHTML = '<div class="ih"><span id="uxInspL"></span><div class="iht"><h3 id="uxInspT"></h3><div id="uxInspS"></div></div><span class="ibtns"><button type="button" id="uxInspH" class="lbl" title="Hide the inspector; the deal stays selected"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/><path d="M13.5 3v10"/></svg>Hide</button><button type="button" id="uxInspW" class="lbl" title="Widen the inspector"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/><path d="M2.5 3v10"/></svg><span id="uxInspWl">Expand</span></button><button type="button" id="uxInspX" title="Close and clear the selection (Esc)" aria-label="Close inspector">&#10005;</button></span></div><div class="ib" id="uxInspB"></div>';
+  insp.innerHTML = '<div class="ih"><span id="uxInspL"></span><div class="iht"><h3 id="uxInspT"></h3><div id="uxInspS"></div></div><span class="ibtns"><button type="button" id="uxInspH" class="lbl" title="Hide the inspector; the deal stays selected"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/><path d="M13.5 3v10"/></svg>Hide</button><button type="button" id="uxInspW" class="lbl">Expand</button><button type="button" id="uxInspF" class="lbl">Full screen</button><button type="button" id="uxInspX" title="Close and clear the selection (Esc)" aria-label="Close inspector">&#10005;</button></span></div><div class="ib" id="uxInspB"></div>';
   insp.insertAdjacentHTML("beforeend", '<div class="con-vr" aria-hidden="true"><div class="con-glow con-base"><div class="con-rail" aria-hidden="true"><i class="k"></i><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="m"></i></div></div><div class="con-glow"><div class="con-rail" aria-hidden="true"><i class="k"></i><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="m"></i></div></div><div class="con-rail" aria-hidden="true"><i class="k"></i><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="m"></i></div><div class="con-side l"></div><div class="con-side r"></div></div>');
   document.body.appendChild(insp);
   const tab = document.createElement("button"); tab.type = "button"; tab.id = "uxInspTab"; tab.hidden = true; tab.title = "Show the inspector";
   document.body.appendChild(tab);
-  function showTab(on) { tab.hidden = !on; if (on) tab.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span>' + esc(sel || "Inspector") + "</span>"; }
-  function hideInspector() { insp.classList.remove("open"); showTab(true); }
+  function showTab(on) { tab.hidden = !on; if (!on) tab.classList.remove("pulse"); if (on) tab.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span>' + esc(sel || "Inspector") + "</span>"; }
+  function hideInspector() { inspectorControls.setFullscreen(false); insp.classList.remove("open"); showTab(true); }
   function closeInspector() {
+    inspectorControls.setFullscreen(false);
     insp.classList.remove("open"); showTab(false); clearSel();
     document.dispatchEvent(new Event("deal-inspector-closed"));
   }
   tab.addEventListener("click", () => { showTab(false); insp.classList.add("open"); });
   document.getElementById("uxInspH").addEventListener("click", hideInspector);
-  document.getElementById("uxInspW").addEventListener("click", () => {
-    const on = insp.classList.toggle("wide"); put("aiComps:inspWide", on ? "1" : "0");
-    document.getElementById("uxInspWl").textContent = on ? "Narrow" : "Expand";
+  insp.classList.toggle("wide", get("aiComps:inspWide") === "1");
+  const inspectorControls = mountInspectorControls(insp, {
+    widthButton: document.getElementById("uxInspW"),
+    fullButton: document.getElementById("uxInspF"),
+    scroller: document.getElementById("uxInspB"),
+    wide: () => insp.classList.contains("wide"),
+    onWidth: widened => {
+      insp.classList.toggle("wide", widened);
+      put("aiComps:inspWide", widened ? "1" : "0");
+    },
+    background: () => document.querySelectorAll("body > :is(.top, .dashboard-workspace, .scroll, .bottom, .forge2-mobile-toolbar)")
   });
-  if (get("aiComps:inspWide") === "1") { insp.classList.add("wide"); document.getElementById("uxInspWl").textContent = "Narrow"; }
   document.getElementById("uxInspX").addEventListener("click", closeInspector);
   document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (document.querySelector(".panel.panel-max")) closeMax(); else if (insp.classList.contains("open")) closeInspector(); });
   function miniMap(d) {
@@ -1601,7 +1608,7 @@ const US_BORDERS = "M145.0,407.0L145.5,406.5L147.0,407.0L148.8,406.9L148.8,406.1
     if (src.length) h += "<h4>Source documents</h4>" + src.map(s => '<p class="note"><a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + " ↗</a></p>").join("");
     h += "<h4>Data quality key</h4><dl>" + ["D", "E", "C", "O"].map(k => "<dt>" + qIcon(k).replace('class="qi"', 'class="qi" style="margin-left:0"') + " " + Q[k].label + "</dt><dd>" + esc(Q[k].tip.split(": ")[1]) + "</dd>").join("") + "</dl>";
     const b = document.getElementById("uxInspB"); b.innerHTML = h; b.scrollTop = 0;
-    if (!tab.hidden) { showTab(true); tab.classList.remove("pulse"); void tab.offsetWidth; tab.classList.add("pulse"); }   // hidden: load quietly, relabel the tab and pulse it
+    if (!tab.hidden) { showTab(true); pulseInspectorTab(tab); }   // hidden: load quietly, relabel the tab and pulse it
     else insp.classList.add("open");
     document.dispatchEvent(new CustomEvent("deal-inspected", { detail: d }));
   }

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/hlj-brand.svg">
   <link rel="stylesheet" href="../assets/projects.css?v=delivery-intel-1">
   <link rel="stylesheet" href="../assets/project-schedule.css?v=delivery-intel-1">
-  <link rel="stylesheet" href="../assets/project-workspace.css?v=switcher-1">
+  <link rel="stylesheet" href="../assets/project-workspace.css?v=capacity-2">
   <link rel="stylesheet" href="../assets/dashboard-switcher.css?v=1">
   <link rel="stylesheet" href="../assets/ember-forge-2.css">
   <link rel="stylesheet" href="../assets/dashboard-mobile.css?v=projects-1">
@@ -24,7 +24,8 @@
   <link rel="stylesheet" href="../assets/research-desk.css?v=delivery-intel-1">
   <link rel="stylesheet" href="../assets/company-logos.css?v=1">
   <link rel="stylesheet" href="../assets/campus-evidence.css?v=1">
-  <link rel="stylesheet" href="../assets/project-workspace-layout.css?v=delivery-intel-1">
+  <link rel="stylesheet" href="../assets/project-workspace-layout.css?v=capacity-2">
+  <link rel="stylesheet" href="../assets/inspector-controls.css?v=1">
   <script src="../assets/project-records.js?v=delivery-intel-1"></script>
   <script>document.documentElement.dataset.skin = projectRecords.themeFromUrl().skin;</script>
   <script src="../assets/campus-evidence.js?v=1" defer></script>
@@ -34,9 +35,11 @@
   <script src="../assets/terminal-deal-rail.js?v=projects-1" defer></script>
   <script src="../assets/dashboard-switcher.js?v=1" defer></script>
   <script src="../assets/dashboard-mobile.js?v=projects-1" defer></script>
-  <script src="../assets/project-portfolio-charts.js?v=1" defer></script>
+  <script src="../assets/project-capacity.js?v=1" defer></script>
+  <script src="../assets/project-portfolio-charts.js?v=capacity-2" defer></script>
   <script src="../assets/deal-color-controls.js?v=projects-1" defer></script>
-  <script src="../assets/project-workspace.js?v=switcher-1" defer></script>
+  <script src="../assets/inspector-controls.js?v=1" defer></script>
+  <script src="../assets/project-workspace.js?v=capacity-2" defer></script>
 </head>
 <body class="project-dashboard" data-dashboard-entity="Projects">
   <a class="project-skip" href="#project-main">Skip to charts</a>
@@ -112,7 +115,8 @@
       <div class="inspector-actions">
         <button type="button" class="research-button" id="project-inspector-compare">Compare</button>
         <button type="button" class="research-button" id="project-inspector-hide" aria-label="Collapse project inspector" title="Hide the inspector and keep the project selected">Hide</button>
-        <button type="button" class="research-button" id="project-inspector-size" aria-label="Expand project inspector" aria-pressed="false"></button>
+        <button type="button" class="research-button" id="project-inspector-size">Expand</button>
+        <button type="button" class="research-button" id="project-inspector-full">Full screen</button>
         <button type="button" class="research-button" id="project-inspector-close" aria-label="Close project inspector"></button>
       </div>
     </div>
