@@ -199,3 +199,30 @@
   .research-dialog-header, .research-nav, .research-body { padding-inline: 9px; }
   .research-nav .research-button { flex: 1 1 53px; min-width: 0; min-height: 32px; }
 }
+
+.research-project-links {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+.research-project-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 7px;
+  padding: 6px 8px;
+  color: var(--text, #e8edf4);
+  border: 1px solid var(--border, #455467);
+  border-inline-start: 2px solid var(--accent, #eaab75);
+  border-radius: 4px;
+  background: linear-gradient(112deg, color-mix(in srgb, var(--accent, #eaab75) 17%, transparent), transparent);
+  text-decoration: none;
+}
+.research-project-chip :is(span, small), .research-project-event-summary {
+  color: var(--muted, #aab6c3);
+  font-size: .77rem;
+}
+.research-project-chip small { flex-basis: 100%; }
+.research-project-chip:is(:hover, :focus-visible) strong { color: var(--accent, #eaab75); }
+.research-project-result { border-inline-start: 2px solid var(--accent, #eaab75); }
+.research-project-event-summary { margin-top: 4px; }

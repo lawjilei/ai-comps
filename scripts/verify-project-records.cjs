@@ -1,0 +1,73 @@
+// Validate curated project links against the datasets used by the research tools.
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const { resolve } = require("node:path");
+const { asOf, projects } = require("../projects/records.json");
+
+global.window = {};
+require("../assets/research-data.js");
+const { sectors, readPage } = window.dealResearchData;
+const dealNames = Object.fromEntries(Object.keys(sectors).map(sector => [
+  sector,
+  new Set(readPage(sector, readFileSync(resolve(__dirname, "../", sector, "index.html"), "utf8")).map(deal => deal.name))
+]));
+const tracks = new Set(["shell", "compute", "power"]);
+const statuses = new Set(["achieved", "announced", "target", "cancelled", "conditional", "reported"]);
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const isDate = value => {
+  const timestamp = Date.parse(value);
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(timestamp) && new Date(timestamp).toISOString().startsWith(value + "T");
+};
+
+function unique(items, label) {
+  const ids = new Set(items.map(item => item.id));
+  assert.equal(ids.size, items.length, label + " must be unique");
+  assert([...ids].every(id => slug.test(id)), label + " require URL-safe IDs");
+  return ids;
+}
+
+assert(isDate(asOf), "Invalid catalog evidence date");
+unique(projects, "Projects");
+for (const project of projects) {
+  const phases = unique(project.phases, project.id + " phases");
+  const milestones = unique(project.milestones, project.id + " milestones");
+  const linked = new Set(project.links.map(link => link.deal));
+  for (const [label, url] of Object.values(project.sources)) {
+    assert(label && new URL(url).protocol === "https:", project.id + " needs labeled HTTPS evidence");
+  }
+  for (const item of [...project.roles, ...project.metrics, ...project.milestones, ...project.links]) {
+    assert(Object.hasOwn(project.sources, item.source), project.id + " has an unknown evidence reference");
+    if (item.track) assert(tracks.has(item.track), project.id + " has an unknown track");
+    if (item.phase) assert(phases.has(item.phase), project.id + " has an unknown phase");
+  }
+  for (const link of project.links) {
+    assert(dealNames[link.sector]?.has(link.deal), project.id + " references unknown deal " + link.deal);
+    assert(link.scope === "Phase" ? phases.has(link.phase) : link.scope === "Campus" && !link.phase,
+      project.id + " needs a campus or phase scope");
+  }
+  for (const event of project.milestones) {
+    assert(statuses.has(event.status) && isDate(event.date) && phases.has(event.phase), "Invalid milestone " + event.id);
+    if (event.reported) assert(isDate(event.reported) && event.reported >= event.date, "Invalid disclosure date " + event.id);
+    if (event.deal) assert(linked.has(event.deal), event.id + " needs an explicit deal link");
+    if (event.requires) {
+      assert(milestones.has(event.requires) && event.requires !== event.id, "Invalid dependency for " + event.id);
+      const visited = new Set([event.id]);
+      let prerequisite = event.requires;
+      while (prerequisite) {
+        assert(!visited.has(prerequisite), "Circular dependency for " + event.id);
+        visited.add(prerequisite);
+        prerequisite = project.milestones.find(item => item.id === prerequisite)?.requires;
+      }
+    }
+  }
+  for (const { phase, milestone } of project.operations) {
+    assert(phases.has(phase), project.id + " has an invalid operations phase");
+    if (milestone) assert(project.milestones.some(event => event.id === milestone && event.phase === phase),
+      project.id + " has an invalid operations link");
+  }
+  if (project.watch) assert(project.milestones.some(event => event.id === project.watch && event.status === "target"));
+  for (const phase of project.phases) {
+    if (phase.watch) assert(project.milestones.some(event => event.id === phase.watch && event.phase === phase.id && event.status === "target"));
+  }
+}
+console.log(projects.length + " projects with valid deal links, phase references, dates, and evidence.");

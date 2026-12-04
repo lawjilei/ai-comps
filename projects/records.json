@@ -1,0 +1,1225 @@
+{
+  "asOf": "2026-12-03",
+  "projects": [
+    {
+      "id": "beacon-point",
+      "name": "Beacon Point",
+      "location": "Nueces County, Texas",
+      "summary": "Two long-term Hut 8 data center leases share a utility energization program. Both phases have separate hall delivery targets.",
+      "aliases": [
+        "HUT",
+        "NVIDIA DSX",
+        "Corpus Christi"
+      ],
+      "roles": [
+        {
+          "role": "Data center developer",
+          "name": "Hut 8",
+          "track": "shell",
+          "source": "phase2"
+        },
+        {
+          "role": "Compute architecture",
+          "name": "NVIDIA DSX",
+          "track": "compute",
+          "source": "phase2"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Phase 1 lease",
+          "value": "352 MW",
+          "basis": "Contracted IT capacity",
+          "track": "shell",
+          "source": "phase1"
+        },
+        {
+          "label": "Phase 2 lease",
+          "value": "352 MW",
+          "basis": "Contracted IT capacity",
+          "track": "shell",
+          "source": "phase2"
+        },
+        {
+          "label": "Phase 2 power basis",
+          "value": "500 MW",
+          "basis": "Utility capacity cited for the second AI factory",
+          "track": "power",
+          "source": "phase2"
+        }
+      ],
+      "phases": [
+        {
+          "id": "utility",
+          "label": "Utility energization",
+          "watch": "energization"
+        },
+        {
+          "id": "phase-1",
+          "label": "Phase 1",
+          "watch": "first-halls"
+        },
+        {
+          "id": "phase-2",
+          "label": "Phase 2",
+          "watch": "second-halls"
+        }
+      ],
+      "sources": {
+        "phase1": [
+          "Hut 8 · Phase 1 lease",
+          "https://www.hut8.com/news-insights/press-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw"
+        ],
+        "phase2": [
+          "Hut 8 · Phase 2 lease",
+          "https://www.hut8.com/news-insights/press-releases/hut-8-fully-commercializes-1-gw-beacon-point-ai-data-center-campus-with-second-352-mw-it-lease"
+        ],
+        "progress": [
+          "Hut 8 · Q2 2026 construction and energization targets",
+          "https://www.hut8.com/news-insights/press-releases/hut-8-reports-second-quarter-2026-results"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "HUT Beacon Point 1",
+          "scope": "Phase",
+          "source": "phase1",
+          "note": "Hut 8’s first 352 MW IT lease.",
+          "phase": "phase-1"
+        },
+        {
+          "sector": "colo",
+          "deal": "HUT Beacon Point 2",
+          "scope": "Phase",
+          "source": "phase2",
+          "note": "Hut 8’s second 352 MW IT lease. The utility capacity figure uses a different basis.",
+          "phase": "phase-2"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "lease-one",
+          "phase": "phase-1",
+          "track": "shell",
+          "date": "2026-05-06",
+          "status": "announced",
+          "title": "First 352 MW IT lease signed",
+          "detail": "Hut 8 announces a 15-year lease for the first Beacon Point AI factory.",
+          "source": "phase1",
+          "deal": "HUT Beacon Point 1"
+        },
+        {
+          "id": "lease-two",
+          "phase": "phase-2",
+          "track": "shell",
+          "date": "2026-07-20",
+          "status": "announced",
+          "title": "Second 352 MW IT lease signed",
+          "detail": "The second 15-year lease completes campus commercialization as reported by Hut 8.",
+          "source": "phase2",
+          "deal": "HUT Beacon Point 2"
+        },
+        {
+          "id": "energization",
+          "phase": "utility",
+          "track": "power",
+          "date": "2027-01-01",
+          "status": "target",
+          "title": "Initial utility energization",
+          "detail": "Hut 8 is targeting initial campus and substation energization in Q1 2027.",
+          "source": "progress",
+          "when": "Q1 2027"
+        },
+        {
+          "id": "first-halls",
+          "phase": "phase-1",
+          "track": "shell",
+          "date": "2027-07-01",
+          "status": "target",
+          "title": "First Phase 1 data halls",
+          "detail": "The first phase has a separate initial data hall delivery target.",
+          "source": "progress",
+          "when": "Q3 2027",
+          "deal": "HUT Beacon Point 1"
+        },
+        {
+          "id": "second-halls",
+          "phase": "phase-2",
+          "track": "shell",
+          "date": "2028-04-01",
+          "status": "target",
+          "title": "First Phase 2 data halls",
+          "detail": "Hut 8 expects initial Phase 2 hall delivery in Q2 2028.",
+          "source": "phase2",
+          "when": "Q2 2028",
+          "deal": "HUT Beacon Point 2"
+        }
+      ],
+      "watch": "energization",
+      "operations": [
+        {
+          "phase": "utility",
+          "label": "Initial energization",
+          "milestone": "energization"
+        },
+        {
+          "phase": "phase-1",
+          "label": "First Phase 1 halls",
+          "milestone": "first-halls"
+        },
+        {
+          "phase": "phase-2",
+          "label": "First Phase 2 halls",
+          "milestone": "second-halls"
+        },
+        {
+          "phase": "phase-2",
+          "label": "Compute service"
+        }
+      ]
+    },
+    {
+      "id": "iren-horizon",
+      "name": "IREN Horizon",
+      "location": "Childress, Texas",
+      "summary": "IREN is deploying four liquid-cooled AI Cloud facilities at Childress for Microsoft. Horizon 1 has been handed over, with the other three tracked as a separate tranche.",
+      "aliases": [
+        "IREN MSFT",
+        "Horizon 1",
+        "Horizon 2",
+        "Horizon 3",
+        "Horizon 4",
+        "Iris Energy"
+      ],
+      "roles": [
+        {
+          "role": "Campus & GPU cloud operator",
+          "name": "IREN",
+          "track": "compute",
+          "source": "filing"
+        },
+        {
+          "role": "Compute customer",
+          "name": "Microsoft",
+          "track": "compute",
+          "source": "filing"
+        },
+        {
+          "role": "Accelerator platform",
+          "name": "NVIDIA GB300 NVL72",
+          "track": "compute",
+          "source": "delivery"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Design capacity",
+          "value": "4 × 50 MW",
+          "basis": "Critical IT load across four Horizon deployments",
+          "track": "compute",
+          "source": "delivery"
+        }
+      ],
+      "phases": [
+        {
+          "id": "horizon-1",
+          "label": "Horizon 1"
+        },
+        {
+          "id": "horizon-2-4",
+          "label": "Horizons 2–4",
+          "watch": "later-horizons"
+        }
+      ],
+      "sources": {
+        "filing": [
+          "IREN · FY 2026 SEC filing",
+          "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm"
+        ],
+        "delivery": [
+          "IREN · Horizon 1 handover to Microsoft",
+          "https://irisenergy.gcs-web.com/news-releases/news-release-details/iren-delivers-horizon-1-microsoft-and-achieves-nvidia-exemplar"
+        ],
+        "progress": [
+          "IREN · Q1 FY27 construction update",
+          "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm"
+        ]
+      },
+      "links": [
+        {
+          "sector": "neocloud",
+          "deal": "IREN MSFT",
+          "scope": "Campus",
+          "source": "filing",
+          "note": "The Microsoft services agreement covers all four Horizon facilities at Childress."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "microsoft-contract",
+          "phase": "horizon-1",
+          "track": "compute",
+          "date": "2025-11-03",
+          "status": "announced",
+          "title": "Microsoft AI cloud contract announced",
+          "detail": "IREN agreed to provide Microsoft with dedicated GPU services at Childress over a five-year average term.",
+          "source": "filing",
+          "deal": "IREN MSFT"
+        },
+        {
+          "id": "horizon-one-delivered",
+          "phase": "horizon-1",
+          "track": "compute",
+          "date": "2026-08-13",
+          "status": "achieved",
+          "title": "Horizon 1 delivered to Microsoft",
+          "detail": "IREN announced delivery of the first 50 MW IT deployment with NVIDIA GB300 NVL72. This update covers Horizon 1 only.",
+          "source": "delivery",
+          "deal": "IREN MSFT"
+        },
+        {
+          "id": "later-horizons",
+          "phase": "horizon-2-4",
+          "track": "compute",
+          "date": "2026-12-31",
+          "status": "target",
+          "title": "Staged handover of Horizons 2–4",
+          "detail": "IREN’s annual filing targeted phased delivery in calendar Q4 2026. Contractual grace periods extend into early Q2 2027.",
+          "source": "filing",
+          "when": "Q4 2026",
+          "deal": "IREN MSFT"
+        },
+        {
+          "id": "late-stage",
+          "phase": "horizon-2-4",
+          "track": "shell",
+          "date": "2026-11-05",
+          "status": "achieved",
+          "title": "Horizons 2–4 reach late-stage construction",
+          "detail": "IREN’s November update reports late-stage construction for the remaining three facilities. Microsoft handover of those facilities is a separate milestone.",
+          "source": "progress"
+        }
+      ],
+      "watch": "later-horizons",
+      "operations": [
+        {
+          "phase": "horizon-1",
+          "label": "First GPU deployment delivered",
+          "milestone": "horizon-one-delivered"
+        },
+        {
+          "phase": "horizon-2-4",
+          "label": "Remaining deployments",
+          "milestone": "later-horizons",
+          "note": "Published delivery target, pending handover confirmation."
+        }
+      ]
+    },
+    {
+      "id": "whitefiber-nc1",
+      "name": "WhiteFiber NC-1",
+      "location": "Madison, North Carolina",
+      "summary": "An industrial retrofit where WhiteFiber delivers the facility, Nscale operates the compute, and Duke Energy supplies the site.",
+      "aliases": [
+        "NC1",
+        "Enovum",
+        "Madison AI deployment",
+        "WYFI"
+      ],
+      "roles": [
+        {
+          "role": "Colocation provider",
+          "name": "WhiteFiber / Enovum",
+          "track": "shell",
+          "source": "lease"
+        },
+        {
+          "role": "Compute operator",
+          "name": "Nscale",
+          "track": "compute",
+          "source": "nscale-madison"
+        },
+        {
+          "role": "Electric utility",
+          "name": "Duke Energy Carolinas",
+          "track": "power",
+          "source": "filing"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Initial lease",
+          "value": "40 MW",
+          "basis": "Contracted critical IT load",
+          "track": "shell",
+          "source": "lease"
+        }
+      ],
+      "phases": [
+        {
+          "id": "initial",
+          "label": "Initial 40 MW"
+        }
+      ],
+      "sources": {
+        "lease": [
+          "WhiteFiber · NC-1 colocation agreement",
+          "https://www.sec.gov/Archives/edgar/data/2042022/000121390025123321/ea026991801ex99-1.htm"
+        ],
+        "filing": [
+          "WhiteFiber · Q3 2026 SEC filing",
+          "https://www.sec.gov/Archives/edgar/data/2042022/000121390026117728/ea0310427-10q_whitefiber.htm"
+        ],
+        "nscale-madison": [
+          "Nscale · Financing for Madison and Ward County",
+          "https://www.nscale.com/press-releases/nscale-3-billion-delayed-draw-term-loans"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "WYFI NC-1",
+          "scope": "Phase",
+          "source": "lease",
+          "note": "The announced ten-year contract names NC-1 and covers the initial 40 MW of IT load.",
+          "phase": "initial"
+        },
+        {
+          "sector": "neocloud",
+          "deal": "Nscale Hyperscaler NC-1",
+          "scope": "Campus",
+          "source": "nscale-madison",
+          "note": "Nscale identifies its Madison deployment. The link is site-level and does not verify the GPU count or start date used in the comp."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "utility-transfer",
+          "phase": "initial",
+          "track": "power",
+          "date": "2025-08-04",
+          "status": "achieved",
+          "title": "Existing Duke service agreement assigned",
+          "detail": "WhiteFiber’s filing identifies the electric service agreement for the facility at 805 Island Drive.",
+          "source": "filing"
+        },
+        {
+          "id": "nscale-lease",
+          "phase": "initial",
+          "track": "shell",
+          "date": "2025-12-18",
+          "status": "announced",
+          "title": "WhiteFiber discloses 10-year Nscale lease",
+          "detail": "The initial agreement covers 40 MW of critical IT load for Nscale at the Madison facility.",
+          "source": "lease",
+          "deal": "WYFI NC-1"
+        },
+        {
+          "id": "madison-deployment",
+          "phase": "initial",
+          "track": "compute",
+          "date": "2026-08-31",
+          "status": "announced",
+          "title": "Nscale identifies Madison deployment",
+          "detail": "Nscale disclosed financing for its Madison and Ward County deployments. Site-level colocation delivery and GPU commissioning are separate milestones.",
+          "source": "nscale-madison",
+          "deal": "Nscale Hyperscaler NC-1"
+        },
+        {
+          "id": "first-capacity",
+          "phase": "initial",
+          "track": "shell",
+          "date": "2026-09-23",
+          "status": "achieved",
+          "title": "First 20 MW placed in service",
+          "detail": "WhiteFiber distinguishes the start of billing in August from actual facility service in September.",
+          "source": "filing",
+          "deal": "WYFI NC-1"
+        },
+        {
+          "id": "all-capacity",
+          "phase": "initial",
+          "track": "shell",
+          "date": "2026-11-10",
+          "status": "achieved",
+          "title": "Full 40 MW reported operational",
+          "detail": "WhiteFiber’s quarterly filing confirms the remaining contracted facility capacity was operational by the filing date.",
+          "source": "filing",
+          "revision": [
+            "Operational colocation capacity",
+            "Approximately 35 MW on Nov 3",
+            "All 40 MW by the quarterly filing"
+          ],
+          "deal": "WYFI NC-1"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "initial",
+          "label": "Facility service · full initial 40 MW",
+          "milestone": "all-capacity"
+        },
+        {
+          "phase": "initial",
+          "label": "GPU service",
+          "note": "Facility operations and compute handover have separate evidence."
+        }
+      ]
+    },
+    {
+      "id": "river-bend",
+      "name": "River Bend",
+      "location": "West Feliciana Parish, Louisiana",
+      "summary": "Hut 8 is building the facility, Fluidstack is the anchor tenant and compute operator, and Anthropic is the AI customer.",
+      "aliases": [
+        "Hut 8 River Bend",
+        "West Feliciana",
+        "HUT"
+      ],
+      "roles": [
+        {
+          "role": "Data center developer",
+          "name": "Hut 8",
+          "track": "shell",
+          "source": "lease"
+        },
+        {
+          "role": "Anchor tenant & compute operator",
+          "name": "Fluidstack",
+          "track": "compute",
+          "source": "partners"
+        },
+        {
+          "role": "AI customer",
+          "name": "Anthropic",
+          "track": "compute",
+          "source": "partners"
+        },
+        {
+          "role": "Utility partner",
+          "name": "Entergy Louisiana",
+          "track": "power",
+          "source": "lease"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Anchor lease",
+          "value": "245 MW",
+          "basis": "Contracted IT load",
+          "track": "shell",
+          "source": "lease"
+        },
+        {
+          "label": "Utility capacity",
+          "value": "330 MW",
+          "basis": "Initial utility power secured for the campus",
+          "track": "power",
+          "source": "lease"
+        }
+      ],
+      "phases": [
+        {
+          "id": "initial",
+          "label": "Initial 245 MW",
+          "watch": "commissioning"
+        }
+      ],
+      "sources": {
+        "lease": [
+          "Hut 8 · 245 MW River Bend lease",
+          "https://www.hut8.com/news-insights/press-releases/hut-8-signs-15-year-245-mw-ai-data-center-lease-at-river-bend-campus-with-total-contract-value"
+        ],
+        "partners": [
+          "Hut 8 · Fluidstack and Anthropic partnership",
+          "https://www.hut8.com/news-insights/press-releases/hut-8-announces-ai-infrastructure-partnership-with-anthropic-and-fluidstack"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "HUT River Bend",
+          "scope": "Phase",
+          "source": "lease",
+          "note": "The Fluidstack lease covers the initial 245 MW of IT capacity.",
+          "phase": "initial"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "lease",
+          "phase": "initial",
+          "track": "shell",
+          "date": "2025-12-17",
+          "status": "announced",
+          "title": "Fluidstack anchor lease signed",
+          "detail": "Hut 8 announced a 15-year agreement for 245 MW of IT capacity at River Bend.",
+          "source": "lease",
+          "deal": "HUT River Bend"
+        },
+        {
+          "id": "compute-roles",
+          "phase": "initial",
+          "track": "compute",
+          "date": "2025-12-17",
+          "status": "announced",
+          "title": "Fluidstack named as cluster operator",
+          "detail": "The partnership pairs Fluidstack-operated compute clusters with Anthropic as the compute customer.",
+          "source": "partners"
+        },
+        {
+          "id": "electric-service",
+          "phase": "initial",
+          "track": "power",
+          "date": "2025-12-17",
+          "status": "announced",
+          "title": "Entergy utility power secured",
+          "detail": "The lease announcement identifies 330 MW of initial utility capacity.",
+          "source": "lease"
+        },
+        {
+          "id": "commissioning",
+          "phase": "initial",
+          "track": "shell",
+          "date": "2027-04-01",
+          "status": "target",
+          "title": "Initial hall completion and commissioning",
+          "detail": "Hut 8 targets commissioning of the first data hall in the second quarter. Additional halls were scheduled over the rest of 2027.",
+          "source": "lease",
+          "when": "Q2 2027",
+          "deal": "HUT River Bend"
+        }
+      ],
+      "watch": "commissioning",
+      "operations": [
+        {
+          "phase": "initial",
+          "label": "First hall commissioning",
+          "milestone": "commissioning"
+        },
+        {
+          "phase": "initial",
+          "label": "Fluidstack compute service"
+        }
+      ]
+    },
+    {
+      "id": "monarch",
+      "name": "Monarch Compute Campus",
+      "location": "Mason County, West Virginia",
+      "summary": "Nscale’s West Virginia AI factory combines separate Microsoft and Anthropic compute commitments with a shared on-site power program.",
+      "aliases": [
+        "American Intelligence and Power",
+        "AIPCorp",
+        "AIP",
+        "Boyd CAT",
+        "Rubin"
+      ],
+      "roles": [
+        {
+          "role": "Campus owner & cloud operator",
+          "name": "Nscale",
+          "track": "compute",
+          "source": "filing"
+        },
+        {
+          "role": "Separate compute customers",
+          "name": "Microsoft · Anthropic",
+          "track": "compute",
+          "source": "filing"
+        },
+        {
+          "role": "Generation equipment",
+          "name": "Caterpillar · Boyd CAT",
+          "track": "power",
+          "source": "generators"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Anthropic service",
+          "value": "Dedicated GPUs",
+          "basis": "NVIDIA Vera Rubin NVL72 systems",
+          "track": "compute",
+          "source": "filing"
+        },
+        {
+          "label": "Initial generator order",
+          "value": "2 GW",
+          "basis": "Named generator-set capacity for the initial phase",
+          "track": "power",
+          "source": "generators"
+        },
+        {
+          "label": "Site expansion potential",
+          "value": "8+ GW",
+          "basis": "Gross on-site power potential across Monarch",
+          "track": "power",
+          "source": "filing"
+        }
+      ],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Campus & power"
+        },
+        {
+          "id": "microsoft",
+          "label": "Microsoft deployment"
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic deployment"
+        }
+      ],
+      "sources": {
+        "launch": [
+          "Nscale · Monarch campus announcement",
+          "https://www.nscale.com/press-releases/nscale-west-virginia-ai-factory"
+        ],
+        "filing": [
+          "Nscale · SEC registration statement",
+          "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm"
+        ],
+        "generators": [
+          "Caterpillar · 2 GW equipment order",
+          "https://www.caterpillar.com/en/news/corporate-press-releases/h/aip-boyd-cat.html"
+        ]
+      },
+      "links": [
+        {
+          "sector": "btm-power",
+          "deal": "Caterpillar / American Intelligence & Power (Monarch)",
+          "scope": "Campus",
+          "source": "generators",
+          "note": "The supply program covers Monarch generation. The announcements do not allocate that equipment to a specific compute customer."
+        },
+        {
+          "sector": "neocloud",
+          "deal": "Nscale Anthropic WV 460 MW",
+          "scope": "Phase",
+          "source": "filing",
+          "note": "Nscale’s registration statement explicitly names Monarch as the site of the Anthropic GPU services.",
+          "phase": "anthropic"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "generator-order",
+          "phase": "campus",
+          "track": "power",
+          "date": "2026-01-28",
+          "status": "announced",
+          "title": "AIP orders 2 GW of generator sets",
+          "detail": "Caterpillar and Boyd CAT identify Monarch as the project. The equipment order supports the initial phase, without an allocation to specific customers.",
+          "source": "generators",
+          "deal": "Caterpillar / American Intelligence & Power (Monarch)"
+        },
+        {
+          "id": "monarch-launch",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2026-03-16",
+          "status": "announced",
+          "title": "Nscale announces Monarch acquisition",
+          "detail": "The acquisition of AIPCorp brings the West Virginia campus and its power development program into Nscale.",
+          "source": "launch"
+        },
+        {
+          "id": "microsoft-loi",
+          "phase": "microsoft",
+          "track": "compute",
+          "date": "2026-03-16",
+          "status": "conditional",
+          "title": "Initial Microsoft letter of intent",
+          "detail": "The original announcement described a 1.35 GW AI compute proposal. Later filings cover separate compute contracts.",
+          "source": "launch"
+        },
+        {
+          "id": "anthropic-agreements",
+          "phase": "anthropic",
+          "track": "compute",
+          "date": "2026-08-25",
+          "status": "announced",
+          "title": "Anthropic GPU services agreements signed",
+          "detail": "Nscale’s filing confirms dedicated Vera Rubin NVL72 infrastructure at Monarch. This is a separate customer deployment from Microsoft’s.",
+          "source": "filing",
+          "deal": "Nscale Anthropic WV 460 MW"
+        },
+        {
+          "id": "generator-deliveries",
+          "phase": "campus",
+          "track": "power",
+          "date": "2026-09-01",
+          "when": "Sep 2026–Aug 2027",
+          "status": "target",
+          "title": "Scheduled generator deliveries",
+          "detail": "The purchase announcement schedules deliveries across this window. Individual delivery and generation commissioning dates have separate milestones.",
+          "source": "generators",
+          "deal": "Caterpillar / American Intelligence & Power (Monarch)",
+          "requires": "generator-order"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "Generator delivery window",
+          "milestone": "generator-deliveries",
+          "note": "Equipment delivery is distinct from energization."
+        },
+        {
+          "phase": "microsoft",
+          "label": "Microsoft compute service"
+        },
+        {
+          "phase": "anthropic",
+          "label": "Anthropic compute service",
+          "note": "Service is subject to financing and tranche delivery requirements disclosed in the filing."
+        }
+      ]
+    },
+    {
+      "id": "project-jupiter",
+      "name": "Project Jupiter",
+      "location": "Doña Ana County, New Mexico",
+      "summary": "A Stargate campus for Oracle and OpenAI with a separately permitted, adjacent Bloom fuel-cell microgrid.",
+      "aliases": [
+        "Stargate New Mexico",
+        "Santa Teresa",
+        "BorderPlex"
+      ],
+      "roles": [
+        {
+          "role": "Campus partner",
+          "name": "BorderPlex Digital Assets",
+          "track": "shell",
+          "source": "power"
+        },
+        {
+          "role": "Cloud infrastructure",
+          "name": "Oracle",
+          "track": "compute",
+          "source": "stargate"
+        },
+        {
+          "role": "AI customer",
+          "name": "OpenAI",
+          "track": "compute",
+          "source": "stargate"
+        },
+        {
+          "role": "Fuel-cell supplier",
+          "name": "Bloom Energy",
+          "track": "power",
+          "source": "power"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Fuel cells",
+          "value": "Up to 2.45 GW",
+          "basis": "Installed generation capacity for the campus",
+          "track": "power",
+          "source": "power"
+        }
+      ],
+      "phases": [
+        {
+          "id": "campus",
+          "label": "Data center campus"
+        },
+        {
+          "id": "microgrid",
+          "label": "Adjacent microgrid"
+        }
+      ],
+      "sources": {
+        "stargate": [
+          "OpenAI · Stargate site announcement",
+          "https://openai.com/index/five-new-stargate-sites/"
+        ],
+        "power": [
+          "Oracle · Project Jupiter fuel cells",
+          "https://www.oracle.com/news/announcement/oracle-borderplex-and-bloom-energy-to-power-project-jupiter-with-fuel-cell-technology-2026-04-27/"
+        ],
+        "permits": [
+          "Oracle · Project Jupiter permitting statement",
+          "https://www.oracle.com/news/announcement/project-jupiter-statement-on-construction-permitting-2026-09-14/"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "Stargate New Mexico (Project Jupiter)",
+          "scope": "Campus",
+          "source": "stargate",
+          "note": "OpenAI names the Doña Ana County location in its Oracle-led Stargate expansion."
+        },
+        {
+          "sector": "btm-power",
+          "deal": "Bloom / Oracle Project Jupiter",
+          "scope": "Campus",
+          "source": "power",
+          "note": "The published capacity is campus-wide installed generation. No phase allocation is disclosed."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "stargate-site",
+          "phase": "campus",
+          "track": "compute",
+          "date": "2025-09-23",
+          "status": "announced",
+          "title": "Doña Ana County joins Stargate",
+          "detail": "OpenAI and Oracle name the New Mexico site within their broader infrastructure expansion. Site-specific GPU counts and service dates are not included.",
+          "source": "stargate"
+        },
+        {
+          "id": "bloom-selected",
+          "phase": "microgrid",
+          "track": "power",
+          "date": "2026-04-27",
+          "status": "announced",
+          "title": "Bloom fuel cells selected",
+          "detail": "Oracle and BorderPlex announce up to 2.45 GW of installed fuel-cell capacity under Oracle’s broader Bloom partnership.",
+          "source": "power",
+          "deal": "Bloom / Oracle Project Jupiter"
+        },
+        {
+          "id": "campus-construction",
+          "phase": "campus",
+          "track": "shell",
+          "date": "2026-09-14",
+          "status": "achieved",
+          "title": "Campus construction confirmed underway",
+          "detail": "Oracle says construction to date had been on the data center campus. The proposed microgrid occupies an adjacent site with its own air-permitting process.",
+          "source": "permits",
+          "deal": "Stargate New Mexico (Project Jupiter)"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "campus",
+          "label": "Data center service"
+        },
+        {
+          "phase": "microgrid",
+          "label": "Fuel-cell commercial operation"
+        }
+      ]
+    },
+    {
+      "id": "colossus",
+      "name": "Colossus",
+      "location": "Memphis, Tennessee / Southaven, Mississippi",
+      "summary": "SpaceX and xAI’s Mid-South buildout spans separate compute sites. Colossus 1’s Anthropic agreement and Colossus 2’s adjacent power development have distinct scopes.",
+      "aliases": [
+        "SpaceX",
+        "xAI",
+        "Whitehaven",
+        "Stateline",
+        "Colossus I",
+        "Colossus II"
+      ],
+      "roles": [
+        {
+          "role": "Campus and compute operator",
+          "name": "SpaceX / xAI",
+          "track": "compute",
+          "source": "sites"
+        },
+        {
+          "role": "Colossus 1 compute customer",
+          "name": "Anthropic",
+          "track": "compute",
+          "source": "anthropic"
+        },
+        {
+          "role": "Southaven generation developer",
+          "name": "MZX Tech / xAI",
+          "track": "power",
+          "source": "complaint"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Colossus 1 allocation",
+          "value": "220,000+",
+          "basis": "NVIDIA GPUs in Anthropic’s May 2026 announcement",
+          "track": "compute",
+          "source": "anthropic"
+        },
+        {
+          "label": "Colossus 1 capacity",
+          "value": "300+ MW",
+          "basis": "Capacity cited by Anthropic for its compute agreement",
+          "track": "compute",
+          "source": "anthropic"
+        }
+      ],
+      "phases": [
+        {
+          "id": "colossus-1",
+          "label": "Colossus 1"
+        },
+        {
+          "id": "colossus-2",
+          "label": "Colossus 2 / Southaven"
+        }
+      ],
+      "sources": {
+        "sites": [
+          "SpaceX · Mid-South campuses",
+          "https://www.spacex.com/mid-south"
+        ],
+        "anthropic": [
+          "Anthropic · Colossus 1 compute agreement",
+          "https://www.anthropic.com/news/higher-limits-spacex"
+        ],
+        "complaint": [
+          "Federal court complaint · Southaven turbines",
+          "https://www.mitchellwilliamslaw.com/webfiles/xAI%20Southaven%20Complaint.pdf"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "xAI Colossus 1",
+          "scope": "Phase",
+          "phase": "colossus-1",
+          "source": "sites",
+          "note": "The facility record is for the original Memphis cluster."
+        },
+        {
+          "sector": "neocloud",
+          "deal": "SpaceX Anthropic Colossus 1",
+          "scope": "Phase",
+          "phase": "colossus-1",
+          "source": "anthropic",
+          "note": "Anthropic explicitly identifies Colossus 1 as the contracted compute site."
+        },
+        {
+          "sector": "colo",
+          "deal": "xAI Colossus 2",
+          "scope": "Phase",
+          "phase": "colossus-2",
+          "source": "sites",
+          "note": "SpaceX treats Colossus 2 as a separate compute facility."
+        },
+        {
+          "sector": "btm-power",
+          "deal": "xAI Southaven temporary turbines",
+          "scope": "Phase",
+          "phase": "colossus-2",
+          "source": "complaint",
+          "note": "The complaint identifies the temporary plant as supplying Colossus 2. Capacity counts in the filing are allegations and scoped to the temporary units."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "southaven-filing",
+          "phase": "colossus-2",
+          "track": "power",
+          "date": "2026-04-14",
+          "status": "reported",
+          "title": "Southaven temporary power described in court filing",
+          "detail": "The complaint identifies the Southaven plant and alleges that it supplies Colossus 2. It describes a distinct temporary installation and a separate permanent permit application.",
+          "source": "complaint",
+          "deal": "xAI Southaven temporary turbines"
+        },
+        {
+          "id": "anthropic-agreement",
+          "phase": "colossus-1",
+          "track": "compute",
+          "date": "2026-05-06",
+          "status": "announced",
+          "title": "Anthropic signs for Colossus 1 compute",
+          "detail": "Anthropic says its agreement provides access to all Colossus 1 compute capacity, with more than 220,000 NVIDIA GPUs expected within the month.",
+          "source": "anthropic",
+          "deal": "SpaceX Anthropic Colossus 1"
+        },
+        {
+          "id": "anthropic-capacity-target",
+          "phase": "colossus-1",
+          "track": "compute",
+          "date": "2026-05-31",
+          "when": "May 2026",
+          "status": "target",
+          "title": "Colossus 1 capacity window",
+          "detail": "Anthropic’s May 6 announcement expected access within the month. It gave a window, with no exact handover day.",
+          "source": "anthropic",
+          "deal": "SpaceX Anthropic Colossus 1",
+          "requires": "anthropic-agreement"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "colossus-1",
+          "label": "Colossus 1 · Anthropic capacity",
+          "milestone": "anthropic-capacity-target",
+          "note": "Window cited at signing. Exact handover date not disclosed in that release."
+        },
+        {
+          "phase": "colossus-2",
+          "label": "Colossus 2 · permanent on-site generation",
+          "note": "The temporary plant and permanent installation are separate."
+        }
+      ]
+    },
+    {
+      "id": "project-matador",
+      "name": "Project Matador",
+      "location": "Amarillo, Texas",
+      "summary": "Fermi’s power-led campus continued development after the original TensorWave lease was terminated. A later hyperscaler letter of intent is conditional.",
+      "aliases": [
+        "Fermi America",
+        "FRMI",
+        "TensorWave",
+        "Texas Tech",
+        "Hillcore"
+      ],
+      "roles": [
+        {
+          "role": "Campus developer",
+          "name": "Fermi America",
+          "track": "shell",
+          "source": "filing"
+        },
+        {
+          "role": "Generation framework counterparty",
+          "name": "Hillcore Energy Capital",
+          "track": "power",
+          "source": "filing"
+        },
+        {
+          "role": "Original tenant · lease terminated",
+          "name": "TensorWave",
+          "track": "compute",
+          "source": "filing"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Hyperscaler letter of intent",
+          "value": "~600 MW",
+          "basis": "Powered land under a non-binding letter of intent",
+          "track": "shell",
+          "source": "filing"
+        }
+      ],
+      "phases": [
+        {
+          "id": "power",
+          "label": "Campus power"
+        },
+        {
+          "id": "original",
+          "label": "Original lease"
+        },
+        {
+          "id": "hyperscaler",
+          "label": "Hyperscaler proposal"
+        }
+      ],
+      "sources": {
+        "lease": [
+          "Fermi · Original TensorWave lease announcement",
+          "https://investor.fermiamerica.com/fermi-announces-binding-lease-agreement-with-tensorwave"
+        ],
+        "filing": [
+          "Fermi · Q3 2026 SEC filing and subsequent events",
+          "https://www.sec.gov/Archives/edgar/data/2071778/000207177826000058/frmi-20260930.htm"
+        ],
+        "update": [
+          "Fermi · Q3 2026 investor presentation",
+          "https://www.sec.gov/Archives/edgar/data/2071778/000121390026118351/ea031197701ex99-2.htm"
+        ]
+      },
+      "links": [
+        {
+          "sector": "colo",
+          "deal": "FRMI Matador 1",
+          "scope": "Phase",
+          "source": "filing",
+          "note": "Historical reference. The party reported the underlying lease was terminated in November 2026.",
+          "phase": "original"
+        },
+        {
+          "sector": "btm-power",
+          "deal": "Fermi America / refurbished turbines",
+          "scope": "Campus",
+          "source": "update",
+          "note": "Historical equipment reference. The later presentation reports progress by turbine class, with its own capacity bases."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "lease",
+          "phase": "original",
+          "track": "shell",
+          "date": "2026-08-09",
+          "status": "announced",
+          "title": "TensorWave build-to-suit lease signed",
+          "detail": "The initial lease named TensorWave TEX1 as tenant and contemplated staged delivery.",
+          "source": "lease",
+          "deal": "FRMI Matador 1"
+        },
+        {
+          "id": "power-framework",
+          "phase": "power",
+          "track": "power",
+          "date": "2026-08-11",
+          "status": "conditional",
+          "title": "Hillcore generation framework signed",
+          "detail": "The framework contemplates a separate gas, solar, and battery power center with Fermi as an anchor offtaker.",
+          "source": "filing"
+        },
+        {
+          "id": "hyperscaler-loi",
+          "phase": "hyperscaler",
+          "track": "shell",
+          "date": "2026-11-10",
+          "status": "conditional",
+          "title": "Separate hyperscaler letter of intent",
+          "detail": "Fermi disclosed a non-binding proposal to deliver around 600 MW of powered land to an unnamed investment-grade hyperscaler.",
+          "source": "filing"
+        },
+        {
+          "id": "lease-terminated",
+          "phase": "original",
+          "track": "shell",
+          "date": "2026-11-10",
+          "status": "cancelled",
+          "title": "TensorWave lease terminated",
+          "detail": "The October 31 closing deadline passed without extension. Fermi reports that the parties terminated the lease on November 10. A later, multi-site TensorWave compute announcement gives no allocation to Matador.",
+          "source": "filing",
+          "revision": [
+            "TensorWave lease",
+            "Binding lease announced Aug 2026",
+            "Terminated, per November filing"
+          ],
+          "reported": "2026-11-12",
+          "deal": "FRMI Matador 1"
+        }
+      ],
+      "operations": [
+        {
+          "phase": "power",
+          "label": "Power delivery"
+        },
+        {
+          "phase": "original",
+          "label": "Original TensorWave delivery",
+          "milestone": "lease-terminated",
+          "note": "Historical lease termination supersedes the delivery schedule."
+        },
+        {
+          "phase": "hyperscaler",
+          "label": "Hyperscaler compute service",
+          "note": "Letter of intent remains a proposal in the cited filing."
+        }
+      ]
+    }
+  ]
+}

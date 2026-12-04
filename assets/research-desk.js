@@ -1,5 +1,6 @@
 (() => {
   const data = window.dealResearchData;
+  const atlas = window.projectRecords;
   const profile = window.UX_PAGE;
   const table = document.getElementById("dealTable");
   const pane = document.getElementById("bottom");
@@ -60,6 +61,8 @@
   let followOnly = false;
   let updatesOnly = false;
   let recentOnly = false;
+  let projects = [];
+  let projectIndexReady = !atlas;
 
   const loadSector = async id => {
     if (id === sector) return;
@@ -113,7 +116,7 @@
   const message = element("output", "research-notice");
   message.setAttribute("aria-live", "polite");
   tools.append(message);
-  toolButtons.get("find").title = "Find a deal across dashboards (/)";
+  toolButtons.get("find").title = "Find a deal or project across dashboards (/)";
 
   function open(key, from) {
     if (!dialog.open && document.querySelector("dialog[open]")) return;
@@ -170,11 +173,13 @@
     const find = element("input", "research-input");
     find.type = "search";
     find.value = query;
-    find.placeholder = "Deal, company, ticker or site";
-    find.setAttribute("aria-label", "Search all infrastructure deals");
+    find.placeholder = "Deal, project, company, ticker or site";
+    find.setAttribute("aria-label", "Search all infrastructure deals and projects");
     const scope = element("select", "research-input");
     scope.setAttribute("aria-label", "Search sector");
-    for (const [value, text] of [["all","All sectors"], ...Object.entries(data.sectors)]) scope.add(new Option(text, value));
+    const scopes = [["all","All sectors"], ...Object.entries(data.sectors)];
+    if (atlas) scopes.push(["projects", "Projects"]);
+    for (const [value, text] of scopes) scope.add(new Option(text, value));
     scope.value = searchScope;
     const controls = element("div", "research-form");
     controls.append(find, scope);
@@ -196,17 +201,26 @@
       const available = searchScope === "all" ? Object.values(records).flat() : records[searchScope] || [];
       const matched = data.matching(available, query);
       const visible = matched.slice(0, 24);
-      resultButtons = visible.map(record => {
+      const projectMatches = atlas && (searchScope === "projects" || (searchScope === "all" && query.trim()))
+        ? projects.filter(project => atlas.matches(project, query)) : [];
+      const projectButtons = projectMatches.map(project => {
+        const item = button(project.name, () => location.assign(atlas.projectUrl(project.id)), "research-result research-project-result");
+        item.append(element("small", "", "Project · " + project.location + " · " + project.links.length + " linked deals"));
+        return item;
+      });
+      const dealButtons = visible.map(record => {
         const item = button(record.name, () => reveal(record.name, record.sector), "research-result");
         item.append(element("small", "", [data.sectors[record.sector], record.location, record.date].filter(Boolean).join(" · ")));
         return item;
       });
+      resultButtons = [...projectButtons, ...dealButtons];
       results.replaceChildren(...resultButtons.map(item => {
         const row = element("li"); row.append(item); return row;
       }));
       choice(0, false);
-      status.textContent = !indexReady ? "Loading other dashboards…" : partialIndex ? "Some dashboards could not be loaded." :
-        visible.length ? matched.length + " match" + (matched.length === 1 ? "" : "es") + (matched.length > visible.length ? " · showing first " + visible.length : "") : "No matching deals.";
+      const total = matched.length + projectMatches.length;
+      status.textContent = !indexReady || !projectIndexReady ? "Loading cross-sector results…" : partialIndex ? "Some dashboards could not be loaded." :
+        total ? total + (total === 1 ? " match" : " matches") + (total > resultButtons.length ? " · showing first " + resultButtons.length : "") : "No matching results.";
     }
     find.addEventListener("input", () => { query = find.value; populate(); });
     scope.addEventListener("change", () => { searchScope = scope.value; populate(); });
@@ -312,11 +326,13 @@
   }
 
   function watchKey(watch) {
+    if (watch.type === "project") return "project:" + watch.id;
     return [watch.type, watch.sector || "", data.normalize(watch.name)].join(":");
   }
   function hasWatch(watch) { return watches.some(item => watchKey(item) === watchKey(watch)); }
   function toggleWatch(watch) {
     if (!watch.name.trim()) return;
+    watches = storageArray("watch").filter(item => item && typeof item.name === "string");
     if (hasWatch(watch)) watches = watches.filter(item => watchKey(item) !== watchKey(watch));
     else watches = [...watches, watch].slice(-100);
     save("watch", watches);
@@ -327,6 +343,15 @@
     return watches.some(watch => {
       if (watch.type === "deal") return watch.sector === item.sector && watch.name === item.name;
       const query = data.normalize(watch.name);
+      if (watch.type === "project") return watch.id === item.projectId ||
+        projects.some(project => project.id === watch.id && project.links.some(link => link.sector === item.sector && link.deal === item.name));
+      if (item.projectId) {
+        const project = projects.find(entry => entry.id === item.projectId);
+        if (!project || !query) return false;
+        return watch.type === "company"
+          ? project.roles.some(role => data.normalize(role.name).includes(query))
+          : data.normalize(project.name + " " + project.location).includes(query);
+      }
       if (!query || !deal) return false;
       if (watch.type === "company") return deal.companies.some(company => data.normalize(company).includes(query));
       return data.normalize(deal.site).includes(query);
@@ -335,7 +360,7 @@
 
   function events() {
     const seen = new Set();
-    return [...history, ...visitChanges].sort((a, b) => b.time.localeCompare(a.time)).filter(item => {
+    return [...history, ...visitChanges, ...(atlas?.changes(projects) || [])].sort((a, b) => b.time.localeCompare(a.time)).filter(item => {
       const key = JSON.stringify([item.sector, item.name, item.kind, item.changes]);
       if (seen.has(key)) return false;
       seen.add(key);
@@ -343,7 +368,7 @@
     });
   }
   function renderInbox() {
-    section.append(element("p", "research-caption", "Recorded dataset changes and recent announcements. Visits and follows are saved in this browser."));
+    section.append(element("p", "research-caption", "Dataset changes, project milestones, and announcements. Visits and follows are saved in this browser."));
     const filters = element("div", "research-inline");
     for (const [text, checked, change] of [
       ["Following", followOnly, value => { followOnly = value; }],
@@ -388,9 +413,11 @@
         .slice(0, 50);
       list.replaceChildren(...visible.map(item => {
         const entry = element("li", "research-event");
-        const meta = element("div", "research-event-meta", [data.sectors[item.sector], item.kind, item.time.slice(0, 10)].join(" · "));
-        const name = button(item.name, () => reveal(item.name, item.sector), "research-event-name");
+        const meta = element("div", "research-event-meta", [item.projectId ? "Projects" : data.sectors[item.sector], item.kind, item.time.slice(0, 10)].join(" · "));
+        const name = button(item.name, () => item.projectId ? location.assign(atlas.projectUrl(item.projectId, item.phase, item.milestone)) :
+          reveal(item.name, item.sector), "research-event-name");
         entry.append(meta, name);
+        if (item.summary) entry.append(element("div", "research-project-event-summary", item.summary));
         if (item.changes.length) {
           const details = element("ul", "research-revisions");
           for (const change of item.changes) {
@@ -410,7 +437,7 @@
         if (links.children.length) entry.append(links);
         return entry;
       }));
-      if (!visible.length) list.append(element("li", "research-empty", inboxReady && indexReady ? "No changes match these filters." : "Loading changes…"));
+      if (!visible.length) list.append(element("li", "research-empty", inboxReady && indexReady && projectIndexReady ? "No changes match these filters." : "Loading changes…"));
     }
     follow.addEventListener("submit", event => {
       event.preventDefault();
@@ -560,6 +587,7 @@
     follow.classList.add("research-inspector-follow");
     actions.append(compare, follow);
     inspector.prepend(actions);
+    syncInspectorProjects();
     const rows = new Map(profile.sections(deal).flatMap(section => section.rows).map(row => [row[0], row]));
     for (const title of inspector.querySelectorAll(".secs section > dl > dt")) {
       const row = rows.get(title.textContent);
@@ -567,6 +595,25 @@
       addEvidence(title.nextElementSibling, deal, row);
     }
     syncInspectorButtons();
+  }
+
+  function syncInspectorProjects() {
+    if (!atlas || !inspected) return;
+    inspector.querySelector(".research-project-links")?.remove();
+    const related = atlas.related(projects, sector, inspected.n || inspected.deal);
+    if (!related.length) return;
+    const block = element("nav", "research-project-links");
+    block.setAttribute("aria-label", "Related projects");
+    for (const { project, link } of related) {
+      const anchor = element("a", "research-project-chip");
+      anchor.href = atlas.projectUrl(project.id, link.phase);
+      anchor.append(element("span", "", "View project"), element("strong", "", project.name + " ↗"));
+      const watch = atlas.target(project, link.phase);
+      const next = watch ? atlas.dateLabel(watch) + " target · " + watch.title : link.scope + " link";
+      anchor.append(element("small", "", next));
+      block.append(anchor);
+    }
+    inspector.querySelector(".research-inspector-tools")?.after(block);
   }
 
   function tableButton(name) {
@@ -602,6 +649,13 @@
     if (target.bottom > bounds.bottom) tableWrap.scrollTop += target.bottom - bounds.bottom + 2;
   });
   document.addEventListener("deal-inspected", event => enhanceInspector(event.detail));
+  for (const event of ["skinchange", "densityhandover"]) window.addEventListener(event, syncInspectorProjects);
+  window.addEventListener("storage", event => {
+    if (event.key !== atlas?.watchKey) return;
+    watches = storageArray("watch").filter(item => item && typeof item.name === "string");
+    syncInspectorButtons();
+    refreshInbox?.();
+  });
   document.addEventListener("deal-inspector-closed", () => {
     if (!returnToRow) return;
     const { name, top, left } = returnToRow;
@@ -638,6 +692,12 @@
   fetch(new URL("../assets/research-history.json", location.href), { cache: "no-cache" }).then(response =>
     response.ok ? response.json() : []).then(result => { if (Array.isArray(result)) history = result; }).catch(() => {}).finally(() => {
     inboxReady = true;
+    refreshInbox?.();
+  });
+  atlas?.load().then(result => { projects = result.projects; }).catch(() => {}).finally(() => {
+    projectIndexReady = true;
+    syncInspectorProjects();
+    refreshFind?.();
     refreshInbox?.();
   });
 })();
