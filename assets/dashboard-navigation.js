@@ -9,7 +9,7 @@
   const sectors = { colo: "Colocation", neocloud: "Neocloud", "btm-power": "BTM Power" };
   const brand = document.createElement("div");
   brand.className = "terminal-brand";
-  brand.innerHTML = '<svg class="hlj-peak" aria-hidden="true" width="29" height="17" viewBox="0 0 340 199"><use href="../assets/hlj-brand.svg#mark"/></svg>' +
+  brand.innerHTML = '<svg class="hlj-peak" aria-hidden="true" width="29" height="19" viewBox="0 0 686 447"><use href="../assets/hlj-crest.svg#mark"/></svg>' +
     '<strong>HLJ Capital Advisors</strong>';
 
   const modules = document.createElement("nav");

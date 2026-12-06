@@ -16,17 +16,17 @@
 }
 
 .hlj-wordmark {
-  width: min(100%, clamp(160px, 20vw, 222px));
+  width: min(100%, clamp(144px, 18vw, 200px));
   height: auto;
   color: #f9fbff;
 }
 
-.forge2-landing .card .hlj-wordmark { width: min(100%, 188px); }
+.forge2-landing .card .hlj-wordmark { width: min(100%, 172px); }
 .forge2-landing .card h1:has(.hlj-wordmark) { margin-bottom: 14px; }
-html:is([data-skin="light1"], [data-skin="hookem1"]) .hlj-wordmark { color: #081c3d; }
+html:is([data-skin="light1"], [data-skin="hookem1"]) .hlj-wordmark { color: #0b2040; }
 
 .hlj-peak { width: 29px; height: auto; }
-html[data-skin="light1"] .nav .hlj-peak { color: #081c3d; }
+html[data-skin="light1"] .nav .hlj-peak { color: #0b2040; }
 .terminal-brand .hlj-peak {
   width: 37px;
   height: 28px;
