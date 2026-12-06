@@ -16,6 +16,13 @@ Entry format:
 
 <!-- entries below -->
 
+## AZIO AI / unnamed enterprise customer (neocloud) - announced 2026-12-01
+- Found: 2026-12-06
+- Parties: AZIO AI Holdings (AZIO) -> unnamed enterprise AI compute customer. AZIO does not own the hardware: capacity comes from a matching supply agreement with Konsttech LTD (KONST), Taipei.
+- Disclosed terms: 576 NVIDIA B300 (Blackwell Ultra) GPUs on 72 nodes (8 per node); contracted minimum 1.296 exaFLOPS FP16; agreement signed 2026-11-19; scheduled customer service fees of about $90.1M in aggregate through July 2031; $10M customer deposit, of which about $2.27M received as a first installment (a 2026-12-03 headline reports a further $4.4M, not opened); AZIO's spread between customer fees and supplier fees is about $473,000 over the whole term before other expenses, with substantially all fees passing through to KONST.
+- Not disclosed: service start date (so term in years is not known), annual revenue, price per GPU-hour, capex (AZIO buys no GPUs), site, IT MW, customer name. AZIO says the $90.1M is not expected recognised revenue and that gross or net accounting is still under review, so this is a pass-through resale rather than an owned-cluster contract; the owner may prefer not to model it.
+- Sources: https://www.webdisclosure.com/press-release/azio-ai-holdings-nasdaq-azio-executes-first-enterprise-gpu-cloud-compute-services-agreement-yUjvA8yXVZA (company press release text, 2026-12-01), https://finviz.com/news/428701/azio-ai-901-million-enterprise-gpu-cloud-agreement-covers-576-nvidia-b300-blackwell-ultra-gpus-through-july-2031 (follow-up company release, GlobeNewswire, 2026-12-01)
+
 ## Nebius reseller-channel GPU contracts (neocloud) - announced 2026-12-01
 - Found: 2026-12-04
 - Parties: Nebius Group (NBIS) -> (1) unnamed global investment firm, via CDW with TD SYNNEX as distributor; (2) unnamed stealth-mode AI computing company, via CDW; (3) unnamed developer of AI models for robotics, via World Wide Technology; (4) TD SYNNEX itself, for its robotics development and testing
