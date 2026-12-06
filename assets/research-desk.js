@@ -12,7 +12,10 @@
   const queryParams = new URLSearchParams(location.search);
   const fromProject = queryParams.get("fromProject");
   let projectContext;
-  const storage = "aiComps:research:";
+  const access = document.querySelector('meta[name="hlj-grants"]');
+  const viewer = document.querySelector('meta[name="hlj-viewer"]')?.content;
+  const storage = viewer ? "aiComps:access:" + viewer + ":research:" : "aiComps:research:";
+  const persistent = key => !access || (key !== "changes" && !key.startsWith("snapshot:"));
   const names = new Map(profile.deals().map(deal => [deal.n || deal.deal, deal]));
   const records = { [sector]: data.snapshot(sector, profile.deals()) };
   const options = [
@@ -32,9 +35,11 @@
     return node;
   };
   const read = (key, fallback) => {
+    if (!persistent(key)) return fallback;
     try { return JSON.parse(localStorage.getItem(storage + key)) ?? fallback; } catch { return fallback; }
   };
   const save = (key, value) => {
+    if (!persistent(key)) return;
     try { localStorage.setItem(storage + key, JSON.stringify(value)); } catch {}
   };
   const storageArray = key => {
@@ -66,7 +71,8 @@
   let updatesOnly = false;
   let recentOnly = false;
   let projects = [];
-  let projectIndexReady = !atlas;
+  const permittedProjects = !access || access.content.split(",").includes("projects");
+  let projectIndexReady = !atlas || !permittedProjects;
   let siteQuery = "";
   let siteCoverage = "all";
 
@@ -792,7 +798,8 @@
     if (current) enhanceInspector(current);
   }
 
-  Promise.allSettled(Object.keys(data.sectors).map(loadSector)).then(result => {
+  const allowedSectors = access ? access.content.split(",").filter(id => Object.hasOwn(data.sectors, id)) : Object.keys(data.sectors);
+  Promise.allSettled(allowedSectors.map(loadSector)).then(result => {
     partialIndex = result.some(item => item.status === "rejected");
     indexReady = true;
     recordChanges();
@@ -804,7 +811,7 @@
     inboxReady = true;
     refreshInbox?.();
   });
-  atlas?.load().then(result => { projects = result.projects; }).catch(() => {}).finally(() => {
+  if (permittedProjects) atlas?.load().then(result => { projects = result.projects; }).catch(() => {}).finally(() => {
     projectIndexReady = true;
     installProjectContext();
     syncInspectorProjects();

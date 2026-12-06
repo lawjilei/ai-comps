@@ -1,6 +1,6 @@
 (() => {
   const header = document.querySelector(".top header");
-  const titles = header?.querySelectorAll(".nav-menu a");
+  const titles = header?.querySelectorAll(".nav-menu [data-route]");
   const workspace = document.querySelector(".scroll");
   const charts = workspace?.querySelector(".charts");
   const deals = document.getElementById("bottom");

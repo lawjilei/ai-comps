@@ -17,7 +17,8 @@
     all: "All linked projects", approvals: "Open approvals", targets: "Published targets",
     utilities: "Power disclosures", water: "Water disclosures"
   };
-  const watchKey = "aiComps:research:watch";
+  const viewer = document.querySelector('meta[name="hlj-viewer"]')?.content;
+  const watchKey = viewer ? "aiComps:access:" + viewer + ":research:watch" : "aiComps:research:watch";
   const clean = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const tokens = value => clean(value).split(" ").filter(Boolean);
   const storage = {
