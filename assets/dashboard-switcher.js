@@ -5,14 +5,16 @@
     ["btm-power", "BTM Power Comps KPI Visualizer", "Behind-the-meter power deal comps", "https://claude.ai/artifact/WtpVZCMBnhqcUyRmytaQ4i"],
     ["projects", "Projects", "Campus timelines across shell, compute and power"]
   ];
-  const isLocal = /(?:^|\.)(?:github\.io|preview\.chatgpt\.site)$/.test(location.hostname)
+  const access = document.querySelector('meta[name="hlj-grants"]');
+  const grants = access ? access.content.split(',') : null;
+  const isLocal = grants || /(?:^|\.)(?:github\.io|preview\.chatgpt\.site)$/.test(location.hostname)
     || ["localhost", "127.0.0.1"].includes(location.hostname);
 
   window.populateDashboardSwitcher = (menu, active) => {
     const label = document.createElement("div");
     label.className = "lbl";
     label.textContent = "Switch dashboard";
-    const links = dashboards.map(([id, title, description, artifact]) => {
+    const links = dashboards.filter(([id]) => !grants || grants.includes(id)).map(([id, title, description, artifact]) => {
       const link = document.createElement("a");
       link.dataset.route = id;
       link.dataset.local = "../" + id + "/";

@@ -29,7 +29,9 @@
   const trackColors = { shell: "var(--project-series-2)", compute: "var(--project-series-1)", power: "var(--project-series-3)" };
   const initialQuery = new URLSearchParams(location.search);
   const timelineState = { expanded: new Set() };
-  const returnKey = id => "aiComps:projects:session:" + id;
+  const viewer = document.querySelector('meta[name="hlj-viewer"]')?.content;
+  const prefix = viewer ? "aiComps:access:" + viewer + ":" : "aiComps:";
+  const returnKey = id => prefix + "projects:session:" + id;
   const returnId = initialQuery.get("resume") === "1" ? initialQuery.get("project") : null;
   let returnState;
   if (returnId) {

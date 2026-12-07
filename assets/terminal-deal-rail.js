@@ -50,7 +50,9 @@
       .filter(({ date }) => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date))
       .sort((a, b) => b.date.localeCompare(a.date))
       .slice(0, defaultLimit).map(({ name }) => name);
-    const storageKey = "aiComps:dealRail:" + (id || PAGE_ID);
+    const viewer = document.querySelector('meta[name="hlj-viewer"]')?.content;
+    const storagePrefix = viewer ? "aiComps:access:" + viewer + ":" : "aiComps:";
+    const storageKey = storagePrefix + "dealRail:" + (id || PAGE_ID);
     const titleCase = noun[0].toUpperCase() + noun.slice(1);
     const singular = noun.slice(0, -1);
     const desktop = matchMedia("(min-width: 1120px) and (hover: hover)");
