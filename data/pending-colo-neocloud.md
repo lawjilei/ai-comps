@@ -16,6 +16,13 @@ Entry format:
 
 <!-- entries below -->
 
+## MEEZA / unnamed global hyperscaler, Qatar (colo) - announced 2026-12-02
+- Found: 2026-12-07
+- Parties: MEEZA QSTP (listed on the Qatar Stock Exchange) -> unnamed global hyperscaler, described by MEEZA as one of the fastest-growing cloud service providers. MEEZA calls it a continued partnership, so the tenant is probably an existing customer; the release does not say whether this is new space or an extension.
+- Disclosed terms: leasing agreement for 3.6 MW of operational (already built) data centre capacity in Qatar; contract value QAR 444 million (about $122M at the pegged rate, as converted by the trade press, not by MEEZA).
+- Not disclosed: term in years and extension options, annual rent, rent per MW per year, start date, capex and who funds it, prepayments, which MEEZA facility, PUE. Without the term, annual rent cannot be derived. Non-US lessor and small size; the owner may prefer not to model it.
+- Sources: https://www.meeza.net/meeza-signs-qar-444-million-agreement-to-power-global-hyperscalers-cloud-and-ai-growth-in-qatar/ (company press release, 2026-12-02), https://www.saudigulfprojects.com/2026/12/meeza-qar-444-million-122-million-data-centre-lease-global-hyperscaler-qatar/
+
 ## AZIO AI / unnamed enterprise customer (neocloud) - announced 2026-12-01
 - Found: 2026-12-06
 - Parties: AZIO AI Holdings (AZIO) -> unnamed enterprise AI compute customer. AZIO does not own the hardware: capacity comes from a matching supply agreement with Konsttech LTD (KONST), Taipei.
