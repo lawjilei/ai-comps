@@ -1,4 +1,4 @@
-import { activityDays, now, workspaces } from './store.mjs';
+import { activityDays, now, workspaces } from './config.mjs';
 
 export const html = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -24,7 +24,7 @@ const message = value => value ? `<p class="message" role="alert">${html(value)}
 const signOut = '<form action="/logout" method="post"><button class="secondary" type="submit">Sign out</button></form>';
 const siteLink = '<a class="quiet-link" href="/">Workspaces</a>';
 
-export function login({ owner, next = '/', error = '', expired = false }) {
+export function login({ owner, next = '/', error = '', expired = false, setup = false }) {
   return page(owner ? 'Owner sign in' : 'Workspace sign in', `
     <section class="panel entry-panel" aria-labelledby="title">
       <p class="eyebrow">${owner ? 'Access administration' : 'AI Infrastructure Comps'}</p>
@@ -39,8 +39,24 @@ export function login({ owner, next = '/', error = '', expired = false }) {
         </label>
         <button type="submit">Sign in</button>
       </form>
+      ${setup ? '<p><a href="/admin/setup">Set up owner access</a></p>' : ''}
       ${owner ? '' : '<p class="fine">Workspace visits are recorded with the passcode used, time, and approximate network location.</p>'}
     </section>`, { links: owner ? '<a class="quiet-link" href="/login">Guest sign in</a>' : '' });
+}
+
+export function setup(error = '') {
+  return page('Set up owner access', `
+    <section class="panel entry-panel" aria-labelledby="title">
+      <p class="eyebrow">Access administration</p><h1 id="title">Set up owner access</h1>
+      <p class="intro">Use your one-time setup key and choose your owner passphrase.</p>
+      ${message(error)}
+      <form method="post" action="/admin/setup" class="stack">
+        <label>Setup key<input name="setup" type="password" required maxlength="43" autocomplete="off"></label>
+        <label>New passphrase<input name="password" type="password" required minlength="20" maxlength="256" autocomplete="new-password"></label>
+        <label>Confirm passphrase<input name="confirm" type="password" required minlength="20" maxlength="256" autocomplete="new-password"></label>
+        <button type="submit">Set owner passphrase</button>
+      </form>
+    </section>`);
 }
 
 export function notice(title, detail, viewer) {
