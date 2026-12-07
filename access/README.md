@@ -38,3 +38,11 @@ By default the console reports a masked network prefix, IPv4 /24 or IPv6 /64. Fo
 node --test tests/passcode-access.test.mjs tests/project-capacity*.test.cjs
 node scripts/verify-project-records.cjs
 ```
+
+## Managed Sites deployment
+
+The Worker build reuses the Node service routes and stores passcodes, sessions, rate limits, and visit history in D1. To package it, run `node access/build-sites.mjs <site-project-id> <output-directory>`. The generated artifact serves dashboard files through the access check. Keep the artifact and source in private hosting storage when adding nonpublic data.
+
+Set `ACCESS_ORIGIN` to the published HTTPS origin. An initially empty database accepts owner setup at `/admin/setup` only when the submitted one-time key matches the SHA-256 digest supplied in the `ACCESS_BOOTSTRAP_SHA256` runtime secret. Generate that key from 32 cryptographically random bytes encoded as base64url and provide it to the owner through a private channel. The first successful setup consumes the key by creating the sole owner record. Later requests redirect to owner sign-in.
+
+Run `node --test tests/passcode-sites.test.mjs` to test the packaged worker and shared SQLite queries. The managed deployment uses Cloudflare's request metadata for network and approximate location when available.

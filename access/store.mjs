@@ -1,23 +1,16 @@
 import { randomBytes, createHash, scrypt, timingSafeEqual } from 'node:crypto';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { promisify } from 'node:util';
+import { sql } from './sql.mjs';
 
-export const workspaces = Object.freeze({
-  colo: 'Colocation',
-  neocloud: 'Neocloud',
-  'btm-power': 'BTM Power',
-  projects: 'Projects',
-});
+import { day, activityDays, guestLifetime, now, ownerLifetime, workspaces } from './config.mjs';
 
+export { activityDays, guestLifetime, now, ownerLifetime, workspaces } from './config.mjs';
+
+const schema = readFileSync(new URL('./migrations/0000_access.sql', import.meta.url), 'utf8');
 const derive = promisify(scrypt);
-const day = 86_400;
-export const guestLifetime = 7 * day;
-export const ownerLifetime = 8 * 3_600;
-export const activityDays = 90;
-
-export const now = () => Math.floor(Date.now() / 1000);
 export const token = () => randomBytes(32).toString('base64url');
 export const digest = value => createHash('sha256').update(value).digest('hex');
 
@@ -45,83 +38,31 @@ export function openStore(filename) {
       PRAGMA journal_mode = WAL;
       PRAGMA foreign_keys = ON;
       PRAGMA busy_timeout = 3000;
-      CREATE TABLE IF NOT EXISTS owner (
-        id INTEGER PRIMARY KEY CHECK (id = 1),
-        password_hash TEXT NOT NULL
-      ) STRICT;
-      CREATE TABLE IF NOT EXISTS passcodes (
-        id INTEGER PRIMARY KEY,
-        label TEXT NOT NULL,
-        hash TEXT NOT NULL UNIQUE,
-        grants TEXT NOT NULL,
-        created_at INTEGER NOT NULL,
-        expires_at INTEGER,
-        revoked_at INTEGER
-      ) STRICT;
-      CREATE TABLE IF NOT EXISTS sessions (
-        hash TEXT PRIMARY KEY,
-        passcode_id INTEGER REFERENCES passcodes (id),
-        expires_at INTEGER NOT NULL
-      ) STRICT;
-      CREATE INDEX IF NOT EXISTS session_passcode ON sessions (passcode_id);
-      CREATE TABLE IF NOT EXISTS activity (
-        id INTEGER PRIMARY KEY,
-        passcode_id INTEGER NOT NULL REFERENCES passcodes (id),
-        workspace TEXT NOT NULL,
-        happened_at INTEGER NOT NULL,
-        network TEXT NOT NULL,
-        place TEXT NOT NULL
-      ) STRICT;
-      CREATE INDEX IF NOT EXISTS activity_time ON activity (happened_at, id);
-      CREATE INDEX IF NOT EXISTS activity_passcode ON activity (passcode_id, happened_at);
-      CREATE TABLE IF NOT EXISTS limits (
-        bucket TEXT PRIMARY KEY,
-        start_at INTEGER NOT NULL,
-        count INTEGER NOT NULL
-      ) STRICT;
     `);
+    db.exec(schema);
   } finally {
     process.umask(previousUmask);
   }
-  const owner = db.prepare('SELECT password_hash FROM owner WHERE id = 1');
-  const updateOwner = db.prepare('INSERT INTO owner VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET password_hash = excluded.password_hash');
-  const clearOwners = db.prepare('DELETE FROM sessions WHERE passcode_id IS NULL');
-  const newCode = db.prepare('INSERT INTO passcodes (label, hash, grants, created_at, expires_at) VALUES (?, ?, ?, ?, ?)');
-  const codeByHash = db.prepare('SELECT id FROM passcodes WHERE hash = ? AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > ?)');
-  const createSession = db.prepare('INSERT INTO sessions VALUES (?, ?, ?)');
-  const getSession = db.prepare(`
-    SELECT s.passcode_id, p.label, p.grants FROM sessions s
-    LEFT JOIN passcodes p ON s.passcode_id = p.id
-    WHERE s.hash = ? AND s.expires_at > ?
-      AND (s.passcode_id IS NULL OR (p.revoked_at IS NULL AND (p.expires_at IS NULL OR p.expires_at > ?)))
-  `);
-  const dropSession = db.prepare('DELETE FROM sessions WHERE hash = ?');
-  const updateCode = db.prepare('UPDATE passcodes SET label = ?, grants = ?, expires_at = ? WHERE id = ? AND revoked_at IS NULL');
-  const revokeCode = db.prepare('UPDATE passcodes SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL');
-  const clearCodeSessions = db.prepare('DELETE FROM sessions WHERE passcode_id = ?');
-  const code = db.prepare('SELECT id, label, grants, created_at, expires_at, revoked_at FROM passcodes WHERE id = ?');
-  const codes = db.prepare('SELECT id, label, grants, created_at, expires_at, revoked_at FROM passcodes ORDER BY id DESC');
-  const events = db.prepare(`
-    SELECT a.id, a.passcode_id, p.label, a.workspace, a.happened_at, a.network, a.place
-    FROM activity a JOIN passcodes p ON p.id = a.passcode_id
-    WHERE a.happened_at >= ? AND a.id < ? AND (? = 0 OR a.passcode_id = ?) AND (? = '' OR a.workspace = ?)
-    ORDER BY a.id DESC LIMIT 51
-  `);
-  const counts = db.prepare(`
-    SELECT passcode_id, workspace, count(*) AS total, max(happened_at) AS latest
-    FROM activity WHERE happened_at >= ? GROUP BY passcode_id, workspace
-  `);
-  const log = db.prepare('INSERT INTO activity (passcode_id, workspace, happened_at, network, place) VALUES (?, ?, ?, ?, ?)');
-  const rate = db.prepare(`
-    INSERT INTO limits VALUES (?, ?, 1)
-    ON CONFLICT (bucket) DO UPDATE SET
-      start_at = CASE WHEN start_at <= ? THEN excluded.start_at ELSE start_at END,
-      count = CASE WHEN start_at <= ? THEN 1 ELSE count + 1 END
-    RETURNING count
-  `);
-  const cleanEvents = db.prepare('DELETE FROM activity WHERE happened_at < ?');
-  const cleanLimits = db.prepare('DELETE FROM limits WHERE start_at < ?');
-  const cleanSessions = db.prepare('DELETE FROM sessions WHERE expires_at <= ?');
+  const owner = db.prepare(sql.owner);
+  const updateOwner = db.prepare(sql.updateOwner);
+  const clearOwners = db.prepare(sql.clearOwners);
+  const newCode = db.prepare(sql.newCode);
+  const codeByHash = db.prepare(sql.codeByHash);
+  const createSession = db.prepare(sql.createSession);
+  const getSession = db.prepare(sql.getSession);
+  const dropSession = db.prepare(sql.dropSession);
+  const updateCode = db.prepare(sql.updateCode);
+  const revokeCode = db.prepare(sql.revokeCode);
+  const clearCodeSessions = db.prepare(sql.clearCodeSessions);
+  const code = db.prepare(sql.code);
+  const codes = db.prepare(sql.codes);
+  const events = db.prepare(sql.events);
+  const counts = db.prepare(sql.counts);
+  const log = db.prepare(sql.log);
+  const rate = db.prepare(sql.rate);
+  const cleanEvents = db.prepare(sql.cleanEvents);
+  const cleanLimits = db.prepare(sql.cleanLimits);
+  const cleanSessions = db.prepare(sql.cleanSessions);
   const withGrants = row => row && { ...row, grants: row.grants ? JSON.parse(row.grants) : Object.keys(workspaces) };
 
   function transaction(operation) {
@@ -139,6 +80,7 @@ export function openStore(filename) {
   return {
     close: () => db.close(),
     ownerHash: () => owner.get()?.password_hash,
+    verifyOwner,
     setOwner: hash => transaction(() => { updateOwner.run(hash); clearOwners.run(); }),
     createCode(label, grants, expiry) {
       const secret = 'HLJ-' + randomBytes(18).toString('base64url');
@@ -176,6 +118,12 @@ export function openStore(filename) {
     log: (id, workspace, network, place) => log.run(id, workspace, now(), network, place),
     counts: () => counts.all(now() - activityDays * day),
     events: ({ before, id, workspace }) => events.all(now() - activityDays * day, before, id, id, workspace, workspace),
+    dashboard(filters) {
+      const cutoff = now() - activityDays * day;
+      const { before, id, workspace } = filters;
+      return { passcodes: codes.all().map(withGrants), counts: counts.all(cutoff),
+        events: events.all(cutoff, before, id, id, workspace, workspace) };
+    },
     limited(bucket, max) {
       const time = now();
       const cutoff = time - 15 * 60;
