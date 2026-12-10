@@ -16,6 +16,13 @@ Entry format:
 
 <!-- entries below -->
 
+## ChronoScale / Together AI, 18-month H100 extension (neocloud) - announced 2026-12-07
+- Found: 2026-12-10
+- Parties: ChronoScale Holdings (CHRN) -> Together AI (Together Computer, Inc.). ChronoScale's own release names only "an AI-native customer"; the customer name comes from the company's 8-K as summarised by filing trackers and trade press. This is a renewal of capacity the customer already uses, not new GPUs.
+- Disclosed terms: from the company release: 18-month extension of an existing compute agreement, with pricing 72% above the prior contract. From the 8-K as reported second-hand (this run could not open the filing itself): Addendum 7 covering 3,072 NVIDIA H100 GPUs in two clusters (1,024 and 2,048), fixed hourly rate per GPU (rate redacted), 18-month term starting 2027-03-01, no termination for convenience; ChronoScale must finish network upgrades by 2027-03-01 or the customer may terminate or take a price cut for the affected site; the earlier addenda run to 2027-02-28.
+- Not disclosed: contract value, annual revenue, price per GPU-hour (old or new), capex, prepayment, site, IT MW. Without a rate or value no revenue figure can be derived. The owner should confirm the GPU count and start date against the 8-K before modelling.
+- Sources: https://ir.chronoscale.com/press-releases/detail/797/chronoscale-secures-72-price-increase-on-existing-gpu (company press release, 2026-12-07), https://www.sec.gov/Archives/edgar/data/1549084/000149315226055766/ex99-1.htm (same release as an 8-K exhibit), https://secwatch.observer/filing/0001493152-26-055766 and https://theinference.org/article/together-ai-re-locks-3-072-h100s-from-chronoscale-for-18-months-at-a-72-higher-rate (summaries of the 8-K body)
+
 ## MEEZA / unnamed global hyperscaler, Qatar (colo) - announced 2026-12-02
 - Found: 2026-12-07
 - Parties: MEEZA QSTP (listed on the Qatar Stock Exchange) -> unnamed global hyperscaler, described by MEEZA as one of the fastest-growing cloud service providers. MEEZA calls it a continued partnership, so the tenant is probably an existing customer; the release does not say whether this is new space or an extension.
