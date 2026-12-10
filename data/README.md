@@ -130,7 +130,7 @@ When a supplier sells and installs generators that the customer will own, use `E
   "val": null,
   "valBasis": null,
   "ll": [31.9973, -102.0779],
-  "approx": true,
+  "approx": false,
   "country": "US"
 }
 ```
@@ -139,7 +139,8 @@ When a supplier sells and installs generators that the customer will own, use `E
 - `term` / `ext`: base term and extension options in years; `null` if not disclosed.
 - `ann`: announcement date. `cod`: first power, as `YYYY` or `YYYY-MM`.
 - `val` (in $ millions) and `valBasis` (what the figure is) go together. Only disclosed or directly computable figures.
-- `ll`: latitude and longitude. Use the town centre and `"approx": true` unless the site itself is published.
+- `ll`: latitude and longitude. Use the town centre unless the site itself is published; the map labels every point as city-level.
+- `approx`: set `true` only when the announcement date `ann` is approximate. The page shows such dates with a leading `~` and tags them as estimated. Always pass it explicitly: the script defaults to `true` when it is left out.
 - Optional inputs the script converts and then drops:
   - `"capex": [usd_millions, mw, "label"]` gives $/kW.
   - `"rev": [usd_millions, mw, years, "label"]` gives $/kW-month.
