@@ -21,6 +21,20 @@ Entry format:
 > AZIO enterprise customer; NBIS reseller-channel contracts (Dec-26)). They stay listed here until the owner clears
 > them, because the spreadsheet model outputs are still missing.
 
+## ResetData (Centuria) / unnamed South Korean multinational, B300 at AIF6 (neocloud) - announced 2026-12-09
+- Found: 2026-12-11
+- Parties: ResetData (private Australian AI cloud; Centuria Capital Group, ASX: CNI, is lifting its holding from 50% to about 65%) -> unnamed investment-grade, listed South Korean multinational.
+- Disclosed terms: GPU capacity contract worth more than A$200 million, which Centuria says is US$135 million converted at AUD/USD 0.66 on 2026-12-08; term of about three years with minimum take-or-pay commitments; NVIDIA B300 GPUs; initial deployment of about 2 MW at ResetData's AIF6 facility in Australia; first deployment scheduled for February 2027. Centuria is putting in a further A$80 million (from its June 2026 equity raise) to fund the deployment.
+- Not disclosed: GPU count, whether the 2 MW is IT load, exact term and start date, annual revenue, price per GPU-hour, total capex, prepayment, city of AIF6. Dividing US$135M by three years would give about US$45M a year, but the term is only stated as "about" three years, so no annual figure is recorded. Non-US provider and small size; the owner may prefer not to model it.
+- Sources: https://centuria.com.au/news/centuria-advances-sovereign-ai-and-property-platforms-as-resetdata-secures-customer-contract-worth-more-than-a200-million/ (Centuria release, 2026-12-09), https://www.datacenterdynamics.com/en/news/resetdata-secures-au200m-lease-agreement-with-south-korea-multinational/
+
+## Scala Data Centers / Cerebras, Tamboré campus, Brazil (colo) - announced 2026-12-07
+- Found: 2026-12-11
+- Parties: Scala Data Centers (private) -> Cerebras Systems. Cerebras's first inference deployment in Brazil.
+- Disclosed terms: agreement for Scala to host an initial 32.5 MW of "critical capacity" for Cerebras at Scala's Tamboré campus in Barueri, Greater São Paulo; supplied with 100% certified renewable energy. The release does not say whether critical capacity means IT load, and does not call the agreement a lease.
+- Not disclosed: term and extension options, contract value, annual rent, rent per MW, start date, capex and who funds it, prepayments, PUE, any contractual expansion right (the release only says the campus has room to grow). Private lessor outside the US; the owner may prefer not to model it.
+- Sources: https://www.cerebras.ai/press-release/scala-data-centers-to-host-cerebras-first-ai-inference-deployment-in-brazil (joint release, 2026-12-07), https://www.datacenterdynamics.com/en/news/scala-data-centers-to-host-cerebras-infrastructure-in-brazil/
+
 ## ChronoScale / Together AI, 18-month H100 extension (neocloud) - announced 2026-12-07
 - Found: 2026-12-10
 - Parties: ChronoScale Holdings (CHRN) -> Together AI (Together Computer, Inc.). ChronoScale's own release names only "an AI-native customer"; the customer name comes from the company's 8-K as summarised by filing trackers and trade press. This is a renewal of capacity the customer already uses, not new GPUs.
