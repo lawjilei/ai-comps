@@ -21,6 +21,10 @@ Entry format:
 > AZIO enterprise customer; NBIS reseller-channel contracts (Dec-26)). They stay listed here until the owner clears
 > them, because the spreadsheet model outputs are still missing.
 
+> 2026-12-11: the owner asked for the two entries found today to be published. They now appear as "ResetData South
+> Korean multinational" on the neocloud page and "Scala Tamboré (Cerebras)" on the colo page (private tier), with
+> their disclosed terms and blank model outputs. They stay listed here until the owner clears them.
+
 ## ResetData (Centuria) / unnamed South Korean multinational, B300 at AIF6 (neocloud) - announced 2026-12-09
 - Found: 2026-12-11
 - Parties: ResetData (private Australian AI cloud; Centuria Capital Group, ASX: CNI, is lifting its holding from 50% to about 65%) -> unnamed investment-grade, listed South Korean multinational.

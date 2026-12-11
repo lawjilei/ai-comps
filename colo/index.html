@@ -878,7 +878,8 @@ const PRIVATE_DEALS = [
   {deal:"Microsoft Fairwater WI",ticker:"MSFT",tier:"Private",tenant:"Microsoft (self-build)",announced:"2025-09-18",baseTermYrs:null,option1Yrs:null,option2Yrs:null,option3Yrs:null,start:"2026-06-30",end:null,baseTcvMm:null,fullTcvMm:null,arrMm:null,totalNoiMm:null,avgNoiYrMm:null,noiMargin:null,itMw:null,pue:null,arrPerMw:null,y1RentPerMwYr:null,y1RentTag:null,y1NoiPerMwYr:null,y1NoiTag:null,capexPerMw:null,capexMm:7300,tcvCapex:null,prepayMm:0,xirr:null,npv10:null,npvPerMw:null,pps:null,pctPrice:null,noiMarginPct:null,xirrPct:null,pctPricePct:null,isWyfi:false},
   {deal:"Microsoft Fairwater Atlanta",ticker:"MSFT",tier:"Private",tenant:"Microsoft",announced:"2025-11-12",baseTermYrs:null,option1Yrs:null,option2Yrs:null,option3Yrs:null,start:"2025-10-31",end:null,baseTcvMm:null,fullTcvMm:null,arrMm:null,totalNoiMm:null,avgNoiYrMm:null,noiMargin:null,itMw:636,pue:null,arrPerMw:null,y1RentPerMwYr:null,y1RentTag:null,y1NoiPerMwYr:null,y1NoiTag:null,capexPerMw:null,capexMm:null,tcvCapex:null,prepayMm:0,xirr:null,npv10:null,npvPerMw:null,pps:null,pctPrice:null,noiMarginPct:null,xirrPct:null,pctPricePct:null,isWyfi:false},
   {deal:"Amazon Project Rainier",ticker:"AMZN",tier:"Private",tenant:"AWS / Anthropic",announced:"2024-04-25",baseTermYrs:null,option1Yrs:null,option2Yrs:null,option3Yrs:null,start:"2025-10-29",end:null,baseTcvMm:null,fullTcvMm:null,arrMm:null,totalNoiMm:null,avgNoiYrMm:null,noiMargin:null,itMw:null,pue:null,arrPerMw:null,y1RentPerMwYr:null,y1RentTag:null,y1NoiPerMwYr:null,y1NoiTag:null,capexPerMw:null,capexMm:11000,tcvCapex:null,prepayMm:0,xirr:null,npv10:null,npvPerMw:null,pps:null,pctPrice:null,noiMarginPct:null,xirrPct:null,pctPricePct:null,isWyfi:false},
-  {deal:"Giga Project Clay (Hunt County)",ticker:"GIGA",tier:"Private",tenant:"US AI cloud provider (undisclosed)",announced:"2026-11-17",baseTermYrs:10,option1Yrs:null,option2Yrs:null,option3Yrs:null,start:"2027-05-31",end:null,baseTcvMm:1000,fullTcvMm:null,arrMm:null,totalNoiMm:null,avgNoiYrMm:null,noiMargin:null,itMw:null,siteMw:60,siteMwBasis:"Leased capacity as announced (IT vs utility not stated)",pue:null,arrPerMw:null,y1RentPerMwYr:null,y1RentTag:null,y1NoiPerMwYr:null,y1NoiTag:null,capexPerMw:null,capexMm:null,tcvCapex:null,prepayMm:null,xirr:null,npv10:null,npvPerMw:null,pps:null,pctPrice:null,noiMarginPct:null,xirrPct:null,pctPricePct:null,isWyfi:false}
+  {deal:"Giga Project Clay (Hunt County)",ticker:"GIGA",tier:"Private",tenant:"US AI cloud provider (undisclosed)",announced:"2026-11-17",baseTermYrs:10,option1Yrs:null,option2Yrs:null,option3Yrs:null,start:"2027-05-31",end:null,baseTcvMm:1000,fullTcvMm:null,arrMm:null,totalNoiMm:null,avgNoiYrMm:null,noiMargin:null,itMw:null,siteMw:60,siteMwBasis:"Leased capacity as announced (IT vs utility not stated)",pue:null,arrPerMw:null,y1RentPerMwYr:null,y1RentTag:null,y1NoiPerMwYr:null,y1NoiTag:null,capexPerMw:null,capexMm:null,tcvCapex:null,prepayMm:null,xirr:null,npv10:null,npvPerMw:null,pps:null,pctPrice:null,noiMarginPct:null,xirrPct:null,pctPricePct:null,isWyfi:false},
+  {deal:"Scala Tamboré (Cerebras)",ticker:"SCALA",tier:"Private",tenant:"Cerebras",announced:"2026-12-07",baseTermYrs:null,option1Yrs:null,option2Yrs:null,option3Yrs:null,start:null,end:null,baseTcvMm:null,fullTcvMm:null,arrMm:null,totalNoiMm:null,avgNoiYrMm:null,noiMargin:null,itMw:null,siteMw:32.5,siteMwBasis:"Critical capacity as announced (not defined as IT load)",pue:null,arrPerMw:null,y1RentPerMwYr:null,y1RentTag:null,y1NoiPerMwYr:null,y1NoiTag:null,capexPerMw:null,capexMm:null,tcvCapex:null,prepayMm:null,xirr:null,npv10:null,npvPerMw:null,pps:null,pctPrice:null,noiMarginPct:null,xirrPct:null,pctPricePct:null,isWyfi:false}
 ];
 PRIVATE_DEALS.forEach((d, i) => { d.col = "P" + (i + 1); DATA.deals.push(d); });
 DATA.n = DATA.deals.length;
@@ -950,7 +951,8 @@ const COUNTY = {
  "HOST Oklahoma 2": "NA (northeast Oklahoma, undisclosed)",
  "AIB CLT1": "NA (South Carolina, Charlotte metro; undisclosed)",
  "MEEZA Qatar": "NA (Qatar; facility undisclosed)",
- "Giga Project Clay (Hunt County)": "Hunt County (DFW)"
+ "Giga Project Clay (Hunt County)": "Hunt County (DFW)",
+ "Scala Tamboré (Cerebras)": "NA (Brazil; Barueri, Greater São Paulo)"
 };
 /*__COUNTY_END__*/
 
@@ -1253,7 +1255,8 @@ const STATUS = {
   "note": "Epoch Oct 19 2026: Bldgs 1-16 operational, ~1.0 GW IT; air permit for Bldgs 19-32 filed May 2026 (pending)"
  },
  "MEEZA Qatar": {"permitting": "Undisclosed", "construction": "Operating", "note": "Dec 2 2026: lease covers capacity MEEZA describes as already operational; facility not named"},
- "Giga Project Clay (Hunt County)": {"permitting": "Undisclosed", "construction": "Under Construction", "note": "Groundbreaking Jul 2026; service expected spring 2027 (Nov 17 2026 announcement); largely factory-built"}
+ "Giga Project Clay (Hunt County)": {"permitting": "Undisclosed", "construction": "Under Construction", "note": "Groundbreaking Jul 2026; service expected spring 2027 (Nov 17 2026 announcement); largely factory-built"},
+ "Scala Tamboré (Cerebras)": {"permitting": "Undisclosed", "construction": "Undisclosed", "note": "Dec 7 2026: agreement announced for an initial 32.5 MW at an existing Scala campus; ready-for-service date not disclosed"}
 };
 /*__STATUS_END__*/
 
@@ -1324,7 +1327,8 @@ const SITE_META = {
   "GLXY Helios 2": { state: "TX", power: "Grid", url: "https://investor.galaxy.com/news-releases/news-release-details/galaxy-announces-commitment-coreweave-host-additional-artificial", note: "Dickens County TX; ERCOT." },
   "GLXY Helios 3": { state: "TX", power: "Grid", url: "https://www.galaxy.com/newsroom/galaxy-closes-helios-project-financing", note: "Dickens County TX; ERCOT. Final option exercise noted in Aug 15 2025 financing release." },
   "MEEZA Qatar": { state: "Qatar", power: "Grid", url: "https://www.meeza.net/meeza-signs-qar-444-million-agreement-to-power-global-hyperscalers-cloud-and-ai-growth-in-qatar/", note: "NOT US: Qatar (MEEZA QSTP, Qatar Stock Exchange). Lease of 3.6 MW of operational capacity to an unnamed global hyperscaler, described as a continued partnership; contract value QAR 444M, shown as about $122M at the 3.64 riyal peg. The release does not say whether 3.6 MW is IT load. Term, rent, start date and capex NOT disclosed, so economics are blank." },
-  "Giga Project Clay (Hunt County)": { state: "TX", power: "Grid", url: "https://www.gigaenergy.com/news/giga-news-hunt-county-deal", note: "Hunt County TX, about 30 acres near Royse City. Giga Energy (private) develops, owns and operates; 10-yr lease worth about $1B with an unnamed US AI cloud provider for 60 MW (IT vs utility basis not stated, so it sits in Site MW). Uses spare capacity on dedicated utility lines; utility not named by Giga. Start date is a placeholder for spring 2027. Rent schedule, renewals and capex NOT disclosed. Terms read through trade press (Infraday, Baxtel); the company release could not be opened." }
+  "Giga Project Clay (Hunt County)": { state: "TX", power: "Grid", url: "https://www.gigaenergy.com/news/giga-news-hunt-county-deal", note: "Hunt County TX, about 30 acres near Royse City. Giga Energy (private) develops, owns and operates; 10-yr lease worth about $1B with an unnamed US AI cloud provider for 60 MW (IT vs utility basis not stated, so it sits in Site MW). Uses spare capacity on dedicated utility lines; utility not named by Giga. Start date is a placeholder for spring 2027. Rent schedule, renewals and capex NOT disclosed. Terms read through trade press (Infraday, Baxtel); the company release could not be opened." },
+  "Scala Tamboré (Cerebras)": { state: "Brazil", power: "Grid", url: "https://www.cerebras.ai/press-release/scala-data-centers-to-host-cerebras-first-ai-inference-deployment-in-brazil", note: "NOT US: Brazil. Scala Data Centers (private) is to host an initial 32.5 MW of critical capacity for Cerebras at its Tamboré campus in Barueri, Greater São Paulo; Cerebras's first inference deployment in Brazil. The release does not define critical capacity as IT load, so it sits in Site MW, and it does not call the agreement a lease. Supplied with 100% certified renewable energy; the Grid tag is an assumption, the release does not describe the supply arrangement. Term, value, rent, start date and capex NOT disclosed, so economics are blank." }
 };
 /*__SITE_META_END__*/
 
@@ -1391,7 +1395,8 @@ const SITE_GEO = {
   "Microsoft Fairwater Atlanta": { ll: [33.4570, -84.5240], place: "Fayetteville GA", conf: "medium", addr: "1435 Hwy 54 W, Fayetteville GA (QTS campus)" },
   "Amazon Project Rainier": { ll: [41.6840, -86.4600], place: "New Carlisle IN", conf: "medium", addr: "55001 Larrison Blvd, New Carlisle IN (Indiana Enterprise Center)" },
   "MEEZA Qatar": { ll: [25.2854, 51.5310], place: "Doha, Qatar (facility not named)", conf: "low", addr: "City-centre placeholder; MEEZA does not name the facility" },
-  "Giga Project Clay (Hunt County)": { ll: [32.9751, -96.3325], place: "Near Royse City, Hunt County TX", conf: "low", addr: "County Road 2656, Hunt County TX (per Baxtel); town-centre placeholder" }
+  "Giga Project Clay (Hunt County)": { ll: [32.9751, -96.3325], place: "Near Royse City, Hunt County TX", conf: "low", addr: "County Road 2656, Hunt County TX (per Baxtel); town-centre placeholder" },
+  "Scala Tamboré (Cerebras)": { ll: [-23.5107, -46.8761], place: "Barueri, São Paulo, Brazil (Tamboré campus)", conf: "low", addr: "Town-centre placeholder for Barueri; campus address not taken from the release" }
 };
 /*__SITE_GEO_END__*/
 
