@@ -25,6 +25,13 @@ Entry format:
 > Korean multinational" on the neocloud page and "Scala Tamboré (Cerebras)" on the colo page (private tier), with
 > their disclosed terms and blank model outputs. They stay listed here until the owner clears them.
 
+## Soluna + Applied Digital JV / ChronoScale, Project Dorothy 3 (colo) - announced 2026-12-11
+- Found: 2026-12-12
+- Parties: a subsidiary of the Dorothy 3 joint venture, owned 51% by Applied Digital (APLD) and 49% by Soluna Holdings (SLNH) -> a subsidiary of ChronoScale Holdings (CHRN). ChronoScale is majority-owned by Applied Digital, so landlord and tenant are related parties. ChronoScale is expected to use the capacity to serve an unnamed US hyperscaler running NVIDIA systems; that end-customer contract is not described.
+- Disclosed terms: 52.8 MW of critical IT capacity; 10-year triple-net lease; two 5-year extension options; about $1.053 billion of base rent over the initial term; site near Silverton, Briscoe County, TX (397 acres), drawing power from Soluna's Briscoe wind farm and the grid; ground broken in October 2026 and the first building shell reported as nearly complete. The lease replaces a letter of intent announced in October 2026. At closing Soluna issued Applied Digital a warrant for 7,644,444 Soluna shares at $0.74. Campus planned for up to 300 MW; a second phase of 50 MW critical IT is under study, with no tenant expansion right described.
+- Not disclosed: annual rent and rent per MW (only the 10-year total is given; a straight average would be about $105M a year, or about $2.0M per MW-year, but no escalator or rent schedule is stated, so no annual figure is recorded), rent start / delivery date, capex and who funds it, financing, prepayments, guarantees, PUE, the name of the end customer.
+- Sources: https://www.sec.gov/Archives/edgar/data/0000064463/000149315226056297/ex99-1.htm (Soluna release as an 8-K exhibit, 2026-12-11), https://prnewswire.com/news-releases/soluna-and-applied-digital-close-dorothy-3-joint-venture-chronoscale-signs-1-billion-lease-for-52-mw-ai-data-center-302964303.html (same release, PR Newswire)
+
 ## ResetData (Centuria) / unnamed South Korean multinational, B300 at AIF6 (neocloud) - announced 2026-12-09
 - Found: 2026-12-11
 - Parties: ResetData (private Australian AI cloud; Centuria Capital Group, ASX: CNI, is lifting its holding from 50% to about 65%) -> unnamed investment-grade, listed South Korean multinational.
