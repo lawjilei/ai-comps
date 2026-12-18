@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-17",
   "projects": [
     {
       "id": "beacon-point",
       "name": "Beacon Point",
       "location": "Nueces County, Texas",
-      "summary": "Hut 8 is developing two leased AI factories at Beacon Point. Both rely on the campus interconnection with AEP Texas, with separate initial hall delivery targets.",
+      "summary": "Hut 8 reported ERCOT Batch Zero Base Load confirmation on December 17, 2026 for the full 1,000 MW of utility capacity across both leased AI factories. Energization and first hall deliveries remain separate milestones.",
       "aliases": [
         "HUT",
         "NVIDIA DSX",
@@ -117,6 +117,18 @@
         "delivery-partners": [
           "Hut 8 via PR Newswire · Beacon Point execution partners",
           "https://www.prnewswire.com/news-releases/hut-8-commercializes-first-phase-of-1-gw-beacon-point-ai-data-center-campus-with-15-year-352-mw-it-lease-302763484.html"
+        ],
+        "ercot-base-load": [
+          "Hut 8 · Batch Zero Base Load confirmation",
+          "https://x.com/Hut8Corp/status/2133545681101246557"
+        ],
+        "ercot-scope": [
+          "Hut 8 CEO · Full 1 GW across both buildings",
+          "https://x.com/ashergenoot/status/2133564992129569146"
+        ],
+        "q3-call": [
+          "Hut 8 · Q3 2026 call (initial energization target)",
+          "https://stockanalysis.com/stocks/hut/transcripts/723632-q3-2026/"
         ]
       },
       "links": [
@@ -125,7 +137,7 @@
           "deal": "HUT Beacon Point 1",
           "scope": "Phase",
           "source": "phase1",
-          "note": "Hut 8’s first 352 MW IT lease.",
+          "note": "Hut 8’s first 352 MW IT lease. Covered by the campus-wide ERCOT Base Load confirmation; not an energization milestone.",
           "phase": "phase-1"
         },
         {
@@ -133,7 +145,7 @@
           "deal": "HUT Beacon Point 2",
           "scope": "Phase",
           "source": "phase2",
-          "note": "Hut 8’s second 352 MW IT lease. The utility capacity figure uses a different basis.",
+          "note": "Hut 8’s second 352 MW IT lease. The utility capacity figure uses a different basis. Covered by the campus-wide ERCOT Base Load confirmation; not an energization milestone.",
           "phase": "phase-2"
         }
       ],
@@ -169,8 +181,8 @@
           "date": "2027-01-01",
           "status": "target",
           "title": "Initial utility energization",
-          "detail": "Hut 8 is targeting initial campus and substation energization in Q1 2027.",
-          "source": "progress",
+          "detail": "Hut 8 targets energizing the first approximately 700 MW of campus utility capacity in Q1 2027. Base Load classification is not authorization to energize or evidence the site is drawing power.",
+          "source": "q3-call",
           "when": "Q1 2027",
           "workstream": "energization",
           "owner": {
@@ -308,6 +320,18 @@
           "source": "q3-filing",
           "workstream": "power",
           "chartLabel": "Substation construction"
+        },
+        {
+          "id": "ercot-base-load-confirmed",
+          "phase": "utility",
+          "track": "power",
+          "date": "2026-12-17",
+          "status": "reported",
+          "title": "ERCOT Batch Zero Base Load confirmed",
+          "detail": "Hut 8 reported receiving confirmation. Its CEO specified that both buildings are covered by this single campus-wide classification. It covers 1,000 MW of utility capacity, not 704 MW of contracted IT capacity. It does not establish energization authorization, live load or Phase 2 financing close.",
+          "source": "ercot-base-load",
+          "workstream": "power",
+          "chartLabel": "ERCOT Base Load confirmed"
         }
       ],
       "watch": "energization",
@@ -337,7 +361,7 @@
           "name": "Campus interconnection",
           "value": "1,000 MW",
           "party": "AEP Texas",
-          "basis": "Contracted electric delivery capacity for the campus. This is separate from the 704 MW of contracted IT load.",
+          "basis": "Contracted electric delivery capacity for the campus. This is separate from the 704 MW of contracted IT load. Hut 8 reports ERCOT Batch Zero Base Load confirmation for both buildings; this is not energization approval.",
           "status": "contracted",
           "source": "delivery-partners",
           "phase": "utility"
