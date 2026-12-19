@@ -25,6 +25,13 @@ Entry format:
 > Korean multinational" on the neocloud page and "Scala Tamboré (Cerebras)" on the colo page (private tier), with
 > their disclosed terms and blank model outputs. They stay listed here until the owner clears them.
 
+## Digi Power X / unnamed AI compute platform, Vera Rubin NVL72 (neocloud) - announced 2026-12-18
+- Found: 2026-12-19
+- Parties: Digi Power X Inc. (DGXX) -> an unnamed customer the company calls a leading AI compute platform. The systems go into the ARMS VR modular data center product of the company's US Data Centers (USDC) unit.
+- Disclosed terms: five-year AI compute contract for inference workloads; total contract value $171.6 million, which the company states as about $34.3 million a year on average; NVIDIA Vera Rubin NVL72 systems on NVIDIA's reference design; 1.6 MW of IT load, which the company states as about $107.2 million of contract value per MW; $45 million of customer deposits, expected to cover more than half of the GPU purchase cost, with the rest of the GPU and infrastructure cost to come from company resources or new financing; hosted at an existing company power site; service targeted to begin in June 2027. The company says revenue timing depends on the service start and on performance under the agreement.
+- Not disclosed: customer name, GPU or rack count, price per GPU-hour (not derivable without a GPU count), total capex and the financing terms, when the deposits are paid, which site, renewal or extension terms, take-or-pay or termination terms (the risk language allows for the commitment being ended or changed). Dividing the stated figures gives about $21.5 million per MW-year; no annual schedule is given. Small contract; the owner may prefer not to model it. Different from the DigiPower SubQ AI row already on the neocloud page (B200, April 2026) and from the DGXX Columbiana / Cerebras hosting row on the colo page.
+- Sources: https://www.financialcontent.com/article/accwirecq-2026-12-18-digi-power-x-announces-1716-million-five-year-ai-compute-contract-with-a-leading-ai-compute-platform (company release, ACCESS Newswire copy, 2026-12-18), https://finance.yahoo.com/markets/stocks/articles/digi-power-x-stock-rises-141829193.html (Investing.com summary of the same release). The StockTitan copy could not be opened and no SEC exhibit was found yet.
+
 ## Macquarie Technology Group / Anthropic, IC3 SuperWest, Sydney (colo) - announced 2026-12-15
 - Found: 2026-12-15
 - Parties: a wholly owned subsidiary within Macquarie Data Centres Group, part of Macquarie Technology Group (ASX: MAQ) -> a wholly owned subsidiary of Anthropic, PBC. Anthropic is the only tenant and takes the whole building.
