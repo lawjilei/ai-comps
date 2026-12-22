@@ -25,6 +25,13 @@ Entry format:
 > Korean multinational" on the neocloud page and "Scala Tamboré (Cerebras)" on the colo page (private tier), with
 > their disclosed terms and blank model outputs. They stay listed here until the owner clears them.
 
+## Nebius / State of Israel, national AI compute agreement (neocloud) - announced 2026-12-22
+- Found: 2026-12-22
+- Parties: Nebius Group N.V. (NBIS) -> State of Israel (the National AI Directorate at the Prime Minister's Office and the Finance Ministry's Accountant General's Division, per press accounts of their joint statement).
+- Disclosed terms: signed six-year agreement for AI computing power worth about NIS 2.59 billion (i24NEWS converts this to about $877 million; other outlets use different exchange rates, so the shekel figure is the one to rely on); capacity built on advanced NVIDIA accelerators; the GPUs are expected to be online in November 2027; the infrastructure is to run outside Israel in an unnamed country, with an interim site inside Israel as the fallback if the overseas site cannot deliver on time; access is meant for academic researchers, public bodies and companies, under allocation rules still to be set. Described as the first step of a government programme for 2027 to 2032.
+- Not disclosed: GPU count and model, IT MW, site, annual payment schedule, price per GPU-hour (not derivable), capex, any prepayment, take-or-pay and termination terms. The government's stated goal of capacity equal to 100,000 accelerators is a national target, not this contract's size, so no GPU count should be read from it. Dividing the total by the term gives about NIS 432 million a year on average, with no schedule given. Different from the 2025 national supercomputer award to Nebius and from the reseller-channel entry below.
+- Sources: no primary source was found (no Nebius release or filing, and the government statement itself was not located), so this rests on two press reports of the government announcement: https://en.globes.co.il/en/article-israel-to-buy-nis-26b-of-ai-computing-power-from-nebius-1001568461 (Globes, 2026-12-22), https://www.i24news.tv/en/news/israel/technology-science/artc-israel-signs-nis-2-59b-877m-deal-with-nebius-for-access-to-advanced-nvidia-ai-computing-power (i24NEWS, 2026-12-22). To be checked against a Nebius release or 6-K when one appears.
+
 ## Digi Power X / unnamed AI compute platform, Vera Rubin NVL72 (neocloud) - announced 2026-12-18
 - Found: 2026-12-19
 - Parties: Digi Power X Inc. (DGXX) -> an unnamed customer the company calls a leading AI compute platform. The systems go into the ARMS VR modular data center product of the company's US Data Centers (USDC) unit.
