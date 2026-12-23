@@ -25,6 +25,13 @@ Entry format:
 > Korean multinational" on the neocloud page and "Scala Tamboré (Cerebras)" on the colo page (private tier), with
 > their disclosed terms and blank model outputs. They stay listed here until the owner clears them.
 
+## Crusoe / Epochal, four-year HGX B300 commitment (neocloud) - announced 2026-12-17
+- Found: 2026-12-23
+- Parties: Crusoe (private; Crusoe Cloud) -> Epochal, a private AI company building predictive-intelligence and web-search products.
+- Disclosed terms: four-year commitment by Epochal for NVIDIA HGX B300 systems (Blackwell GPUs with NVIDIA InfiniBand networking) on Crusoe Cloud. It follows a dedicated NVIDIA HGX H200 cluster that Crusoe has provided to Epochal since July 2026. No financial figure of any kind is given.
+- Not disclosed: contract value, annual revenue, GPU or server count, price per GPU-hour (not derivable), IT MW, site or region, start date of the B300 capacity, capex, any prepayment, take-or-pay and termination terms. With only a platform and a term stated there is nothing to model yet; the owner may prefer not to carry it.
+- Sources: https://www.crusoe.ai/resources/newsroom/crusoe-epochal-ai-partnership (Crusoe release, 2026-12-17), https://www.unite.ai/epochal-commits-to-four-years-of-crusoe-blackwell-ai-infrastructure/ (trade summary of the same release). The Data Center Dynamics article of 2026-12-21 that surfaced it could not be opened.
+
 ## Nebius / State of Israel, national AI compute agreement (neocloud) - announced 2026-12-22
 - Found: 2026-12-22
 - Parties: Nebius Group N.V. (NBIS) -> State of Israel (the National AI Directorate at the Prime Minister's Office and the Finance Ministry's Accountant General's Division, per press accounts of their joint statement).
