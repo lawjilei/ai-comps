@@ -25,6 +25,10 @@ Entry format:
 > Korean multinational" on the neocloud page and "Scala Tamboré (Cerebras)" on the colo page (private tier), with
 > their disclosed terms and blank model outputs. They stay listed here until the owner clears them.
 
+> 2026-12-24: the owner asked for the two entries found today to be published. They now appear on the colo page as
+> "NUAI TCDC Phase 1" and "DUOT Columbus (Axe Compute)", with their disclosed terms and blank model outputs. They stay
+> listed here until the owner clears them.
+
 ## New Era Energy & Digital (TCDC) / unnamed AI company, Phase 1 powered land lease, Ector County, TX (colo) - announced 2026-12-23
 - Found: 2026-12-24
 - Parties: New Era Energy & Digital, Inc. (NUAI), through its subsidiary Texas Critical Data Centers LLC (TCDC) -> an unnamed tenant the company calls a leading AI company, which will buy, own and run its own modular compute infrastructure on the pads.
